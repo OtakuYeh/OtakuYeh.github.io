@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>《高勝算決策》：「下注思維」與「當責」— 互動閱讀筆記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --button-outline: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-tint: #eef4f6;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --error-tint: #fdf2f1;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --positive-tint: #edf5f1;
+      --warning: #785008;
+      --warning-tint: #fbf5e6;
+      --focus: #1f4e5f;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0em;
+      --label-tracking: 0.08em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Reading progress strip (non-sticky top metadata + jump index) */
+    .dossier-header {
+      padding-top: var(--space-sm);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.2;
+    }
+
+    .dossier-pill-zh {
+      letter-spacing: 0.04em;
+      text-transform: none;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.04em;
+    }
+
+    .dossier-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    .nav-anchor {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-anchor:hover {
+      background-color: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Typography */
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 24ch;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 56ch;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .section-deck {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 62ch;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+    }
+
+    .prose strong {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .highlight-mark {
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      padding: 0.05rem 0.35rem;
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+
+    /* Figure cards & grid layouts */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .figure-card-compact {
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-card .card-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.35rem;
+      line-height: 1.3;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      margin: 0 0 var(--space-xs);
+    }
+
+    .figure-card .caption {
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Asymmetric two-column narrative splits */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .split-layout-reverse {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+
+    .quote-block {
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      margin: var(--space-md) 0;
+      background: var(--surface-container-low);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.08rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+
+    .quote-attribution {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.55rem 1rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--button-outline);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+
+    .btn-secondary[aria-pressed="true"],
+    .btn-tab[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-accent {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+
+    .btn-accent:hover {
+      box-shadow: 0 0 0 2px var(--outline);
+    }
+
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-sm {
+      min-height: 44px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.875rem;
+    }
+
+    /* Interactive Container Queries */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    .asymmetry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    @container (max-width: 500px) {
+      .asymmetry-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Asymmetry Visualizer */
+    .role-card {
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background: var(--background);
+    }
+
+    .role-card-advisor {
+      border-top: 3px solid var(--data-2);
+    }
+
+    .role-card-decider {
+      border-top: 3px solid var(--data-1);
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-xs);
+    }
+
+    .badge-advisor {
+      background: var(--tag-bg);
+      color: var(--tertiary);
+    }
+
+    .badge-decider {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+
+    .badge-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+
+    .badge-error {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    .outcome-row {
+      margin-top: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.9rem;
+    }
+
+    .outcome-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: 0.2rem;
+    }
+
+    .svg-chart-wrap {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      min-height: 155px;
+    }
+
+    .svg-bar-advisor { fill: var(--data-2); }
+    .svg-bar-decider-gain { fill: var(--data-1); }
+    .svg-bar-decider-loss { fill: var(--data-4); }
+    .svg-bar-zero { fill: var(--data-context); }
+    .svg-axis { stroke: var(--outline); stroke-width: 1.5; }
+    .svg-grid { stroke: var(--outline-variant); stroke-width: 1; stroke-dasharray: 3 3; }
+    .svg-text { fill: var(--on-surface); font-family: var(--font-body); font-size: 12px; font-weight: 500; }
+    .svg-mono { fill: var(--on-surface-variant); font-family: var(--font-label); font-size: 11px; }
+
+    /* Three Layers Accordion / Stepper Cards */
+    .layers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .layer-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .layer-card-active {
+      border-color: var(--outline);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+
+    .layer-card h3 {
+      font-family: var(--font-headline);
+      font-size: 1.2rem;
+      line-height: 1.35;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .layer-card p {
+      font-size: 0.94rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .layer-contrast {
+      margin-top: auto;
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      font-size: 0.86rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* 2x2 Matrix */
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .matrix-cell {
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 108px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .matrix-cell:hover {
+      background: var(--surface-container);
+    }
+
+    .matrix-cell[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 2px var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .matrix-cell-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--on-surface);
+    }
+
+    .matrix-cell-sub {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Form Controls — Always visible labels above inputs */
+    .form-grid {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .field-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .field-hint {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+    }
+
+    .text-input,
+    .select-input,
+    .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--button-outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.95rem;
+      line-height: 1.45;
+      transition: box-shadow var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .select-input {
+      padding-right: 2rem;
+    }
+
+    .textarea-input {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .text-input:focus,
+    .select-input:focus,
+    .textarea-input:focus {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 1px;
+      border-color: var(--focus);
+    }
+
+    .input-error {
+      border-color: var(--error);
+      background: var(--error-tint);
+    }
+
+    .inline-feedback {
+      font-size: 0.85rem;
+      font-weight: 600;
+      min-height: 1.25rem;
+    }
+
+    .feedback-error { color: var(--error); }
+    .feedback-success { color: var(--positive); }
+    .feedback-muted { color: var(--on-surface-variant); }
+
+    /* Range slider + value badge */
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .range-slider {
+      flex: 1;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    .prob-readout {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      min-width: 4.5rem;
+      text-align: right;
+    }
+
+    /* Stake multi-select chips */
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .stake-chip {
+      min-height: 44px;
+      padding: 0.4rem 0.85rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--button-outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .stake-chip:hover {
+      background: var(--surface-container);
+    }
+
+    .stake-chip[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Contract dossier output */
+    .contract-paper {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .contract-row {
+      padding: var(--space-sm) 0;
+      border-bottom: 1px solid var(--outline-variant);
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      font-size: 0.94rem;
+    }
+
+    .contract-row:last-of-type {
+      border-bottom: none;
+    }
+
+    .contract-key {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-container-high);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+      margin: var(--space-xs) 0;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    /* Filter diagnostic cards */
+    .filter-question-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      margin-bottom: var(--space-sm);
+    }
+
+    .filter-options {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-top: var(--space-sm);
+    }
+
+    .option-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--button-outline);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.84rem;
+      font-weight: 500;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .option-btn[aria-pressed="true"] {
+      background: var(--secondary-tint);
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 1px var(--secondary);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Data Table (Briefing style) */
+    .briefing-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+
+    .briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    .briefing-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding: 0.75rem 1rem;
+      border-bottom: var(--section-rule);
+      background: var(--surface-container-low);
+    }
+
+    .briefing-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    .briefing-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Scroll Reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    .reveal-pending {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-lg);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 900px) {
+      .split-layout,
+      .split-layout-reverse {
+        grid-template-columns: 1fr;
+      }
+      .layers-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .filter-options,
+      .matrix-grid {
+        grid-template-columns: 1fr;
+      }
+      .contract-row {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+      }
+      .slider-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .prob-readout {
+        text-align: left;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- OPENING DOSSIER HEADER -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">DECISION DOSSIER</span>
+          <span class="dossier-meta">2026.12.16 · 閱讀筆記 · 《高勝算決策》</span>
+        </div>
+        <span class="dossier-meta">一個工程師的管理之旅</span>
+      </div>
+
+      <h1 class="title">「下注思維」與「當責」：別讓不用負責的人替你做決定</h1>
+      <p class="standfirst">
+        太多人熱心給建議、喊口號或畫大餅，但判斷失準或政策咬人時，帳單永遠不會寄給出主意的人。唯有把想法變成「下注」，當責機制才會真正啟動。
+      </p>
+
+      <nav class="dossier-nav" aria-label="章節導覽">
+        <a class="nav-anchor" href="#sec-asymmetry">
+          <span class="index-num">01</span> 風險不對稱拆解
+        </a>
+        <a class="nav-anchor" href="#sec-three-layers">
+          <span class="index-num">02</span> 下注當責三層面
+        </a>
+        <a class="nav-anchor" href="#sec-contract">
+          <span class="index-num">03</span> 事前當責契約實驗室
+        </a>
+        <a class="nav-anchor" href="#sec-noise-filter">
+          <span class="index-num">04</span> 過濾雜訊三問診斷
+        </a>
+        <a class="nav-anchor" href="#sec-honesty">
+          <span class="index-num">05</span> 成熟的說話算話
+        </a>
+      </nav>
+    </header>
+
+    <!-- KEY TAKEAWAYS SUMMARY STRIP -->
+    <section aria-label="核心摘要" class="summary-grid reveal-section">
+      <article class="figure-card figure-card-compact">
+        <div class="card-kicker">
+          <span class="index-num">01 / 核心警訊</span>
+          <span class="role-badge badge-advisor">看戲 vs. 買單</span>
+        </div>
+        <p class="value">收益與風險的不對稱</p>
+        <p class="caption">旁人出主意若沒把籌碼押在桌上，猜對贏得遠見名聲，猜錯卻由決策者獨扛虧損與壓力。</p>
+      </article>
+
+      <article class="figure-card figure-card-compact">
+        <div class="card-kicker">
+          <span class="index-num">02 / 自我契約</span>
+          <span class="role-badge badge-decider">籌碼 × 機率</span>
+        </div>
+        <p class="value">三層當責同時鎖定</p>
+        <p class="caption">押出金錢、時間或名聲；報出明確機率與反證條件 D；事後不談結果論，只復盤選擇結構。</p>
+      </article>
+
+      <article class="figure-card figure-card-compact">
+        <div class="card-kicker">
+          <span class="index-num">03 / 雜訊過濾</span>
+          <span class="role-badge badge-positive">三題校準</span>
+        </div>
+        <p class="value">沒當責的建議只是雜訊</p>
+        <p class="caption">聽取分析前先問：他損失什麼？他是否真金白銀活過下檔痛感？他的激勵結構為何？</p>
+      </article>
+    </section>
+
+    <!-- SECTION 01: ASYMMETRY -->
+    <section id="sec-asymmetry" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill-zh">章節 01</span>
+          <span class="dossier-meta">ASYMMETRY OF RISK &amp; REWARD</span>
+        </div>
+        <span class="dossier-meta">看戲的人不收帳單</span>
+      </div>
+
+      <h2 class="section-title">旁人做決定卻由你扛結果？揭開「收益與風險的不對稱」</h2>
+      <p class="section-deck">
+        當給意見的人不需要承擔任何代價，他的大腦就不會去精算下檔風險有多痛，只會給出聽起來很酷、很安全卻不切實際的空話。
+      </p>
+
+      <div class="split-layout">
+        <div>
+          <p class="prose">
+            在日常討論中，人很容易停留在模糊、安全、不用付出代價的狀態。隨口說一句「我覺得這個案子很有機會」或「這對職涯很有幫助」，就算事後沒成，大腦也能輕易用「我只是隨口一說」、「大環境變了」輕輕帶過。
+          </p>
+          <p class="prose">
+            最棘手的情況，是<strong>旁人做的決定，他不用扛責任，受影響的卻是自己</strong>。正如作者引述影片《別讓不用負責的人替你做決定！》的提醒：
+          </p>
+          <blockquote class="quote-block">
+            「我講錯了最多在留言區被罵幾句，但真正要繳房貸、扛營運與生活代價的，永遠是做決策的那個人和身邊的家人。」
+            <span class="quote-attribution">—— 讀書筆記引述影片製作者反思</span>
+          </blockquote>
+          <p class="prose">
+            生活中最經典的例子，莫過於長輩催生：「你們趕緊生小孩、不用怕養不起。」當你反問：「那如果養不起你們要幫忙養嗎？」對方往往立刻愣住並回答：「教養小孩是你們的事啊，怎麼會叫我來養！」這正是標準的「出一張嘴」——沒有當責的建議毫無意義。
+          </p>
+          <p class="prose">
+            同樣的結構也發生在職場與市場：顧問、演講與教課本質上屬於「旁觀者」，講者只對按時計價的報酬負責；唯獨<strong>創業與投資</strong>，因為把金錢、時間、機會成本與名聲全押上桌，每一次決策才是一場貨真價實的「下注」。
+          </p>
+        </div>
+
+        <!-- Interactive Anchor 1: Asymmetry Visualizer -->
+        <div class="figure-card card-wrapper" aria-live="polite">
+          <div class="card-kicker">
+            <span class="index-num">互動對照儀 · SCENARIO COMPARISON</span>
+            <span class="dossier-meta">點選情境比較雙方損益結構</span>
+          </div>
+          <div class="btn-row" role="group" aria-label="選擇風險情境">
+            <button type="button" class="btn btn-secondary btn-sm" id="scen-btn-elder" onclick="selectAsymmetryScenario('elder')" aria-pressed="true">長輩催生建議</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="scen-btn-consultant" onclick="selectAsymmetryScenario('consultant')" aria-pressed="false">顧問／演講教課</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="scen-btn-startup" onclick="selectAsymmetryScenario('startup')" aria-pressed="false">創業實戰下注</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="scen-btn-invest" onclick="selectAsymmetryScenario('invest')" aria-pressed="false">投資筆記實盤</button>
+          </div>
+
+          <div id="asymmetry-detail" class="asymmetry-grid">
+            <!-- Populated by JS -->
+          </div>
+
+          <div class="svg-chart-wrap" id="asymmetry-chart-wrap">
+            <!-- Inline SVG populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: THREE LAYERS OF BETTING -->
+    <section id="sec-three-layers" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill-zh">章節 02</span>
+          <span class="dossier-meta">THREE MECHANISMS OF ACCOUNTABILITY</span>
+        </div>
+        <span class="dossier-meta">下注的本質是具體的當責</span>
+      </div>
+
+      <h2 class="section-title">一旦把想法變成「下注」，當責機制在三個層面同時啟動</h2>
+      <p class="section-deck">
+        空談不用負責，但下注必須買單。把模糊的想法轉譯為有代價、有條件、有停損的賭注，能徹底切斷事後賴帳與自我欺騙的退路。
+      </p>
+
+      <div class="layers-grid">
+        <article class="layer-card">
+          <div class="card-kicker">
+            <span class="index-num">LAYER 01</span>
+            <span class="role-badge badge-decider">付出代價</span>
+          </div>
+          <h3>「押出籌碼」強迫為判斷付出真實代價</h3>
+          <p>
+            下注不只是動嘴皮子，而是必須拿出<strong>金錢、時間、機會成本或名聲</strong>承擔後果。把籌碼推上桌的那一刻，就無法再假裝自己是旁觀者。
+          </p>
+          <div class="layer-contrast">
+            <strong>核心分界：</strong>有付出成本才叫「下注」（創業、投資）；沒付出成本就只是在「看戲」（純口頭建議、按時領酬的旁觀）。
+          </div>
+        </article>
+
+        <article class="layer-card">
+          <div class="card-kicker">
+            <span class="index-num">LAYER 02</span>
+            <span class="role-badge badge-advisor">堵住退路</span>
+          </div>
+          <h3>「報出機率與條件」立下白紙黑字契約</h3>
+          <p>
+            事前明確說出：「我有 <strong>70%</strong> 把握會成，原因 A、B、C；若條件 <strong>D</strong> 發生，代表我看錯了。」事後就無法靠後見之明改口「早知道會這樣」。
+          </p>
+          <div class="layer-contrast">
+            <strong>實證案例：</strong>作者多年撰寫《我的投資筆記》，重讀舊文常覺得當年「根本是一廂情願」，但正因紀錄無所遁形，復盤才能拉高未來勝率。
+          </div>
+        </article>
+
+        <article class="layer-card">
+          <div class="card-kicker">
+            <span class="index-num">LAYER 03</span>
+            <span class="role-badge badge-positive">結構負責</span>
+          </div>
+          <h3>真正的當責不是「包贏」，而是承擔選擇結構</h3>
+          <p>
+            誤以為「失敗就是我的錯、成功就是功勞」只是結果論。成熟當責是對<strong>當下資訊、機率評估、風險上限與停損點</strong>負全責，並冷靜拆解運氣波動。
+          </p>
+          <div class="layer-contrast">
+            <strong>關鍵心態：</strong>不因怕扛責而不敢決定，也不在逆風時陷入自我否定，而是吸收經驗，為下一手下注負責。
+          </div>
+        </article>
+      </div>
+
+      <!-- Interactive 2x2 Matrix: Process Quality vs Outcome -->
+      <div class="split-layout-reverse split-layout">
+        <div class="figure-card">
+          <div class="card-kicker">
+            <span class="index-num">互動矩陣 · 選擇結構 × 結果檢驗</span>
+            <span class="dossier-meta">點選象限拆解「當責」與「結果論」的差異</span>
+          </div>
+          <div class="matrix-grid" role="group" aria-label="決策品質與結果矩陣">
+            <button type="button" class="matrix-cell" id="mx-good-win" onclick="selectMatrixCell('good_win')" aria-pressed="true">
+              <span class="matrix-cell-sub">結構嚴謹 × 結果成功</span>
+              <span class="matrix-cell-title">實至名歸的勝算</span>
+              <span class="role-badge badge-positive">高勝算模型驗證</span>
+            </button>
+            <button type="button" class="matrix-cell" id="mx-good-loss" onclick="selectMatrixCell('good_loss')" aria-pressed="false">
+              <span class="matrix-cell-sub">結構嚴謹 × 結果失利</span>
+              <span class="matrix-cell-title">好決策遇到壞運氣</span>
+              <span class="role-badge badge-decider">執行條件 D 停損</span>
+            </button>
+            <button type="button" class="matrix-cell" id="mx-bad-win" onclick="selectMatrixCell('bad_win')" aria-pressed="false">
+              <span class="matrix-cell-sub">一廂情願 × 結果成功</span>
+              <span class="matrix-cell-title">危險的僥倖中獎</span>
+              <span class="role-badge badge-advisor">最易誤判的盲區</span>
+            </button>
+            <button type="button" class="matrix-cell" id="mx-bad-loss" onclick="selectMatrixCell('bad_loss')" aria-pressed="false">
+              <span class="matrix-cell-sub">一廂情願 × 結果失利</span>
+              <span class="matrix-cell-title">無準備的盲目買單</span>
+              <span class="role-badge badge-error">事後易推給大環境</span>
+            </button>
+          </div>
+        </div>
+
+        <aside class="aside-box" id="matrix-explanation" aria-live="polite">
+          <!-- Populated by JS -->
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 03: PRE-COMMITMENT BET CONTRACT LAB -->
+    <section id="sec-contract" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill-zh">章節 03</span>
+          <span class="dossier-meta">PRE-COMMITMENT CONTRACT BUILDER</span>
+        </div>
+        <span class="dossier-meta">事前白紙黑字當責契約</span>
+      </div>
+
+      <h2 class="section-title">實戰演練：為你的下一個重要決定立下「事前當責契約」</h2>
+      <p class="section-deck">
+        把「我覺得很有希望」轉成可被事後檢驗的具體機率、支撐依據 A/B/C 與反證條件 D。可載入預設情境，或直接填寫你目前的真實決策（填寫進度會自動保留）。
+      </p>
+
+      <div class="split-layout">
+        <!-- Form side -->
+        <div class="figure-card">
+          <div class="card-kicker">
+            <span class="index-num">INPUT · 填寫下注參數</span>
+            <span class="dossier-meta">載入範本快速體會</span>
+          </div>
+
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadContractPreset('invest')">範本：投資筆記加碼</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadContractPreset('startup')">範本：創業投入新產品線</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadContractPreset('career')">範本：轉調管理職挑戰</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="reset-contract-btn" onclick="handleResetContract(this)">清空重寫</button>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label class="field-label" for="bet-title">
+                <span>1. 你要下的這注是什麼？（具體決策）</span>
+                <span class="field-hint">避免模糊願望</span>
+              </label>
+              <input id="bet-title" type="text" class="text-input" placeholder="例如：投入 30 萬與半年業餘時間開發 B2B 自動化工具" oninput="updateContractFromInputs()">
+            </div>
+
+            <div class="form-field">
+              <span class="field-label">
+                <span>2. 你押上了哪些真實籌碼？（至少選一項）</span>
+                <span class="field-hint">沒籌碼只是看戲</span>
+              </span>
+              <div class="chip-group" role="group" aria-label="押上的籌碼類型">
+                <button type="button" class="stake-chip" id="stake-money" onclick="toggleStake('money')" aria-pressed="true">金錢資本</button>
+                <button type="button" class="stake-chip" id="stake-time" onclick="toggleStake('time')" aria-pressed="true">時間精力</button>
+                <button type="button" class="stake-chip" id="stake-opp" onclick="toggleStake('opp')" aria-pressed="false">機會成本</button>
+                <button type="button" class="stake-chip" id="stake-rep" onclick="toggleStake('rep')" aria-pressed="false">個人名聲</button>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="field-label" for="bet-prob">
+                <span>3. 事前報出成功機率（%）</span>
+                <span class="field-hint">拒絕「包贏」或「應該會」</span>
+              </label>
+              <div class="slider-row">
+                <input id="bet-prob" type="range" class="range-slider" min="10" max="95" step="5" value="70" oninput="updateContractFromInputs()">
+                <span class="prob-readout" id="bet-prob-display">70%</span>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="field-label" for="bet-reasons">
+                <span>4. 核心判斷依據（原因 A、B、C）</span>
+                <span class="field-hint">寫下當下掌握的資訊</span>
+              </label>
+              <textarea id="bet-reasons" class="textarea-input" placeholder="A. 已有 3 家客戶口頭確認痛點；B. 團隊具備現成技術棧；C. 競品尚未支援本地法規" oninput="updateContractFromInputs()"></textarea>
+            </div>
+
+            <div class="form-field">
+              <label class="field-label" for="bet-exit">
+                <span>5. 反證與停損條件（條件 D：發生什麼就代表我看錯了？）</span>
+                <span class="field-hint">堵住事後賴帳</span>
+              </label>
+              <input id="bet-exit" type="text" class="text-input" placeholder="例如：若 3 個月內付費試用轉換率低於 10%，代表需求假設錯誤，立即停止加碼" oninput="updateContractFromInputs()">
+            </div>
+
+            <div class="form-field">
+              <label class="field-label" for="bet-cap">
+                <span>6. 風險上限（最多願意陪多少、底線在哪？）</span>
+                <span class="field-hint">可控且有限的籌碼</span>
+              </label>
+              <input id="bet-cap" type="text" class="text-input" placeholder="例如：總虧損上限 30 萬元、時間成本不超過每週 12 小時" oninput="updateContractFromInputs()">
+            </div>
+          </div>
+
+          <div id="contract-form-msg" class="inline-feedback feedback-muted" style="margin-top: var(--space-sm);"></div>
+        </div>
+
+        <!-- Output Dossier side -->
+        <div class="contract-paper" aria-live="polite">
+          <div class="card-kicker">
+            <span class="index-num">SIGNED DOSSIER · 當責契約預覽</span>
+            <span id="contract-status-badge" class="role-badge badge-decider">已立約</span>
+          </div>
+
+          <div id="contract-preview-body">
+            <!-- Populated by JS -->
+          </div>
+
+          <div style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--section-rule);">
+            <div class="field-label" style="margin-bottom: var(--space-xs);">
+              <span>模擬事後情境覆盤（驗證你是否會賴帳）</span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-secondary btn-sm" id="sim-win-btn" onclick="setSimulatedOutcome('win')" aria-pressed="false">模擬：順利達標</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="sim-loss-btn" onclick="setSimulatedOutcome('loss')" aria-pressed="true">模擬：條件 D 發生（看錯了）</button>
+            </div>
+            <div id="sim-outcome-panel" class="aside-box" style="margin-top: var(--space-sm); padding: var(--space-md);">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: NOISE FILTER DIAGNOSTIC -->
+    <section id="sec-noise-filter" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill-zh">章節 04</span>
+          <span class="dossier-meta">ADVICE CALIBRATION &amp; NOISE FILTER</span>
+        </div>
+        <span class="dossier-meta">過濾雜訊的三個問題</span>
+      </div>
+
+      <h2 class="section-title">聽任何人的建議、分析或評論前，先用這三個問題過濾雜訊</h2>
+      <p class="section-deck">
+        只有把自己的籌碼也放在同一張桌子上的人，他的建議才帶有真實的校準重量；沒有「當責」的建議，本質上只是免費的雜訊。
+      </p>
+
+      <div class="split-layout">
+        <div>
+          <div class="card-kicker" style="margin-bottom: var(--space-sm);">
+            <span class="index-num">QUICK PRESETS · 快速套用真實情境</span>
+          </div>
+          <div class="btn-row" style="margin-bottom: var(--space-md);">
+            <button type="button" class="btn btn-secondary btn-sm" id="adv-btn-elder" onclick="loadAdvicePreset('elder')" aria-pressed="true">情境 A：長輩「不用怕養不起」</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="adv-btn-friend" onclick="loadAdvicePreset('friend')" aria-pressed="false">情境 B：旁觀朋友喊 All-in</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="adv-btn-mentor" onclick="loadAdvicePreset('mentor')" aria-pressed="false">情境 C：實戰前輩給停損建議</button>
+          </div>
+
+          <!-- Q1 -->
+          <div class="filter-question-card">
+            <div class="card-kicker" style="margin-bottom: var(--space-xs);">
+              <span class="index-num">問題 01 · 風險承擔</span>
+            </div>
+            <strong>如果照他的話做且失敗了，他會損失什麼？</strong>
+            <div class="filter-options" role="group" aria-label="問題一選項">
+              <button type="button" class="option-btn" id="q1-opt-0" onclick="setFilterAnswer(1, 0)" aria-pressed="true">毫無損失（最多口頭安慰或說運氣不好）</button>
+              <button type="button" class="option-btn" id="q1-opt-1" onclick="setFilterAnswer(1, 1)" aria-pressed="false">僅損失一點顏面或社交評價</button>
+              <button type="button" class="option-btn" id="q1-opt-2" onclick="setFilterAnswer(1, 2)" aria-pressed="false">共同承擔金錢、時間或真實利益損失</button>
+            </div>
+          </div>
+
+          <!-- Q2 -->
+          <div class="filter-question-card">
+            <div class="card-kicker" style="margin-bottom: var(--space-xs);">
+              <span class="index-num">問題 02 · 下檔痛感</span>
+            </div>
+            <strong>他自己有沒有在類似的風險結構下、真金白銀地活過？</strong>
+            <div class="filter-options" role="group" aria-label="問題二選項">
+              <button type="button" class="option-btn" id="q2-opt-0" onclick="setFilterAnswer(2, 0)" aria-pressed="true">只讀過理論或看過別人做，沒親自扛過</button>
+              <button type="button" class="option-btn" id="q2-opt-1" onclick="setFilterAnswer(2, 1)" aria-pressed="false">曾處於順風期，但沒經歷過下檔痛感</button>
+              <button type="button" class="option-btn" id="q2-opt-2" onclick="setFilterAnswer(2, 2)" aria-pressed="false">親身走過類似風險與現金流壓力並存活</button>
+            </div>
+          </div>
+
+          <!-- Q3 -->
+          <div class="filter-question-card">
+            <div class="card-kicker" style="margin-bottom: var(--space-xs);">
+              <span class="index-num">問題 03 · 激勵結構</span>
+            </div>
+            <strong>他的激勵結構是什麼？（為何要給你這個建議？）</strong>
+            <div class="filter-options" role="group" aria-label="問題三選項">
+              <button type="button" class="option-btn" id="q3-opt-0" onclick="setFilterAnswer(3, 0)" aria-pressed="true">銷售他自己的偏好、理念、人情或業績</button>
+              <button type="button" class="option-btn" id="q3-opt-1" onclick="setFilterAnswer(3, 1)" aria-pressed="false">隨口表達立場或賺取「我有遠見」的社交資本</button>
+              <button type="button" class="option-btn" id="q3-opt-2" onclick="setFilterAnswer(3, 2)" aria-pressed="false">明確幫你降低下檔風險、看清決策盲點</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verdict output -->
+        <div class="figure-card" id="noise-verdict-panel" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: SYNTHESIS & REFERENCE TABLE -->
+    <section id="sec-honesty" class="reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill dossier-pill-zh">章節 05</span>
+          <span class="dossier-meta">SELF-HONESTY &amp; CALIBRATION</span>
+        </div>
+        <span class="dossier-meta">超越對外承諾的自我誠實</span>
+      </div>
+
+      <h2 class="section-title">真正成熟的「說話算話」：對自己的信念與判斷準確度負責</h2>
+      <p class="section-deck">
+        所有決策模型背後的工具、機率與框架，最終都只是在幫一個「願意為自己言行與判斷買單的人」把路看得更清楚而已。
+      </p>
+
+      <div class="split-layout">
+        <div>
+          <p class="prose">
+            很多人以為「說話算話」只是對別人的承諾——例如答應客戶的交期、答應夥伴的條件要做到。但《高勝算決策》指向的「對自己所信和所說的話有多準確而負責」，是更深一層、也更難逃避的<strong>自我誠實</strong>。
+          </p>
+          <p class="prose">
+            真正成熟的說話算話，不只是順風時兌現諾言，更是在<strong>看走眼、判斷失準或遭遇逆風時，不推給環境、不找藉口賴帳</strong>，而是坦然承接後果，老實對照當初寫下的判斷依據，修正下一輪的判斷標準。
+          </p>
+        </div>
+
+        <div class="briefing-table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>檢驗維度</th>
+                <th>傳統看戲／結果論</th>
+                <th>下注思維與當責</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>對外建議</strong></td>
+                <td>猜對賺遠見，猜錯推給大環境</td>
+                <td>不把無代價者的話當決策依據</td>
+              </tr>
+              <tr>
+                <td><strong>事前表態</strong></td>
+                <td>「我覺得很有機會」「應該沒問題」</td>
+                <td>「70% 機率＋原因 ABC＋反證條件 D」</td>
+              </tr>
+              <tr>
+                <td><strong>面對失準</strong></td>
+                <td>後見之明改口、或陷入自我否定</td>
+                <td>拆解資訊判斷與運氣波動，修正下一手</td>
+              </tr>
+              <tr>
+                <td><strong>說話算話</strong></td>
+                <td>僅限於對客戶與他人的契約交期</td>
+                <td>對自己所信與所言的準確度負全責</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER ATTRIBUTION -->
+    <footer class="dossier-footer">
+      <div>
+        <strong>資料來源：</strong>部落格《一個工程師的管理之旅》文章〈《高勝算決策》：「下注思維」與「當責」〉（2026年12月16日發布，全書閱讀心得系列）。
+      </div>
+      <div class="dossier-meta">INTERACTIVE BRIEFING EDITION · ZH-HANT</div>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    // --- Data Store (Backtick template literals for defensive JS) ---
+    const ASYMMETRY_SCENARIOS = {
+      elder: {
+        title: `長輩催生：「趕緊生小孩、不用怕養不起」`,
+        advisorRole: `給建議的長輩（看戲方）`,
+        deciderRole: `年輕夫妻（買單方）`,
+        advisorGain: `獲得關心家族、展現「過來人遠見」的社交滿足感。`,
+        advisorLoss: `零實質負擔。反問「養不起要幫忙養嗎？」立刻回應：「教養小孩是你們的事啊！」`,
+        deciderGain: `迎來新生命的喜悅與家庭成長。`,
+        deciderLoss: `獨自承擔數十年的教育費、房貸、時間與職涯機會成本。`,
+        verdict: `標準的「出一張嘴」。若建議者在你失敗時不會分擔任何帳單，他的話頂多作為長輩關心，絕不能作為重大財務與人生決策的依據。`,
+        advisorGainPct: 80,
+        advisorLossPct: 2,
+        deciderGainPct: 65,
+        deciderLossPct: 95
+      },
+      consultant: {
+        title: `純授課／演講／顧問角色`,
+        advisorRole: `顧問或講師（旁觀者）`,
+        deciderRole: `聽從建議的企業或學員（決策者）`,
+        advisorGain: `按時間計價的講師費或顧問報酬，講對還能累積名聲。`,
+        advisorLoss: `最多被質疑觀點不準，不承擔執行後的營運與資金虧損。`,
+        deciderGain: `若建議適用，獲得業績成長或決策效率提升。`,
+        deciderLoss: `扛起全部商業風險、現金流壓力與團隊資源錯配代價。`,
+        verdict: `作者坦言自己兼任教課或演講時，本質上也是「旁觀者」——只對拿到手的報酬負責，真正扛風險的永遠是把籌碼押上桌的聽眾。`,
+        advisorGainPct: 75,
+        advisorLossPct: 8,
+        deciderGainPct: 70,
+        deciderLossPct: 90
+      },
+      startup: {
+        title: `與夥伴共同創辦 B2B 公司（下注方）`,
+        advisorRole: `未出資也未入局的外部評論者`,
+        deciderRole: `創業者本人（押出全副籌碼）`,
+        advisorGain: `若公司成功，評論者可說「我早就看好這賽道」。`,
+        advisorLoss: `零。公司現金流吃緊或產線卡關時，不需一起熬夜或賠錢。`,
+        deciderGain: `建立事業價值、掌控產品與報酬上檔。`,
+        deciderLoss: `同時押上「金錢、時間、機會成本與個人名聲」四大籌碼，無處可逃。`,
+        verdict: `創業迫使人啟動「下注思維」：因為輸贏都得自己買單，大腦會逼自己精算下檔風險、停損點與現金流支撐力。`,
+        advisorGainPct: 50,
+        advisorLossPct: 0,
+        deciderGainPct: 90,
+        deciderLossPct: 92
+      },
+      invest: {
+        title: `撰寫多年《我的投資筆記》實盤買賣`,
+        advisorRole: `市場喊單名嘴／親友報明牌`,
+        deciderRole: `寫下機率與理由的投資人（自我當責）`,
+        advisorGain: `喊對一次就能獲得「股神」社交光環與流量。`,
+        advisorLoss: `喊錯只需說「大環境不好、運氣差」即可全身而退。`,
+        deciderGain: `透過長期復盤提升決策品質，實質提高未來勝率。`,
+        deciderLoss: `真金白銀虧損，且讀舊筆記時還會「直接打臉自己」當年的一廂情願。`,
+        verdict: `投資筆記是具體的當責契約：把當初買進的機率與理由白紙黑字記錄下來，幾年後的自己就能清楚分辨「深思熟慮」與「一廂情願」。`,
+        advisorGainPct: 70,
+        advisorLossPct: 4,
+        deciderGainPct: 82,
+        deciderLossPct: 75
+      }
+    };
+
+    const MATRIX_CELLS = {
+      good_win: {
+        badge: `結構嚴謹 × 結果成功`,
+        title: `實至名歸的高勝算勝利`,
+        biasResponse: `結果論者會把功勞全歸給自己「眼光獨到」，甚至忽略了其實也有幾分運氣幫忙，下次反而過度自信。`,
+        betResponse: `下注思維者會核對當初列出的 A、B、C 原因是否真的發生，確認模型有效，同時把多餘的運氣成分拆開，不盲目放大下一手槓桿。`
+      },
+      good_loss: {
+        badge: `結構嚴謹 × 結果失利`,
+        title: `好決策遇到壞運氣（最考驗心智）`,
+        biasResponse: `結果論者會因為失敗而陷入自我否定，或因為怕扛責，從此再也不敢做需要承擔風險的決定。`,
+        betResponse: `「真正的當責不是包贏。」對當下的資訊、70% 機率評估、風險上限與條件 D 停損點負全責；冷靜拆解運氣波動後，坦然執行停損並為下一手下注負責。`
+      },
+      bad_win: {
+        badge: `一廂情願 × 結果成功`,
+        title: `危險的僥倖中獎（投資筆記的陷阱）`,
+        biasResponse: `結果論者誤以為「有賺錢就是對的決策」，把僥倖當實力，直到下一次沒有設停損時一次賠光。`,
+        betResponse: `即使贏了，也要像重讀《我的投資筆記》時那樣誠實打臉自己：「當時根本是一廂情願！」趁沒虧錢前趕緊修補決策結構漏洞。`
+      },
+      bad_loss: {
+        badge: `一廂情願 × 結果失利`,
+        title: `沒有籌碼規劃的盲目買單`,
+        biasResponse: `最容易把責任推給「都是大環境不好」、「是別人害我聽錯建議」，用藉口保護自尊，卻毫無成長。`,
+        betResponse: `承認當初沒有設下條件 D 與風險上限，接受真實代價作為學費，並立刻用「三問過濾法」與「白紙黑字契約」重建下一輪標準。`
+      }
+    };
+
+    const CONTRACT_PRESETS = {
+      invest: {
+        title: `加碼持有長期看好的半導體設備標的（部位佔總資金 15%）`,
+        stakes: [`money`, `time`, `opp`],
+        prob: 70,
+        reasons: `A. 財報自由現金流連續三季成長；B. 客戶端擴產訂單能見度達 12 個月；C. 目前估值低於五年均值。`,
+        exit: `若連續兩季毛利率跌破 42%，或主要客戶延後資本支出超過兩季（條件 D），代表原本成長假設看錯，無條件減碼一半。`,
+        cap: `單一標的最大虧損不超過總投資組合的 3%（設好明確停損點）。`
+      },
+      startup: {
+        title: `投入 B2B 產線自動化閉迴路控制模組量產改良`,
+        stakes: [`money`, `time`, `opp`, `rep`],
+        prob: 65,
+        reasons: `A. 已有兩家關鍵客戶願意等待改良版驗證；B. 工廠端已定位製程換料速度差異瓶頸；C. 核心團隊具備光機電整合能力。`,
+        exit: `若三個月內試產良率無法穩定突破 92%，或客戶拒絕簽署下一階段採購意向（條件 D），立即凍結擴產並重新評估架構。`,
+        cap: `研發與試產現金流上限 120 萬元，超過即啟動股東檢討會議。`
+      },
+      career: {
+        title: `從純技術工程師轉任跨部門管理職`,
+        stakes: [`time`, `opp`, `rep`],
+        prob: 60,
+        reasons: `A. 已進修 MBA 並建立系統思考基礎；B. 團隊缺乏能連結工程與商務語言的橋樑；C. 上級願意給予完整授權。`,
+        exit: `若六個月內專案交付準時率未改善且個人陷入純行政救火、無法建立管理節奏（條件 D），代表現階段定位錯置，主動與主管重議職責。`,
+        cap: `以一年為觀察期，同時保留核心技術敏感度作為退路成本控制。`
+      }
+    };
+
+    const ADVICE_PRESETS = {
+      elder: {
+        q1: 0,
+        q2: 1,
+        q3: 0
+      },
+      friend: {
+        q1: 0,
+        q2: 0,
+        q3: 1
+      },
+      mentor: {
+        q1: 2,
+        q2: 2,
+        q3: 2
+      }
+    };
+
+    // --- Application State ---
+    const appState = {
+      asymmetryScenario: `elder`,
+      matrixCell: `good_win`,
+      contract: {
+        title: CONTRACT_PRESETS.invest.title,
+        stakes: [...CONTRACT_PRESETS.invest.stakes],
+        prob: CONTRACT_PRESETS.invest.prob,
+        reasons: CONTRACT_PRESETS.invest.reasons,
+        exit: CONTRACT_PRESETS.invest.exit,
+        cap: CONTRACT_PRESETS.invest.cap,
+        simOutcome: `loss`
+      },
+      filterAnswers: {
+        1: 0,
+        2: 1,
+        3: 0
+      },
+      activeAdvicePreset: `elder`
+    };
+
+    let saveTimeout = null;
+
+    function persistState() {
+      if (saveTimeout) clearTimeout(saveTimeout);
+      saveTimeout = setTimeout(async function() {
+        try {
+          if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+            await window.notebookAppApi.setAppState(appState);
+          }
+        } catch (err) {
+          // Graceful fallback if shim unavailable
+        }
+      }, 150);
+    }
+
+    // --- Section 01: Asymmetry Visualizer ---
+    function selectAsymmetryScenario(key) {
+      if (!ASYMMETRY_SCENARIOS[key]) return;
+      appState.asymmetryScenario = key;
+      renderAsymmetry();
+      persistState();
+    }
+
+    function renderAsymmetry() {
+      const key = appState.asymmetryScenario;
+      const s = ASYMMETRY_SCENARIOS[key];
+      const keys = [`elder`, `consultant`, `startup`, `invest`];
+      keys.forEach(function(k) {
+        const btn = document.getElementById(`scen-btn-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+      });
+
+      const detailEl = document.getElementById(`asymmetry-detail`);
+      if (detailEl) {
+        detailEl.innerHTML = `
+          <div class="role-card role-card-advisor">
+            <span class="role-badge badge-advisor">建議／看戲方</span>
+            <h4 style="margin: 0.25rem 0 0; font-size: 1rem;">${escapeHtml(s.advisorRole)}</h4>
+            <div class="outcome-row">
+              <div class="outcome-label">若判斷命中（上檔收益）</div>
+              <div>${escapeHtml(s.advisorGain)}</div>
+            </div>
+            <div class="outcome-row">
+              <div class="outcome-label">若判斷失準（下檔代價）</div>
+              <div>${escapeHtml(s.advisorLoss)}</div>
+            </div>
+          </div>
+          <div class="role-card role-card-decider">
+            <span class="role-badge badge-decider">決策／買單方</span>
+            <h4 style="margin: 0.25rem 0 0; font-size: 1rem;">${escapeHtml(s.deciderRole)}</h4>
+            <div class="outcome-row">
+              <div class="outcome-label">若判斷命中（上檔收益）</div>
+              <div>${escapeHtml(s.deciderGain)}</div>
+            </div>
+            <div class="outcome-row">
+              <div class="outcome-label">若判斷失準（下檔代價）</div>
+              <div>${escapeHtml(s.deciderLoss)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      const chartEl = document.getElementById(`asymmetry-chart-wrap`);
+      if (chartEl) {
+        const w = 480;
+        const barMax = 155;
+        const midX = 250;
+        const advG = Math.round((s.advisorGainPct / 100) * barMax);
+        const advL = Math.max(4, Math.round((s.advisorLossPct / 100) * barMax));
+        const decG = Math.round((s.deciderGainPct / 100) * barMax);
+        const decL = Math.round((s.deciderLossPct / 100) * barMax);
+
+        chartEl.innerHTML = `
+          <div style="font-size: 0.85rem; font-weight: 600; margin-bottom: var(--space-xs); color: var(--on-surface);">
+            ${escapeHtml(s.title)} — 損益結構可視化
+          </div>
+          <svg viewBox="0 0 ${w} 118" width="100%" role="img" aria-label="建議者與決策者上下檔風險對稱圖">
+            <line x1="${midX}" y1="14" x2="${midX}" y2="96" class="svg-axis"></line>
+            <line x1="95" y1="54" x2="450" y2="54" class="svg-grid"></line>
+
+            <text x="${midX - 10}" y="12" text-anchor="end" class="svg-mono">← 下檔風險 / 實際代價</text>
+            <text x="${midX + 10}" y="12" text-anchor="start" class="svg-mono">上檔收益 / 社交資本 →</text>
+
+            <!-- Advisor row -->
+            <text x="4" y="40" class="svg-text">看戲／建議方</text>
+            <rect x="${midX - advL}" y="26" width="${advL}" height="18" rx="2" class="${s.advisorLossPct <= 5 ? 'svg-bar-zero' : 'svg-bar-decider-loss'}"></rect>
+            <rect x="${midX + 2}" y="26" width="${advG}" height="18" rx="2" class="svg-bar-advisor"></rect>
+            <text x="${midX - advL - 6}" y="39" text-anchor="end" class="svg-mono">${s.advisorLossPct}% 痛感</text>
+            <text x="${midX + advG + 8}" y="39" text-anchor="start" class="svg-mono">${s.advisorGainPct}% 收益</text>
+
+            <!-- Decider row -->
+            <text x="4" y="78" class="svg-text">買單／決策方</text>
+            <rect x="${midX - decL}" y="64" width="${decL}" height="18" rx="2" class="svg-bar-decider-loss"></rect>
+            <rect x="${midX + 2}" y="64" width="${decG}" height="18" rx="2" class="svg-bar-decider-gain"></rect>
+            <text x="${midX - decL - 6}" y="77" text-anchor="end" class="svg-mono">${s.deciderLossPct}% 代價</text>
+            <text x="${midX + decG + 8}" y="77" text-anchor="start" class="svg-mono">${s.deciderGainPct}% 收益</text>
+          </svg>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.9rem; color: var(--on-surface-variant);">
+            <strong style="color: var(--secondary);">結構判決：</strong>${escapeHtml(s.verdict)}
+          </p>
+        `;
+      }
+    }
+
+    // --- Section 02: 2x2 Matrix ---
+    function selectMatrixCell(cellKey) {
+      if (!MATRIX_CELLS[cellKey]) return;
+      appState.matrixCell = cellKey;
+      renderMatrix();
+      persistState();
+    }
+
+    function renderMatrix() {
+      const key = appState.matrixCell;
+      const cell = MATRIX_CELLS[key];
+      const mapIds = {
+        good_win: `mx-good-win`,
+        good_loss: `mx-good-loss`,
+        bad_win: `mx-bad-win`,
+        bad_loss: `mx-bad-loss`
+      };
+      Object.keys(mapIds).forEach(function(k) {
+        const btn = document.getElementById(mapIds[k]);
+        if (btn) btn.setAttribute(`aria-pressed`, k === key ? `true` : `false`);
+      });
+
+      const expEl = document.getElementById(`matrix-explanation`);
+      if (expEl) {
+        expEl.innerHTML = `
+          <div class="card-kicker">
+            <span class="index-num">${escapeHtml(cell.badge)}</span>
+          </div>
+          <h3 style="margin: 0 0 var(--space-sm); font-family: var(--font-headline); font-size: 1.35rem;">${escapeHtml(cell.title)}</h3>
+          <div style="margin-bottom: var(--space-md);">
+            <div style="font-size: 0.82rem; font-weight: 700; color: var(--error); margin-bottom: 0.2rem;">結果論（Outcome Bias）的反應</div>
+            <p style="margin: 0; font-size: 0.94rem;">${escapeHtml(cell.biasResponse)}</p>
+          </div>
+          <div style="padding-top: var(--space-sm); border-top: 1px solid var(--outline-variant);">
+            <div style="font-size: 0.82rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.2rem;">下注思維與當責（Accountability）的做法</div>
+            <p style="margin: 0; font-size: 0.94rem;">${escapeHtml(cell.betResponse)}</p>
+          </div>
+        `;
+      }
+    }
+
+    // --- Section 03: Pre-Commitment Contract Builder ---
+    const STAKE_LABELS = {
+      money: `金錢資本`,
+      time: `時間精力`,
+      opp: `機會成本`,
+      rep: `個人名聲`
+    };
+
+    function syncContractInputsFromState() {
+      const c = appState.contract;
+      const titleEl = document.getElementById(`bet-title`);
+      const probEl = document.getElementById(`bet-prob`);
+      const probDisp = document.getElementById(`bet-prob-display`);
+      const reasonsEl = document.getElementById(`bet-reasons`);
+      const exitEl = document.getElementById(`bet-exit`);
+      const capEl = document.getElementById(`bet-cap`);
+
+      if (titleEl) titleEl.value = c.title;
+      if (probEl) probEl.value = String(c.prob);
+      if (probDisp) probDisp.textContent = `${c.prob}%`;
+      if (reasonsEl) reasonsEl.value = c.reasons;
+      if (exitEl) exitEl.value = c.exit;
+      if (capEl) capEl.value = c.cap;
+
+      [`money`, `time`, `opp`, `rep`].forEach(function(st) {
+        const chip = document.getElementById(`stake-${st}`);
+        if (chip) {
+          chip.setAttribute(`aria-pressed`, c.stakes.includes(st) ? `true` : `false`);
+        }
+      });
+    }
+
+    function updateContractFromInputs() {
+      const titleEl = document.getElementById(`bet-title`);
+      const probEl = document.getElementById(`bet-prob`);
+      const reasonsEl = document.getElementById(`bet-reasons`);
+      const exitEl = document.getElementById(`bet-exit`);
+      const capEl = document.getElementById(`bet-cap`);
+
+      appState.contract.title = titleEl ? titleEl.value : ``;
+      appState.contract.prob = probEl ? Number(probEl.value) : 70;
+      appState.contract.reasons = reasonsEl ? reasonsEl.value : ``;
+      appState.contract.exit = exitEl ? exitEl.value : ``;
+      appState.contract.cap = capEl ? capEl.value : ``;
+
+      const probDisp = document.getElementById(`bet-prob-display`);
+      if (probDisp) probDisp.textContent = `${appState.contract.prob}%`;
+
+      renderContractPreview();
+      persistState();
+    }
+
+    function toggleStake(stakeKey) {
+      const idx = appState.contract.stakes.indexOf(stakeKey);
+      if (idx >= 0) {
+        appState.contract.stakes.splice(idx, 1);
+      } else {
+        appState.contract.stakes.push(stakeKey);
+      }
+      syncContractInputsFromState();
+      renderContractPreview();
+      persistState();
+    }
+
+    function loadContractPreset(presetKey) {
+      const p = CONTRACT_PRESETS[presetKey];
+      if (!p) return;
+      appState.contract.title = p.title;
+      appState.contract.stakes = [...p.stakes];
+      appState.contract.prob = p.prob;
+      appState.contract.reasons = p.reasons;
+      appState.contract.exit = p.exit;
+      appState.contract.cap = p.cap;
+      syncContractInputsFromState();
+      renderContractPreview(true);
+      persistState();
+
+      const msgEl = document.getElementById(`contract-form-msg`);
+      if (msgEl) {
+        msgEl.className = `inline-feedback feedback-success`;
+        msgEl.textContent = `已載入情境範本，你可以直接修改任何欄位測試契約嚴謹度。`;
+      }
+    }
+
+    function handleResetContract(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再按一次確認清空`;
+        setTimeout(function() {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.textContent = `清空重寫`;
+          }
+        }, 3500);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `清空重寫`;
+      appState.contract.title = ``;
+      appState.contract.stakes = [];
+      appState.contract.prob = 50;
+      appState.contract.reasons = ``;
+      appState.contract.exit = ``;
+      appState.contract.cap = ``;
+      syncContractInputsFromState();
+      renderContractPreview(true);
+      persistState();
+
+      const msgEl = document.getElementById(`contract-form-msg`);
+      if (msgEl) {
+        msgEl.className = `inline-feedback feedback-muted`;
+        msgEl.textContent = `契約欄位已清空，請重新寫下你的決策、籌碼與反證條件 D。`;
+      }
+    }
+
+    function setSimulatedOutcome(outcome) {
+      appState.contract.simOutcome = outcome === `win` ? `win` : `loss`;
+      renderContractPreview(false);
+      persistState();
+    }
+
+    function renderContractPreview(skipAutoMsg) {
+      const c = appState.contract;
+      const previewEl = document.getElementById(`contract-preview-body`);
+      const badgeEl = document.getElementById(`contract-status-badge`);
+      const msgEl = document.getElementById(`contract-form-msg`);
+
+      const hasTitle = c.title.trim().length >= 4;
+      const hasStakes = c.stakes.length > 0;
+      const hasReasons = c.reasons.trim().length >= 6;
+      const hasExit = c.exit.trim().length >= 6;
+      const hasCap = c.cap.trim().length >= 4;
+
+      let readinessScore = 0;
+      if (hasTitle) readinessScore += 20;
+      if (hasStakes) readinessScore += 20;
+      if (hasReasons) readinessScore += 20;
+      if (hasExit) readinessScore += 25;
+      if (hasCap) readinessScore += 15;
+
+      const exitInput = document.getElementById(`bet-exit`);
+      if (exitInput) {
+        if (!hasExit && hasTitle) {
+          exitInput.classList.add(`input-error`);
+        } else {
+          exitInput.classList.remove(`input-error`);
+        }
+      }
+
+      if (badgeEl) {
+        if (!hasStakes && !hasTitle) {
+          badgeEl.className = `role-badge badge-advisor`;
+          badgeEl.textContent = `尚未押注（空談狀態）`;
+        } else if (!hasStakes) {
+          badgeEl.className = `role-badge badge-error`;
+          badgeEl.textContent = `警告：無籌碼（看戲狀態）`;
+        } else if (!hasExit) {
+          badgeEl.className = `role-badge badge-advisor`;
+          badgeEl.textContent = `缺少條件 D（留有賴帳後路）`;
+        } else if (readinessScore >= 85) {
+          badgeEl.className = `role-badge badge-positive`;
+          badgeEl.textContent = `當責契約完備（${readinessScore} 分）`;
+        } else {
+          badgeEl.className = `role-badge badge-decider`;
+          badgeEl.textContent = `草擬中（${readinessScore} 分）`;
+        }
+      }
+
+      if (msgEl && !skipAutoMsg) {
+        if (!hasStakes) {
+          msgEl.className = `inline-feedback feedback-error`;
+          msgEl.textContent = `請至少選擇一項真實籌碼——沒有代價就只是看戲，無法啟動當責。`;
+        } else if (!hasExit) {
+          msgEl.className = `inline-feedback feedback-error`;
+          msgEl.textContent = `請填寫「條件 D」：若不先定義看錯的條件，事後大腦就會靠後見之明賴帳。`;
+        } else {
+          msgEl.className = `inline-feedback feedback-success`;
+          msgEl.textContent = `三層當責（籌碼 × 機率與依據 × 停損邊界）皆已寫入契約。`;
+        }
+      }
+
+      const stakesText = hasStakes
+        ? c.stakes.map(function(k) { return STAKE_LABELS[k]; }).join(`、`)
+        : `未押上任何籌碼（僅口頭想法）`;
+
+      const meterColor = !hasStakes || !hasExit ? `var(--data-4)` : (readinessScore >= 85 ? `var(--positive)` : `var(--secondary)`);
+
+      if (previewEl) {
+        if (!hasTitle && !hasStakes && !hasReasons && !hasExit) {
+          previewEl.innerHTML = `
+            <div style="padding: var(--space-lg) 0; color: var(--on-surface-variant);">
+              <strong style="display: block; color: var(--on-surface); margin-bottom: var(--space-xs);">目前契約為空白狀態</strong>
+              請在左側輸入你的決策與籌碼，或點選上方「範本」按鈕，立即檢視白紙黑字的當責結構。
+            </div>
+          `;
+        } else {
+          previewEl.innerHTML = `
+            <div style="margin-bottom: var(--space-sm);">
+              <div style="display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600;">
+                <span>當責鎖定完整度</span>
+                <span class="index-num">${readinessScore} / 100</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill" style="width: ${readinessScore}%; background-color: ${meterColor};"></div>
+              </div>
+            </div>
+            <div class="contract-row">
+              <span class="contract-key">下注標的</span>
+              <span><strong>${hasTitle ? escapeHtml(c.title) : `（尚未填寫決策名稱）`}</strong></span>
+            </div>
+            <div class="contract-row">
+              <span class="contract-key">押上籌碼</span>
+              <span style="color: ${hasStakes ? 'var(--on-surface)' : 'var(--error)'}; font-weight: ${hasStakes ? '500' : '700'};">${escapeHtml(stakesText)}</span>
+            </div>
+            <div class="contract-row">
+              <span class="contract-key">事前勝率</span>
+              <span><strong>${c.prob}%</strong> 成功（同時承認有 <strong>${100 - c.prob}%</strong> 失敗可能）</span>
+            </div>
+            <div class="contract-row">
+              <span class="contract-key">依據 ABC</span>
+              <span>${hasReasons ? escapeHtml(c.reasons) : `（尚未填寫支持理由）`}</span>
+            </div>
+            <div class="contract-row">
+              <span class="contract-key">反證條件 D</span>
+              <span style="color: ${hasExit ? 'var(--secondary)' : 'var(--error)'}; font-weight: 600;">${hasExit ? escapeHtml(c.exit) : `未定義反證條件——事後極易被後見之明改口！`}</span>
+            </div>
+            <div class="contract-row">
+              <span class="contract-key">風險上限</span>
+              <span>${hasCap ? escapeHtml(c.cap) : `（未設上限，下檔痛感失控風險高）`}</span>
+            </div>
+          `;
+        }
+      }
+
+      // Simulated Outcome Panel
+      const simWinBtn = document.getElementById(`sim-win-btn`);
+      const simLossBtn = document.getElementById(`sim-loss-btn`);
+      if (simWinBtn) simWinBtn.setAttribute(`aria-pressed`, c.simOutcome === `win` ? `true` : `false`);
+      if (simLossBtn) simLossBtn.setAttribute(`aria-pressed`, c.simOutcome === `loss` ? `true` : `false`);
+
+      const simPanel = document.getElementById(`sim-outcome-panel`);
+      if (simPanel) {
+        if (c.simOutcome === `win`) {
+          simPanel.innerHTML = `
+            <strong style="color: var(--positive); display: block; margin-bottom: 0.25rem;">若結果順利達標（落在預估的 ${c.prob}% 勝率內）：</strong>
+            <p style="margin: 0; font-size: 0.9rem;">
+              翻開這份事前契約，確認當初寫的「依據 ABC」是否確實成真。若成功只是運氣站在你這邊、依據並未發生，務必誠實註記，避免下次高估自身判斷力。
+            </p>
+          `;
+        } else {
+          const lossMsg = hasExit
+            ? `因為你事前已白紙黑字寫下「${escapeHtml(c.exit)}」，此刻你無需自我否定，也不必牽拖環境——你對「${c.prob}% 機率與停損上限」負全責，依約執行條件 D 停損，把這次代價轉化為校準下一手的經驗。`
+            : `危險警報！由於你事前沒有定義反證條件 D，當狀況變壞時，大腦很容易合理化繼續凹單，或改口說「都是大環境害的」，讓有限籌碼變成無底洞。`;
+          simPanel.innerHTML = `
+            <strong style="color: ${hasExit ? 'var(--secondary)' : 'var(--error)'}; display: block; margin-bottom: 0.25rem;">
+              若條件 D 發生／判斷失準（落在預估的 ${100 - c.prob}% 敗率內）：
+            </strong>
+            <p style="margin: 0; font-size: 0.9rem;">${lossMsg}</p>
+          `;
+        }
+      }
+    }
+
+    // --- Section 04: Advice Noise Filter ---
+    function loadAdvicePreset(key) {
+      const p = ADVICE_PRESETS[key];
+      if (!p) return;
+      appState.activeAdvicePreset = key;
+      appState.filterAnswers[1] = p.q1;
+      appState.filterAnswers[2] = p.q2;
+      appState.filterAnswers[3] = p.q3;
+      renderNoiseFilter();
+      persistState();
+    }
+
+    function setFilterAnswer(qNum, optIdx) {
+      appState.activeAdvicePreset = `custom`;
+      appState.filterAnswers[qNum] = optIdx;
+      renderNoiseFilter();
+      persistState();
+    }
+
+    function renderNoiseFilter() {
+      const presetKeys = [`elder`, `friend`, `mentor`];
+      presetKeys.forEach(function(k) {
+        const btn = document.getElementById(`adv-btn-${k}`);
+        if (btn) btn.setAttribute(`aria-pressed`, appState.activeAdvicePreset === k ? `true` : `false`);
+      });
+
+      [1, 2, 3].forEach(function(q) {
+        [0, 1, 2].forEach(function(opt) {
+          const btn = document.getElementById(`q${q}-opt-${opt}`);
+          if (btn) btn.setAttribute(`aria-pressed`, appState.filterAnswers[q] === opt ? `true` : `false`);
+        });
+      });
+
+      const s1 = appState.filterAnswers[1];
+      const s2 = appState.filterAnswers[2];
+      const s3 = appState.filterAnswers[3];
+      const total = s1 + s2 + s3; // 0 to 6
+
+      const panel = document.getElementById(`noise-verdict-panel`);
+      if (!panel) return;
+
+      let badgeClass = `badge-error`;
+      let badgeText = `免費雜訊（切勿當決策依據）`;
+      let headline = `此建議缺乏「當責重量」，建議過濾`;
+      let detail = `對方在失敗時幾乎不承擔代價，也沒有在相同風險結構下真金白銀活過。聽聽就好，若受影響的人是你，決策權必須握在自己手中。`;
+      let action = `建議處理方式：列為背景雜訊或一般參考資訊，不可作為押上真實籌碼的決策依據。`;
+
+      if (s1 === 0 && total <= 2) {
+        badgeClass = `badge-error`;
+        badgeText = `免費雜訊 · 風險不對稱極高`;
+        headline = `他不賠錢、不扛壓力，帳單全由你付`;
+        detail = `照他的話做若失敗了，他沒有任何損失，只需說一句「唉呀，當時運氣不好」便能全身而退。沒有把籌碼放在同一張桌上的人，給的建議往往過於樂觀或激進。`;
+        action = `處理原則：頂多當作參考資訊，絕不能當作決策依據；若對方持續施壓，請反問他是否願意一起押上籌碼。`;
+      } else if (total >= 5 && s1 >= 1) {
+        badgeClass = `badge-positive`;
+        badgeText = `高含金量 · 具備校準重量`;
+        headline = `值得深談與參考的實戰型建議`;
+        detail = `說話者親自走過下檔痛感，了解現金流與失敗的真實痛楚，且激勵結構站在幫你看清盲點的一側。這類建議能有效幫你校準風險評估。`;
+        action = `處理原則：將他點出的盲點與停損線，直接寫進你的「事前當責契約」條件 D 之中。`;
+      } else {
+        badgeClass = `badge-advisor`;
+        badgeText = `有限參考 · 需自行補足下檔檢驗`;
+        headline = `觀點有部分啟發，但當責結構仍不完整`;
+        detail = `雖然對方可能有部分經驗或善意，但激勵結構或下檔承擔仍與你不同步。最終承受結果的依然是你與家人，不可全盤照單全收。`;
+        action = `處理原則：抽取他提到的具體變數作為參考，再用自己的機率評估與風險上限重新演算一次。`;
+      }
+
+      const pct = Math.round((total / 6) * 100);
+      const fillColor = total >= 5 ? `var(--positive)` : (total <= 2 ? `var(--error)` : `var(--data-2)`);
+
+      panel.innerHTML = `
+        <div class="card-kicker">
+          <span class="index-num">VERDICT · 建議校準重量診斷</span>
+          <span class="role-badge ${badgeClass}">${badgeText}</span>
+        </div>
+        <h3 style="margin: 0 0 var(--space-sm); font-family: var(--font-headline); font-size: 1.4rem; line-height: 1.3;">${headline}</h3>
+
+        <div style="margin: var(--space-md) 0;">
+          <div style="display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600;">
+            <span>建議者「當責校準指數」</span>
+            <span class="index-num">${total} / 6 分（${pct}%）</span>
+          </div>
+          <div class="meter-track">
+            <div class="meter-fill" style="width: ${pct}%; background-color: ${fillColor};"></div>
+          </div>
+        </div>
+
+        <p style="margin: 0 0 var(--space-md); font-size: 0.96rem;">${detail}</p>
+
+        <div class="aside-box" style="padding: var(--space-md);">
+          <div style="font-size: 0.8rem; font-weight: 700; color: var(--secondary); margin-bottom: 0.25rem;">行動指南</div>
+          <div style="font-size: 0.92rem; font-weight: 500;">${action}</div>
+        </div>
+      `;
+    }
+
+    // --- Utilities ---
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    function setupScrollReveal() {
+      const sections = document.querySelectorAll(`.reveal-section`);
+      if (!(`IntersectionObserver` in window)) return;
+      sections.forEach(function(sec, idx) {
+        if (idx > 0) sec.classList.add(`reveal-pending`);
+      });
+      const obs = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove(`reveal-pending`);
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      sections.forEach(function(sec) {
+        obs.observe(sec);
+      });
+    }
+
+    // --- Initialization ---
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.asymmetryScenario && ASYMMETRY_SCENARIOS[saved.asymmetryScenario]) {
+              appState.asymmetryScenario = saved.asymmetryScenario;
+            }
+            if (saved.matrixCell && MATRIX_CELLS[saved.matrixCell]) {
+              appState.matrixCell = saved.matrixCell;
+            }
+            if (saved.contract && typeof saved.contract === 'object') {
+              appState.contract = {
+                title: typeof saved.contract.title === 'string' ? saved.contract.title : appState.contract.title,
+                stakes: Array.isArray(saved.contract.stakes) ? saved.contract.stakes : appState.contract.stakes,
+                prob: typeof saved.contract.prob === 'number' ? saved.contract.prob : appState.contract.prob,
+                reasons: typeof saved.contract.reasons === 'string' ? saved.contract.reasons : appState.contract.reasons,
+                exit: typeof saved.contract.exit === 'string' ? saved.contract.exit : appState.contract.exit,
+                cap: typeof saved.contract.cap === 'string' ? saved.contract.cap : appState.contract.cap,
+                simOutcome: saved.contract.simOutcome === `win` ? `win` : `loss`
+              };
+            }
+            if (saved.filterAnswers && typeof saved.filterAnswers === 'object') {
+              [1, 2, 3].forEach(function(q) {
+                if (typeof saved.filterAnswers[q] === 'number') {
+                  appState.filterAnswers[q] = saved.filterAnswers[q];
+                }
+              });
+            }
+            if (typeof saved.activeAdvicePreset === 'string') {
+              appState.activeAdvicePreset = saved.activeAdvicePreset;
+            }
+          }
+        }
+      } catch (err) {
+        // Ignore state load error and use defaults
+      }
+
+      renderAsymmetry();
+      renderMatrix();
+      syncContractInputsFromState();
+      renderContractPreview();
+      renderNoiseFilter();
+      setupScrollReveal();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
