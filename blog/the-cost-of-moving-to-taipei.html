@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>原來北漂這麼辛苦——數字之外的台北生活圈視差</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series, in order of use */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Non-Latin placed first) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Shared tokens */
+      --positive: #4a5d46;
+      --warning: #8a6f48;
+      --focus: #1c1b18;
+
+      /* Type scale: Narrative */
+      --display-size: clamp(2.25rem, 1.4rem + 3.4vw, 3.75rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg);
+      max-width: 960px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Reveal animation */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-section.is-pending {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    /* Title block */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    .kicker-zh {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0;
+      text-transform: none;
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0 0;
+      max-width: 44ch;
+    }
+
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.875rem;
+      letter-spacing: 0.14em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      user-select: none;
+      justify-self: end;
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .mono-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    /* Section framing */
+    .story-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.28;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .prose-lead {
+      font-size: var(--subhead-size);
+      line-height: 1.6;
+      max-width: 60ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+      font-size: 0.95rem;
+    }
+
+    /* Washi spine panels */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .quote-text {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .quote-source {
+      margin-top: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    /* Asymmetric split layout */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Interactive shift stepper (Section 1) */
+    .beat-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .kiln-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+      text-align: left;
+    }
+
+    .kiln-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .kiln-btn[aria-pressed="true"],
+    .kiln-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .kiln-btn-secondary {
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--on-surface-variant);
+    }
+
+    .kiln-btn-secondary:hover {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+
+    .beat-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .beat-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      border: 1px solid var(--tertiary);
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--rounded);
+      width: fit-content;
+    }
+
+    .beat-heading {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Section 2: Perspective gap comparison */
+    .perspective-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+
+    .circle-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      transition: background-color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+
+    .circle-card.is-highlighted {
+      background: var(--surface-container);
+    }
+
+    .circle-card.is-dimmed {
+      opacity: 0.55;
+    }
+
+    .circle-card h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .kiln-tag {
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--secondary);
+      font-size: var(--label-size);
+      padding: 0.125rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+
+    /* Kiln table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    .kiln-table th {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+
+    .kiln-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    .kiln-table td:first-child {
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    /* Section 3: Trade-off model */
+    .model-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: var(--space-xl);
+      align-items: start;
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+
+    .preset-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .preset-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .preset-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+
+    .preset-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .preset-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .sliders-stack {
+      display: grid;
+      gap: var(--space-lg);
+      margin-top: var(--space-md);
+    }
+
+    .slider-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+
+    .slider-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    .slider-value {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      background: transparent;
+    }
+
+    .slider-scale-hints {
+      display: flex;
+      justify-content: space-between;
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .model-output {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--background);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+    }
+
+    .diagnosis-header {
+      display: grid;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+
+    .diagnosis-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .diagnosis-note {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .legend-swatch {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded);
+      display: inline-block;
+    }
+
+    .swatch-taipei { background: var(--data-1); }
+    .swatch-south { background: var(--data-2); }
+    .swatch-home { background: var(--data-4); }
+
+    .chart-container {
+      min-height: 290px;
+      width: 100%;
+    }
+
+    .chart-container svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+
+    .kpi-box {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    /* Section 4: Unfinished dialogue */
+    .voice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .voice-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      display: grid;
+      gap: var(--space-xs);
+      text-align: left;
+      border-top: none;
+      border-right: none;
+      border-bottom: none;
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+
+    .voice-card:hover {
+      background: var(--surface-container);
+    }
+
+    .voice-card[aria-pressed="true"] {
+      background: var(--surface-container-high);
+      border-left-color: var(--tertiary);
+    }
+
+    .voice-card-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    .voice-card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .voice-card-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .voice-detail {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .poll-strip {
+      display: grid;
+      gap: var(--space-md);
+      background: var(--surface-container);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+
+    .poll-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .poll-reply {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-md);
+      font-size: 0.95rem;
+      color: var(--on-surface);
+    }
+
+    /* Footer */
+    .colophon {
+      padding-top: var(--space-md);
+      padding-bottom: var(--space-xl);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 760px) {
+      .split-asymmetric,
+      .model-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .beat-tabs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: var(--space-lg) var(--space-md);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: var(--space-md);
+      }
+      .kpi-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Title Block -->
+    <header class="masthead">
+      <div>
+        <p class="kicker">ESSAY NOTE · 2026.12.18</p>
+        <h1 class="display">原來北漂這麼辛苦</h1>
+        <p class="subhead-moss">一場自評會上的租屋心願，照見數字之外的台北生活圈視差</p>
+        <div class="meta-strip">
+          <span class="meta-item"><span class="mono-tag">SOURCE</span> 一個工程師的管理之旅</span>
+          <span class="meta-item"><span class="mono-tag">PERSPECTIVE</span> 理工博士・創辦人・MBA 進修者</span>
+        </div>
+      </div>
+      <div class="seal-stamp" aria-label="生活感想">生活感想</div>
+    </header>
+
+    <!-- Section 1: The Self-Evaluation Hook -->
+    <section class="story-section reveal-section" aria-labelledby="sec1-heading">
+      <div class="section-header">
+        <p class="kicker">01 / TRIGGER MOMENT</p>
+        <h2 id="sec1-heading" class="section-title">自評會上一句「想要換大一點的房子」，為何讓人突然心酸？</h2>
+      </div>
+
+      <p class="prose">
+        故事從一場日常的夫妻對話開始。太太提起前幾天公司自評會上的一個環節——每位同事需要說明「加入公司後，跟以前相比有哪些顯著改變」。一名年齡已不小的外地新進同事，沒有談職銜或成就，而是說出了自己最真實的期待：
+      </p>
+
+      <blockquote class="washi-card">
+        <p class="quote-text">
+          「加入公司後，我應該能夠換到大一點、舒適一點的租屋環境，我一直想要搬家，但之前的薪資讓我動彈不得。」
+        </p>
+        <footer class="quote-source">—— 太太公司新進同事於自評會上的分享</footer>
+      </blockquote>
+
+      <div class="split-asymmetric">
+        <div>
+          <p class="prose">
+            在新聞與網路論壇上，「北漂」的辛苦早已不是秘密。但對作者而言，這句話像是一枚延遲引爆的感觸——原本看似遙遠的都市租金數字，突然有了一張具體的臉孔。點選下方三個階段，重現作者聽見這句話時的認知轉折：
+          </p>
+        </div>
+        <div class="washi-card">
+          <p class="kicker-zh">關鍵觀察</p>
+          <p class="prose-muted">
+            當一個人的加薪幅度，首要用途不是投資或旅遊，而是「終於能搬離動彈不得的小房間」，背後的長期壓抑往往比想像中更沉重。
+          </p>
+        </div>
+      </div>
+
+      <div class="beat-tabs" role="group" aria-label="作者聽聞自評後的三階段心理轉折">
+        <button type="button" class="kiln-btn" id="beat-btn-0" aria-pressed="true" onclick="selectBeat(0)">
+          01｜第一時間：哪有可能？
+        </button>
+        <button type="button" class="kiln-btn" id="beat-btn-1" aria-pressed="false" onclick="selectBeat(1)">
+          02｜仔細一想：卻又算合理
+        </button>
+        <button type="button" class="kiln-btn" id="beat-btn-2" aria-pressed="false" onclick="selectBeat(2)">
+          03｜真實觸動：數字不再只是數字
+        </button>
+      </div>
+
+      <div class="beat-panel" id="beat-panel" aria-live="polite">
+        <span class="beat-badge" id="beat-badge">反應階段 01 / 03</span>
+        <h3 class="beat-heading" id="beat-heading">直覺上的落差：「都這年紀了，還在為租屋煩惱？」</h3>
+        <p class="prose" id="beat-body">
+          乍聽之下，作者的第一反應是驚訝與疑惑——這位新進同事「年齡也不小了」，竟然熬到現在還因為租屋環境不佳、薪水卡關而無法搬家。以他過去的生活經驗來看，這似乎有些不可思議。
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Perspective Gap -->
+    <section class="story-section reveal-section" aria-labelledby="sec2-heading">
+      <div class="section-header">
+        <p class="kicker">02 / PERSPECTIVE GAP</p>
+        <h2 id="sec2-heading" class="section-title">上至老闆、下至基層，整間公司竟然沒有一個台北人</h2>
+      </div>
+
+      <p class="prose">
+        作者順口問太太：「在台北生活這麼辛苦，為何不回家鄉找工作，這樣應該會輕鬆很多吧！」太太的回答卻直指現實的核心——<strong>「她就不想回家鄉工作，那邊是鄉下，也沒有適合她的工作內容。」</strong>
+      </p>
+      <p class="prose">
+        更讓作者驚訝的是，仔細回想太太的公司，上至老闆、下至基層員工，竟然沒有一個人是台北人，卻全都選擇留在台北、不想回家。為什麼自己過去對「北漂」始終隔了一層紗？切換下方視角，對照兩個截然不同的生活圈：
+      </p>
+
+      <div class="perspective-controls" role="group" aria-label="切換生活圈視角">
+        <button type="button" class="kiln-btn" id="view-both" aria-pressed="true" onclick="setPerspectiveView('both')">
+          並排對照兩個生活圈
+        </button>
+        <button type="button" class="kiln-btn kiln-btn-secondary" id="view-author" aria-pressed="false" onclick="setPerspectiveView('author')">
+          聚焦：作者原本的生活圈
+        </button>
+        <button type="button" class="kiln-btn kiln-btn-secondary" id="view-wife" aria-pressed="false" onclick="setPerspectiveView('wife')">
+          聚焦：太太公司的真實縮影
+        </button>
+      </div>
+
+      <div class="card-grid">
+        <article class="circle-card" id="card-author">
+          <div class="tag-row">
+            <span class="kiln-tag">生活圈 A</span>
+            <span class="kiln-tag">過去的體感距離</span>
+          </div>
+          <h3>作者身邊的同學與朋友</h3>
+          <p class="prose-muted">
+            身旁的同學或朋友，要嘛「本來就是台北人」，要嘛在畢業後乾脆回自己家鄉，或是南下台中、台南、高雄等中南部六都工作，印象中幾乎沒有典型的北漂族。
+          </p>
+          <p class="prose-muted">
+            <strong>結果：</strong>雖然常在新聞媒體或網路論壇看到「北漂很辛苦」，但因缺乏身邊具體案例，「數字就只是數字，跟我有何關係。」
+          </p>
+        </article>
+
+        <article class="circle-card" id="card-wife">
+          <div class="tag-row">
+            <span class="kiln-tag">生活圈 B</span>
+            <span class="kiln-tag">全員外地人</span>
+          </div>
+          <h3>太太任職的公司群像</h3>
+          <p class="prose-muted">
+            上至老闆、下至基層員工，幾乎沒有一個台北人。大家的家鄉往往位於工作機會有限的鄉下或非都會區，缺乏符合自身專業與志趣的職務內容。
+          </p>
+          <p class="prose-muted">
+            <strong>結果：</strong>即便面對比中南部高出許多的房租與日常消費，依然選擇咬牙留在台北，把微薄的薪資增幅換成多一點點的居住空間。
+          </p>
+        </article>
+      </div>
+
+      <div class="table-wrap">
+        <table class="kiln-table" aria-label="兩個生活圈對北漂處境的結構差異">
+          <thead>
+            <tr>
+              <th scope="col">比較維度</th>
+              <th scope="col">作者原本的周邊環境</th>
+              <th scope="col">太太公司的員工結構</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>出身與地緣</td>
+              <td>台北在地人居多，或已返鄉／移居六都</td>
+              <td>上至老闆、下至基層皆為非台北人</td>
+            </tr>
+            <tr>
+              <td>退路與產業選項</td>
+              <td>專業可在中南部大城市找到對應位置</td>
+              <td>家鄉多為鄉下，缺乏適合的工作內容</td>
+            </tr>
+            <tr>
+              <td>對物價房價的感受</td>
+              <td>知道高漲趨勢，但多停留在新聞層面</td>
+              <td>直接決定能否搬離窄小租屋的生死線</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 3: Interactive Structural Trade-off Model -->
+    <section class="story-section reveal-section" aria-labelledby="sec3-heading">
+      <div class="section-header">
+        <p class="kicker">03 / STRUCTURAL DILEMMA</p>
+        <h2 id="sec3-heading" class="section-title">十年高房價與高消費之下，為何有人在台北「動彈不得」？</h2>
+      </div>
+
+      <p class="prose">
+        作者點出北漂難上加難的兩個現實推力：一是<strong>台北租房遠比中南部高，再加上偏高的日常消費</strong>，若外地人不是高薪族群，很難站穩腳步；二是<strong>這十年來台北房價與物價持續高漲</strong>。然而另一頭，台中、台南、高雄等中南部城市近年進步速度卻相當驚人。
+      </p>
+      <p class="prose-muted">
+        下方推演天平依據文章中的質性條件建構（非真實薪資統計數據）。試著點選不同角色情境，或拖曳條件滑桿，觀察「台北打拼」、「回到鄉下家鄉」與「移居台中・台南・高雄」三條路在現實中的拉扯：
+      </p>
+
+      <div class="model-shell">
+        <div>
+          <div class="preset-group">
+            <span class="kicker-zh">快速帶入文章情境</span>
+            <div class="preset-buttons" role="group" aria-label="文章人物情境預設">
+              <button type="button" class="preset-btn" id="preset-colleague" aria-pressed="true" onclick="applyPreset('colleague')">
+                太太的新進同事
+              </button>
+              <button type="button" class="preset-btn" id="preset-friend" aria-pressed="false" onclick="applyPreset('friend')">
+                作者南下的朋友
+              </button>
+              <button type="button" class="preset-btn" id="preset-squeeze" aria-pressed="false" onclick="applyPreset('squeeze')">
+                十年物價擠壓下的初階北漂
+              </button>
+            </div>
+          </div>
+
+          <div class="sliders-stack">
+            <div class="slider-field">
+              <div class="slider-header">
+                <label class="slider-label" for="slider-salary">個人薪資條件（跨過台北門檻的能力）</label>
+                <span class="slider-value" id="val-salary">中（剛獲加薪）</span>
+              </div>
+              <input type="range" id="slider-salary" min="1" max="5" step="1" value="3" oninput="onSliderChange('salary', this.value)">
+              <div class="slider-scale-hints">
+                <span>1・低薪動彈不得</span>
+                <span>3・勉強支撐</span>
+                <span>5・高薪站穩腳步</span>
+              </div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label class="slider-label" for="slider-jobs">家鄉／中南部適配職缺豐富度</label>
+                <span class="slider-value" id="val-jobs">低（鄉下無適合工作）</span>
+              </div>
+              <input type="range" id="slider-jobs" min="1" max="5" step="1" value="1" oninput="onSliderChange('jobs', this.value)">
+              <div class="slider-scale-hints">
+                <span>1・鄉下幾乎無缺</span>
+                <span>3・部分產業可行</span>
+                <span>5・中南部大城選擇多</span>
+              </div>
+            </div>
+
+            <div class="slider-field">
+              <div class="slider-header">
+                <label class="slider-label" for="slider-comfort">對居住空間與生活舒適度的重視</label>
+                <span class="slider-value" id="val-comfort">高（急需換大一點租屋）</span>
+              </div>
+              <input type="range" id="slider-comfort" min="1" max="5" step="1" value="4" oninput="onSliderChange('comfort', this.value)">
+              <div class="slider-scale-hints">
+                <span>1・先求有住處</span>
+                <span>3・期待基本舒適</span>
+                <span>5・極重視居住品質</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="model-output" aria-live="polite">
+          <div class="diagnosis-header">
+            <p class="kicker-zh">推演結果解讀</p>
+            <h3 class="diagnosis-title" id="diag-title">剛跨出「動彈不得」的臨界點，加薪優先換取居住尊嚴</h3>
+            <p class="diagnosis-note" id="diag-note">
+              因為家鄉缺乏合適的工作內容，離開台北並非選項；當薪資終於跨過門檻，最迫切的改變不是額外享樂，而是換到一間大一點、舒適一點的租屋。
+            </p>
+          </div>
+
+          <div class="chart-legend" aria-label="圖表圖例">
+            <span class="legend-item"><span class="legend-swatch swatch-taipei"></span>留在台北</span>
+            <span class="legend-item"><span class="legend-swatch swatch-south"></span>中南部六都（台中・台南・高雄）</span>
+            <span class="legend-item"><span class="legend-swatch swatch-home"></span>回到鄉下家鄉</span>
+          </div>
+
+          <div class="chart-container" id="tradeoff-chart-wrap">
+            <svg id="tradeoff-svg" viewBox="0 0 460 280" role="img" aria-label="三地工作與生活維度推演比較長條圖"></svg>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <span class="kpi-label">台北「動彈不得」風險</span>
+              <span class="kpi-val" id="kpi-lock">中度緊繃</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">中南部城市替代吸引力</span>
+              <span class="kpi-val" id="kpi-south">尚未形成拉力</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: The Unanswered Question -->
+    <section class="story-section reveal-section" aria-labelledby="sec4-heading">
+      <div class="section-header">
+        <p class="kicker">04 / UNFINISHED CONVERSATION</p>
+        <h2 id="sec4-heading" class="section-title">未完的提問：「為何要留在台北工作呢？」</h2>
+      </div>
+
+      <p class="prose">
+        文章最後，作者並未替北漂族下定論。他看見了中南部大城市近年飛快的進步，也理解換個地方工作或許不是壞事；但同時，他也決定改天有機會，一定要好好跟太太的同事們聊一聊：<strong>在這麼辛苦的條件下，為何還是選擇留在台北？</strong>
+      </p>
+      <p class="prose-muted">
+        結合文章提到的線索，點選下方四種可能的回答角度，思考「留下」背後的真實考量：
+      </p>
+
+      <div class="voice-grid" role="group" aria-label="留在台北的四種可能對話角度">
+        <button type="button" class="voice-card" id="voice-0" aria-pressed="true" onclick="selectVoice(0)">
+          <span class="voice-card-num">ANGLE 01</span>
+          <h3 class="voice-card-title">專業舞台的不可替代性</h3>
+          <p class="voice-card-sub">延續太太提到的關鍵：「家鄉沒有適合的工作內容」</p>
+        </button>
+
+        <button type="button" class="voice-card" id="voice-1" aria-pressed="false" onclick="selectVoice(1)">
+          <span class="voice-card-num">ANGLE 02</span>
+          <h3 class="voice-card-title">苦熬後的空間贖回</h3>
+          <p class="voice-card-sub">延續新進同事的自評：「終於能換到大一點的租屋」</p>
+        </button>
+
+        <button type="button" class="voice-card" id="voice-2" aria-pressed="false" onclick="selectVoice(2)">
+          <span class="voice-card-num">ANGLE 03</span>
+          <h3 class="voice-card-title">異鄉人的同溫社群</h3>
+          <p class="voice-card-sub">延續公司的組成：「上至老闆、下至基層都不是台北人」</p>
+        </button>
+
+        <button type="button" class="voice-card" id="voice-3" aria-pressed="false" onclick="selectVoice(3)">
+          <span class="voice-card-num">ANGLE 04</span>
+          <h3 class="voice-card-title">南下轉換的門檻成本</h3>
+          <p class="voice-card-sub">回應作者的提問：「台中、台南、高雄進步驚人，但⋯⋯」</p>
+        </button>
+      </div>
+
+      <div class="voice-detail" id="voice-detail" aria-live="polite">
+        <p class="kicker-zh" id="voice-detail-kicker">對話推想 01｜工作內容與產業聚落</p>
+        <p class="prose" id="voice-detail-text">
+          對許多專業者而言，「輕鬆一點」並不能補償「做不到想做的工作」。當家鄉仍是傳統或鄉村型態時，台北雖然房租高昂，卻往往是唯一能讓專業持續累積與對話的地方。
+        </p>
+      </div>
+
+      <div class="poll-strip">
+        <div>
+          <p class="kicker-zh">讀後感思</p>
+          <p class="prose"><strong>讀完這篇觀察，哪一個片段最讓你感受到「數字之外的真實重量」？</strong></p>
+        </div>
+        <div class="poll-options" role="group" aria-label="選擇最有感的段落">
+          <button type="button" class="preset-btn" id="poll-0" aria-pressed="false" onclick="selectPoll(0)">
+            薪資讓我動彈不得，一直想搬家卻搬不了
+          </button>
+          <button type="button" class="preset-btn" id="poll-1" aria-pressed="false" onclick="selectPoll(1)">
+            整間公司從老闆到員工，竟然沒有台北人
+          </button>
+          <button type="button" class="preset-btn" id="poll-2" aria-pressed="false" onclick="selectPoll(2)">
+            身邊有人苦熬時，數字才不再只是數字
+          </button>
+        </div>
+        <div class="poll-reply" id="poll-reply" hidden></div>
+      </div>
+    </section>
+
+    <!-- Colophon -->
+    <footer class="colophon">
+      <div>資料來源：整理自《一個工程師的管理之旅》網誌文章〈原來北漂這麼辛苦〉（2026年12月18日）。</div>
+      <div>作者脈絡：理工博士、大學兼任助理教授、B2B 公司共同創辦人與 MBA 進修者，長期記錄工程、管理與生活觀察。</div>
+    </footer>
+  </main>
+
+  <script>
+    const BEATS = [
+      {
+        badge: `反應階段 01 / 03`,
+        heading: `直覺上的落差：「都這年紀了，還在為租屋煩惱？」`,
+        body: `乍聽之下，作者的第一反應是「哪有可能」——這位新進同事「年齡也不小了」，竟然熬到現在還因為租屋環境不佳、薪資卡關而無法搬家。以他過去的生活圈經驗來看，這件事起初顯得難以置信。`
+      },
+      {
+        badge: `反應階段 02 / 03`,
+        heading: `仔細一想的合理性：「高房租加上高消費，非高薪真的很難站穩」`,
+        body: `冷靜下來後，作者意識到這完全合理。台北的房租遠高於中南部，日常消費也偏高，加上這十年來房價與物價持續上漲，只要不在高薪族群裡，原本的薪水確實可能讓人連換一間舒適一點的租屋都「動彈不得」。`
+      },
+      {
+        badge: `反應階段 03 / 03`,
+        heading: `情緒上的同理：「否則數字就只是數字，跟我有何關係」`,
+        body: `過去在新聞與論壇上看過無數次北漂辛苦的討論，但當身邊真實出現這樣一位苦苦煎熬的人，作者才真切感到心酸。冰冷的房價與物價統計，唯有貼近具體的人生處境，才會轉化為真正的同理。`
+      }
+    ];
+
+    const VOICES = [
+      {
+        kicker: `對話推想 01｜工作內容與產業聚落`,
+        text: `對許多專業者而言，家鄉的「輕鬆」往往伴隨著職涯選項的空白。正如太太所說，那邊是鄉下、沒有適合她的工作內容——留在台北不是執著繁華，而是為了守住能發揮所長的職務內容。`
+      },
+      {
+        kicker: `對話推想 02｜苦熬之後的尊嚴贖回`,
+        text: `在之前的公司動彈不得，往往不是因為不想改善生活，而是薪資只夠應付基本房租與日常開銷。換工作後能「搬到大一點、舒適一點的租屋」，正是北漂多年後終於看見的一道實際曙光。`
+      },
+      {
+        kicker: `對話推想 03｜全公司都是外地人的共感`,
+        text: `當上至老闆、下至基層全都是非台北人，這間公司本身就成了一個「北漂共同體」。大家彼此理解在台北打拼的代價，反而比回到熟人社會的鄉下更能找到同頻的夥伴。`
+      },
+      {
+        kicker: `對話推想 04｜中南部進步與轉換成本的權衡`,
+        text: `作者看到台中、台南、高雄近年進步驚人，但對已在台北累積幾年資歷的外地人來說，重新跨縣市轉換跑道意味著重新適應人脈、產業鏈與薪資結構——這也是「為何還沒離開」的現實門檻。`
+      }
+    ];
+
+    const POLL_REPLIES = [
+      `這句自評之所以刺痛人心，是因為它把抽象的「高房租」具象成一個每天醒來都要面對的狹小房間——薪水停滯時，連換個喘息空間的自由都被鎖住了。`,
+      `一間公司裡「上至老闆、下至員工全無台北人」，打破了「只有基層才北漂」的刻板印象，也揭示了產業與人才高度向台北集中的結構現實。`,
+      `「否則數字就只是數字，跟我有何關係」是整篇文章最誠實的反思：我們對社會處境的理解，往往要等到生活圈出現交集，才真正開始。`
+    ];
+
+    const SALARY_LABELS = [``, `極低（嚴重卡關）`, `偏低（僅夠餬口）`, `中（剛獲加薪）`, `中高（漸有餘裕）`, `高（高薪族群）`];
+    const JOB_LABELS = [``, `低（鄉下無適合工作）`, `偏低（選擇極少）`, `中（偶有對應職缺）`, `中高（次級都會可選）`, `高（中南部大城選擇多）`];
+    const COMFORT_LABELS = [``, `低（只求容身處）`, `偏低（能住即可）`, `中（期待基本整潔）`, `高（急需換大一點租屋）`, `極高（重度在意空間品質）`];
+
+    const state = {
+      salary: 3,
+      jobs: 1,
+      comfort: 4
+    };
+
+    function selectBeat(index) {
+      for (let i = 0; i < BEATS.length; i++) {
+        const btn = document.getElementById(`beat-btn-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === index ? `true` : `false`);
+      }
+      const item = BEATS[index];
+      if (!item) return;
+      const badgeEl = document.getElementById(`beat-badge`);
+      const headEl = document.getElementById(`beat-heading`);
+      const bodyEl = document.getElementById(`beat-body`);
+      if (badgeEl) badgeEl.textContent = item.badge;
+      if (headEl) headEl.textContent = item.heading;
+      if (bodyEl) bodyEl.textContent = item.body;
+    }
+
+    function setPerspectiveView(mode) {
+      const btnBoth = document.getElementById(`view-both`);
+      const btnAuthor = document.getElementById(`view-author`);
+      const btnWife = document.getElementById(`view-wife`);
+      const cardAuthor = document.getElementById(`card-author`);
+      const cardWife = document.getElementById(`card-wife`);
+
+      if (btnBoth) btnBoth.setAttribute(`aria-pressed`, mode === `both` ? `true` : `false`);
+      if (btnAuthor) btnAuthor.setAttribute(`aria-pressed`, mode === `author` ? `true` : `false`);
+      if (btnWife) btnWife.setAttribute(`aria-pressed`, mode === `wife` ? `true` : `false`);
+
+      if (!cardAuthor || !cardWife) return;
+      cardAuthor.classList.remove(`is-highlighted`, `is-dimmed`);
+      cardWife.classList.remove(`is-highlighted`, `is-dimmed`);
+
+      if (mode === `author`) {
+        cardAuthor.classList.add(`is-highlighted`);
+        cardWife.classList.add(`is-dimmed`);
+      } else if (mode === `wife`) {
+        cardWife.classList.add(`is-highlighted`);
+        cardAuthor.classList.add(`is-dimmed`);
+      }
+    }
+
+    function applyPreset(name) {
+      const presets = {
+        colleague: { salary: 3, jobs: 1, comfort: 4 },
+        friend: { salary: 3, jobs: 5, comfort: 4 },
+        squeeze: { salary: 1, jobs: 2, comfort: 4 }
+      };
+      const chosen = presets[name];
+      if (!chosen) return;
+
+      state.salary = chosen.salary;
+      state.jobs = chosen.jobs;
+      state.comfort = chosen.comfort;
+
+      const sEl = document.getElementById(`slider-salary`);
+      const jEl = document.getElementById(`slider-jobs`);
+      const cEl = document.getElementById(`slider-comfort`);
+      if (sEl) sEl.value = String(state.salary);
+      if (jEl) jEl.value = String(state.jobs);
+      if (cEl) cEl.value = String(state.comfort);
+
+      updatePresetButtons(name);
+      renderTradeoffModel();
+    }
+
+    function updatePresetButtons(activeName) {
+      const names = [`colleague`, `friend`, `squeeze`];
+      for (let i = 0; i < names.length; i++) {
+        const btn = document.getElementById(`preset-${names[i]}`);
+        if (btn) btn.setAttribute(`aria-pressed`, names[i] === activeName ? `true` : `false`);
+      }
+    }
+
+    function onSliderChange(key, rawVal) {
+      const num = Math.max(1, Math.min(5, parseInt(rawVal, 10) || 1));
+      state[key] = num;
+      updatePresetButtons(``);
+      renderTradeoffModel();
+    }
+
+    function clampScore(v) {
+      return Math.max(12, Math.min(96, Math.round(v)));
+    }
+
+    function renderTradeoffModel() {
+      const s = state.salary;
+      const j = state.jobs;
+      const c = state.comfort;
+
+      const valSalary = document.getElementById(`val-salary`);
+      const valJobs = document.getElementById(`val-jobs`);
+      const valComfort = document.getElementById(`val-comfort`);
+      if (valSalary) valSalary.textContent = SALARY_LABELS[s] || ``;
+      if (valJobs) valJobs.textContent = JOB_LABELS[j] || ``;
+      if (valComfort) valComfort.textContent = COMFORT_LABELS[c] || ``;
+
+      // Qualitative structural mapping grounded strictly in the essay's logic
+      const metrics = [
+        {
+          label: `工作內容適配度`,
+          taipei: clampScore(78 + s * 4),
+          south: clampScore(26 + j * 14),
+          home: clampScore(10 + j * 11)
+        },
+        {
+          label: `租屋空間與舒適度`,
+          taipei: clampScore(18 + s * 13 - c * 4),
+          south: clampScore(58 + s * 5 + (5 - c) * 2),
+          home: clampScore(82 + s * 2)
+        },
+        {
+          label: `抗十年物價餘裕`,
+          taipei: clampScore(14 + s * 14),
+          south: clampScore(54 + s * 7),
+          home: clampScore(76 + s * 4)
+        },
+        {
+          label: `站穩腳步可行性`,
+          taipei: clampScore(22 + s * 14 - c * 2),
+          south: clampScore(34 + j * 10 + s * 4),
+          home: clampScore(28 + j * 9 + s * 3)
+        }
+      ];
+
+      // Update diagnosis text
+      const diagTitle = document.getElementById(`diag-title`);
+      const diagNote = document.getElementById(`diag-note`);
+      const kpiLock = document.getElementById(`kpi-lock`);
+      const kpiSouth = document.getElementById(`kpi-south`);
+
+      let titleStr = ``;
+      let noteStr = ``;
+      let lockStr = ``;
+      let southStr = ``;
+
+      if (s <= 2 && j <= 2) {
+        titleStr = `典型「動彈不得」困境：想走無舞台，留下住不好`;
+        noteStr = `在台北的高房租與高消費雙重擠壓下，薪資只能勉強維生，想換大一點的租屋完全卡關；但家鄉缺乏適配工作，只能咬牙撐在原位。`;
+        lockStr = `高度緊繃`;
+        southStr = `受限職缺`;
+      } else if (s === 3 && j <= 2) {
+        titleStr = `剛跨出「動彈不得」的臨界點，加薪優先換取居住尊嚴`;
+        noteStr = `因為家鄉缺乏合適的工作內容，離開台北並非選項；當薪資終於跨過門檻，最迫切的改變不是額外享樂，而是換到一間大一點、舒適一點的租屋。`;
+        lockStr = `中度緊繃`;
+        southStr = `尚未形成拉力`;
+      } else if (j >= 4 && s <= 4) {
+        titleStr = `中南部大城市出現實質拉力：換個地方工作並非壞事`;
+        noteStr = `當家鄉或台中、台南、高雄已有成熟職缺，加上近年城市進步快速，離開台北能同時換取更寬敞的住處與對抗物價的生活餘裕。`;
+        lockStr = `可選擇退出`;
+        southStr = `強烈替代優勢`;
+      } else if (s >= 4) {
+        titleStr = `跨越高薪門檻：具備在台北站穩腳步的籌碼`;
+        noteStr = `如作者所言，只有跨入較高薪資族群，才比較有餘裕消化台北這十年來上漲的房價與生活成本，逐步建立穩定的居住品質。`;
+        lockStr = `壓力可控`;
+        southStr = `視職涯取捨`;
+      } else {
+        titleStr = `在職涯發展與居住舒適度之間反覆拉鋸`;
+        noteStr = `台北的工作機會與中南部的生活餘裕各有吸引力，任何一次薪資調整或房租調漲，都會讓「留或走」的天平重新傾斜。`;
+        lockStr = `中度緊繃`;
+        southStr = `持續觀望`;
+      }
+
+      if (diagTitle) diagTitle.textContent = titleStr;
+      if (diagNote) diagNote.textContent = noteStr;
+      if (kpiLock) kpiLock.textContent = lockStr;
+      if (kpiSouth) kpiSouth.textContent = southStr;
+
+      // Render SVG horizontal grouped bars (Kiln aesthetic: square ends, 1px sumi baseline, linen gridlines)
+      const svg = document.getElementById(`tradeoff-svg`);
+      if (!svg) return;
+
+      const leftPad = 128;
+      const rightPad = 24;
+      const chartW = 460 - leftPad - rightPad;
+      const rowH = 62;
+      const topPad = 14;
+      const barH = 11;
+      const barGap = 4;
+
+      let parts = [];
+
+      // Vertical gridlines at 25%, 50%, 75%, 100%
+      const ticks = [0, 25, 50, 75, 100];
+      for (let t = 0; t < ticks.length; t++) {
+        const x = leftPad + (ticks[t] / 100) * chartW;
+        const strokeColor = ticks[t] === 0 ? `var(--outline)` : `var(--outline-variant)`;
+        const strokeW = ticks[t] === 0 ? `1` : `1`;
+        parts.push(`<line x1="${x}" y1="8" x2="${x}" y2="${topPad + metrics.length * rowH - 10}" stroke="${strokeColor}" stroke-width="${strokeW}" />`);
+        const tickLabel = ticks[t] === 0 ? `低` : ticks[t] === 50 ? `中` : ticks[t] === 100 ? `高` : ``;
+        if (tickLabel) {
+          parts.push(`<text x="${x}" y="${topPad + metrics.length * rowH + 6}" text-anchor="middle" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-body)">${tickLabel}</text>`);
+        }
+      }
+
+      for (let i = 0; i < metrics.length; i++) {
+        const m = metrics[i];
+        const y0 = topPad + i * rowH;
+
+        // Category label
+        parts.push(`<text x="${leftPad - 10}" y="${y0 + 23}" text-anchor="end" fill="var(--on-surface)" font-size="12.5" font-weight="500" font-family="var(--font-body)">${m.label}</text>`);
+
+        const wTaipei = (m.taipei / 100) * chartW;
+        const wSouth = (m.south / 100) * chartW;
+        const wHome = (m.home / 100) * chartW;
+
+        parts.push(`<rect x="${leftPad}" y="${y0 + 2}" width="${wTaipei}" height="${barH}" fill="var(--data-1)" />`);
+        parts.push(`<rect x="${leftPad}" y="${y0 + 2 + barH + barGap}" width="${wSouth}" height="${barH}" fill="var(--data-2)" />`);
+        parts.push(`<rect x="${leftPad}" y="${y0 + 2 + (barH + barGap) * 2}" width="${wHome}" height="${barH}" fill="var(--data-4)" />`);
+      }
+
+      svg.innerHTML = parts.join(``);
+    }
+
+    function selectVoice(index) {
+      for (let i = 0; i < VOICES.length; i++) {
+        const card = document.getElementById(`voice-${i}`);
+        if (card) card.setAttribute(`aria-pressed`, i === index ? `true` : `false`);
+      }
+      const chosen = VOICES[index];
+      if (!chosen) return;
+      const kickerEl = document.getElementById(`voice-detail-kicker`);
+      const textEl = document.getElementById(`voice-detail-text`);
+      if (kickerEl) kickerEl.textContent = chosen.kicker;
+      if (textEl) textEl.textContent = chosen.text;
+    }
+
+    function selectPoll(index) {
+      for (let i = 0; i < POLL_REPLIES.length; i++) {
+        const btn = document.getElementById(`poll-${i}`);
+        if (btn) btn.setAttribute(`aria-pressed`, i === index ? `true` : `false`);
+      }
+      const replyEl = document.getElementById(`poll-reply`);
+      if (!replyEl) return;
+      replyEl.hidden = false;
+      replyEl.textContent = POLL_REPLIES[index] || ``;
+    }
+
+    function initRevealObserver() {
+      if (typeof IntersectionObserver === `undefined`) return;
+      const sections = document.querySelectorAll(`.reveal-section`);
+      for (let i = 0; i < sections.length; i++) {
+        sections[i].classList.add(`is-pending`);
+      }
+      const observer = new IntersectionObserver(function(entries, obs) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.remove(`is-pending`);
+            obs.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.1 });
+      for (let i = 0; i < sections.length; i++) {
+        observer.observe(sections[i]);
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function() {
+      renderTradeoffModel();
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>
