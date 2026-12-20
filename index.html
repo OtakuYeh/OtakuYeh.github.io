@@ -108,30 +108,50 @@
       gap: 12px;
     }
 
-    .post-item a {
+    .post-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       padding: 12px 16px;
       border-radius: 12px;
       background: var(--accent-soft);
-      color: #1d4ed8;
-      text-decoration: none;
-      font-weight: 600;
       transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
-    .post-item a:hover {
+    .post-item:hover {
       background: #dbeafe;
       transform: translateY(-1px);
     }
 
-    .post-main {
+    .post-link {
       display: flex;
       align-items: center;
       gap: 14px;
+      flex: 1;
       min-width: 0;
+      color: #1d4ed8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .post-link::after {
+      content: "→";
+      margin-left: auto;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .post-thumb-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+      text-decoration: none;
+      color: #1d4ed8;
+      font-size: 0.78rem;
+      font-weight: 600;
     }
 
     .post-thumb {
@@ -141,31 +161,18 @@
       border-radius: 8px;
       border: 1px solid #bfdbfe;
       background: #ffffff;
-      flex-shrink: 0;
-    }
-
-    .post-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
+      display: block;
     }
 
     .comic-badge {
       display: inline-block;
-      width: fit-content;
       padding: 2px 8px;
       border-radius: 999px;
       background: #2563eb;
       color: #ffffff;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 600;
-    }
-
-    .post-item a::after {
-      content: "→";
-      font-size: 1.1rem;
-      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     /* 空白區塊提示 */
@@ -190,6 +197,10 @@
     @media (max-width: 600px) {
       .hero, .section {
         padding: 20px;
+      }
+
+      .post-item {
+        flex-wrap: wrap;
       }
 
       .post-thumb {
@@ -217,46 +228,38 @@
       <h2 class="section-title" id="sec-blog">Blog 文章</h2>
       <ul class="post-list">
         <li class="post-item">
-          <a href="https://otakuyeh.github.io/blog/bettingthinking-and-accountability.html">
-            <span class="post-main">
-              <span class="post-meta">
-                <span>「下注思維」與「當責」：別讓不用負責的人替你做決定</span>
-              </span>
-            </span>
+          <a class="post-link" href="https://otakuyeh.github.io/blog/bettingthinking-and-accountability.html">
+            「下注思維」與「當責」：別讓不用負責的人替你做決定
           </a>
         </li>
         <li class="post-item">
-          <a href="https://otakuyeh.github.io/blog/the-cost-of-moving-to-taipei.html">
-            <span class="post-main">
-              <img
-                class="post-thumb"
-                src="blog/the-cost-of-moving-to-taipei.webp"
-                alt="原來北漂這麼辛苦漫畫縮圖"
-                loading="lazy"
-              />
-              <span class="post-meta">
-                <span>原來北漂這麼辛苦：數字之外的台北生活圈視差</span>
-                <span class="comic-badge">漫畫版</span>
-              </span>
-            </span>
+          <a class="post-link" href="https://otakuyeh.github.io/blog/the-cost-of-moving-to-taipei.html">
+            原來北漂這麼辛苦：數字之外的台北生活圈視差
+          </a>
+          <a
+            class="post-thumb-link"
+            href="blog/comics/the-cost-of-moving-to-taipei.webp"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="開啟漫畫版大圖"
+          >
+            <img
+              class="post-thumb"
+              src="blog/comics/the-cost-of-moving-to-taipei.webp"
+              alt="原來北漂這麼辛苦漫畫縮圖"
+              loading="lazy"
+            />
+            <span class="comic-badge">漫畫版</span>
           </a>
         </li>
         <li class="post-item">
-          <a href="https://otakuyeh.github.io/blog/habits-start-with-routine.html">
-            <span class="post-main">
-              <span class="post-meta">
-                <span>重塑習慣，從改變常規開始</span>
-              </span>
-            </span>
+          <a class="post-link" href="https://otakuyeh.github.io/blog/habits-start-with-routine.html">
+            重塑習慣，從改變常規開始
           </a>
         </li>
         <li class="post-item">
-          <a href="https://otakuyeh.github.io/blog/stay-patient-for-success.html">
-            <span class="post-main">
-              <span class="post-meta">
-                <span>《納瓦爾寶典》讀書筆記：成功需要時間，你要保持耐心</span>
-              </span>
-            </span>
+          <a class="post-link" href="https://otakuyeh.github.io/blog/stay-patient-for-success.html">
+            《納瓦爾寶典》讀書筆記：成功需要時間，你要保持耐心
           </a>
         </li>
       </ul>
