@@ -105,15 +105,15 @@
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .post-item a {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px 16px;
+      gap: 14px;
+      padding: 12px 16px;
       border-radius: 12px;
       background: var(--accent-soft);
       color: #1d4ed8;
@@ -125,6 +125,41 @@
     .post-item a:hover {
       background: #dbeafe;
       transform: translateY(-1px);
+    }
+
+    .post-main {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .post-thumb {
+      width: 84px;
+      height: 63px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #bfdbfe;
+      background: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .post-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .comic-badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
     }
 
     .post-item a::after {
@@ -156,6 +191,11 @@
       .hero, .section {
         padding: 20px;
       }
+
+      .post-thumb {
+        width: 72px;
+        height: 54px;
+      }
     }
   </style>
 </head>
@@ -178,22 +218,45 @@
       <ul class="post-list">
         <li class="post-item">
           <a href="https://otakuyeh.github.io/blog/bettingthinking-and-accountability.html">
-            《高勝算決策》「下注思維」與「當責」：別讓不用負責的人替你做決定
+            <span class="post-main">
+              <span class="post-meta">
+                <span>「下注思維」與「當責」：別讓不用負責的人替你做決定</span>
+              </span>
+            </span>
           </a>
         </li>
         <li class="post-item">
           <a href="https://otakuyeh.github.io/blog/the-cost-of-moving-to-taipei.html">
-            《生活感想》原來北漂這麼辛苦：數字之外的台北生活圈視差
+            <span class="post-main">
+              <img
+                class="post-thumb"
+                src="blog/the-cost-of-moving-to-taipei.webp"
+                alt="原來北漂這麼辛苦漫畫縮圖"
+                loading="lazy"
+              />
+              <span class="post-meta">
+                <span>原來北漂這麼辛苦：數字之外的台北生活圈視差</span>
+                <span class="comic-badge">漫畫版</span>
+              </span>
+            </span>
           </a>
         </li>
         <li class="post-item">
           <a href="https://otakuyeh.github.io/blog/habits-start-with-routine.html">
-            《高勝算決策》重塑習慣，從改變常規開始
+            <span class="post-main">
+              <span class="post-meta">
+                <span>重塑習慣，從改變常規開始</span>
+              </span>
+            </span>
           </a>
         </li>
         <li class="post-item">
           <a href="https://otakuyeh.github.io/blog/stay-patient-for-success.html">
-            《納瓦爾寶典》成功需要時間，你要保持耐心
+            <span class="post-main">
+              <span class="post-meta">
+                <span>《納瓦爾寶典》讀書筆記：成功需要時間，你要保持耐心</span>
+              </span>
+            </span>
           </a>
         </li>
       </ul>
