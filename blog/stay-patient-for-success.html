@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>成功需要時間，你要保持耐心——《納瓦爾寶典》讀書筆記</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay (Kiln) */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (CJK-first pairing per design_foundation.md) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --label-tracking: 0.14em;
+
+      /* Semantic */
+      --positive: #3d6342;
+      --warning: #8a6f48;
+      --focus: var(--primary);
+
+      /* Type scale: Narrative */
+      --display-size: clamp(2.15rem, 1.35rem + 3.1vw, 3.65rem);
+      --headline-size: clamp(1.55rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* ══ PIN CORE — sticky scrollytelling mechanism ══════════════════════════ */
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      overflow-x: clip;
+    }
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .scrolly-graphic {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: var(--space-lg) 0;
+    }
+    .steps {
+      padding: 32vh 0;
+    }
+    .step {
+      min-height: 76vh;
+      display: grid;
+      align-content: center;
+    }
+    @media (max-width: 860px) {
+      .scrolly { grid-template-columns: 1fr; }
+      .scrolly-graphic {
+        height: auto;
+        min-height: 54vh;
+        background: var(--background);
+        z-index: 2;
+        padding: var(--space-md) 0;
+        border-bottom: var(--rule-linen);
+      }
+      .steps { padding: 8vh 0 14vh; }
+      .step { min-height: 56vh; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+    /* ══ end PIN CORE ════════════════════════════════════════════════════════ */
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin: 0;
+      max-width: 65ch;
+      line-height: 1.72;
+    }
+
+    .label-mono {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+    .label-zh {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      text-transform: none;
+      color: var(--secondary);
+    }
+
+    /* Kiln Signature 1: Vertical Cinnabar Seal Stamp */
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      line-height: 1.25;
+      flex-shrink: 0;
+      user-select: none;
+      background: var(--background);
+    }
+
+    /* Kiln Signature 2: Washi-stone panel with 2px sumi left spine */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .washi-card--moss {
+      border-left: var(--rule-moss-left);
+    }
+    .washi-card--cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 500;
+      margin-top: var(--space-xs);
+    }
+
+    /* Hero Masthead */
+    .hero {
+      padding: var(--space-2xl) 0 var(--space-xl);
+      border-bottom: var(--rule-linen);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+    }
+    .hero-title-group {
+      display: grid;
+      gap: var(--space-sm);
+      max-width: 780px;
+    }
+    .hero-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      background: var(--surface-container-low);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-sm);
+    }
+    .hero-lede {
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+      max-width: 58ch;
+    }
+    .hero-meta-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md) var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: var(--rule-linen);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+    .scroll-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+
+    /* Section Structure */
+    .section-block {
+      padding: var(--space-2xl) 0;
+      border-bottom: var(--rule-linen);
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-xl);
+      max-width: 720px;
+    }
+    .section-title {
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      font-weight: 600;
+    }
+    .section-lead {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      margin-top: var(--space-xs);
+    }
+
+    /* Scrollytelling Visual Panel */
+    .graphic-panel {
+      width: 100%;
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .graphic-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--rule-linen);
+    }
+    .graphic-svg-wrap {
+      width: 100%;
+      min-height: 300px;
+    }
+    .graphic-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+    .graphic-caption-bar {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-sm) var(--space-md);
+      align-items: baseline;
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+    .graphic-stage-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-primary);
+      background: var(--primary);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .graphic-stage-note {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Scrollytelling Step Cards */
+    .step-card {
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      opacity: 0.48;
+      transform: translateY(8px);
+      transition: opacity var(--dur-long) var(--ease-out),
+                  transform var(--dur-long) var(--ease-out),
+                  border-color var(--dur-short) var(--ease-out),
+                  background-color var(--dur-short) var(--ease-out);
+    }
+    .step.is-active .step-card {
+      opacity: 1;
+      transform: translateY(0);
+      border-left-color: var(--outline);
+      background: var(--surface-container);
+    }
+    .step-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .step-card h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+    }
+    .step-quote {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      color: var(--secondary);
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+      margin-top: var(--space-xs);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    /* SVG Styles using Kiln tokens only */
+    .svg-axis { stroke: var(--outline); stroke-width: 1.25; fill: none; }
+    .svg-grid { stroke: var(--outline-variant); stroke-width: 1; fill: none; }
+    .svg-label { font-family: var(--font-body); font-size: 12px; fill: var(--on-surface-variant); }
+    .svg-label-strong { font-family: var(--font-headline); font-size: 13px; font-weight: 600; fill: var(--on-surface); }
+    .svg-label-moss { font-family: var(--font-body); font-size: 12px; font-weight: 600; fill: var(--secondary); }
+    .svg-label-cinnabar { font-family: var(--font-body); font-size: 12px; font-weight: 600; fill: var(--tertiary); }
+    .svg-label-mono { font-family: var(--font-label); font-size: 11px; fill: var(--on-surface-variant); }
+
+    .svg-zone-uncertain {
+      fill: var(--surface-container);
+      opacity: 0;
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+    .svg-curve-expect {
+      stroke: var(--data-context);
+      stroke-width: 1.75;
+      stroke-dasharray: 5 5;
+      fill: none;
+      opacity: 0;
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+    .svg-curve-burnout {
+      stroke: var(--data-2);
+      stroke-width: 2;
+      stroke-dasharray: 4 3;
+      fill: none;
+      opacity: 0;
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+    .svg-curve-compound {
+      stroke: var(--data-1);
+      stroke-width: 2.5;
+      fill: none;
+      stroke-linecap: square;
+      stroke-dasharray: 760;
+      stroke-dashoffset: 760;
+      transition: stroke-dashoffset var(--dur-long) var(--ease-out), opacity var(--dur-long) var(--ease-out);
+    }
+    .svg-layer {
+      opacity: 0;
+      transition: opacity var(--dur-long) var(--ease-out);
+    }
+    .svg-layer.is-on { opacity: 1; }
+    .svg-node-origin { fill: var(--primary); }
+    .svg-node-moss { fill: var(--secondary); }
+    .svg-node-cinnabar { fill: var(--tertiary); }
+    .svg-node-ring { fill: var(--background); stroke: var(--tertiary); stroke-width: 2; }
+    .svg-karma-loop {
+      stroke: var(--data-4);
+      stroke-width: 1.5;
+      stroke-dasharray: 3 3;
+      fill: none;
+    }
+
+    /* Interactive Section II: Practice Bench */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .lab-controls {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .control-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-value-readout {
+      font-family: var(--font-label);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: stretch;
+    }
+    .kiln-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      background: var(--background);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+      flex: 1 1 160px;
+    }
+    .kiln-btn:hover {
+      background: var(--surface-container);
+    }
+    .kiln-btn:active {
+      background: var(--surface-container-high);
+    }
+    .kiln-btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      padding-top: var(--space-sm);
+      border-top: var(--rule-linen);
+    }
+    .preset-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-linen);
+      background: var(--background);
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out);
+    }
+    .preset-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .preset-btn[aria-pressed="true"] {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Range Slider styled in Kiln ink */
+    .kiln-range {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      background: transparent;
+      cursor: pointer;
+      margin: 0;
+    }
+    .kiln-range::-webkit-slider-runnable-track {
+      height: 4px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .kiln-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      margin-top: -8px;
+      background: var(--primary);
+      border: 2px solid var(--background);
+      border-radius: var(--rounded);
+      box-shadow: 0 0 0 1px var(--outline);
+    }
+    .kiln-range::-moz-range-track {
+      height: 4px;
+      background: var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .kiln-range::-moz-range-thumb {
+      width: 20px;
+      height: 20px;
+      background: var(--primary);
+      border: 2px solid var(--background);
+      border-radius: var(--rounded);
+    }
+
+    .lab-outputs {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .lab-chart-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .lab-chart-box {
+      min-height: 220px;
+      width: 100%;
+    }
+    .lab-insight {
+      background: var(--surface-container);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Section III: Paradox & Dual Track Table / Cards */
+    .paradox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+    .kiln-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-lg);
+    }
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96rem;
+    }
+    .kiln-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+      padding: var(--space-md) var(--space-md) var(--space-sm);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+    .kiln-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      line-height: 1.65;
+    }
+    .kiln-table tbody td:first-child {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    /* Reflection Lenses (Section IV) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .lens-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .lens-card h3 {
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+    }
+    .lens-divider {
+      height: 1px;
+      background: var(--outline-variant);
+      margin: var(--space-xs) 0;
+    }
+
+    /* Closing & Source Note */
+    .closing-banner {
+      padding: var(--space-2xl) 0;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .closing-quote {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--on-surface);
+      max-width: 34ch;
+    }
+    .source-footer {
+      padding: var(--space-xl) 0 var(--space-2xl);
+      border-top: var(--rule-sumi);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .lab-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .wrap { padding: 0 var(--space-md); }
+      .hero { padding: var(--space-xl) 0 var(--space-lg); }
+      .section-block { padding: var(--space-xl) 0; }
+      .hero-top { gap: var(--space-md); }
+      .kiln-table tbody td:first-child { white-space: normal; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- ══ Opening Masthead ══ -->
+    <header class="hero">
+      <div class="hero-top">
+        <div class="hero-title-group">
+          <div class="hero-kicker-row">
+            <span class="label-mono">NAVAL RAVIKANT · CHAPTER III</span>
+            <span class="tag">一個工程師的管理之旅</span>
+            <span class="tag">讀書筆記</span>
+          </div>
+          <h1 class="display">成功需要時間，你要保持耐心</h1>
+          <div class="subhead-moss">從白手起家到財務自由：《納瓦爾寶典》（三）耐心——時間、槓桿與不被焦慮吞噬的快樂</div>
+        </div>
+        <div class="seal-stamp" aria-label="章節印記：參・耐心">參・耐心</div>
+      </div>
+
+      <div class="hero-grid">
+        <div style="display: grid; gap: var(--space-md);">
+          <p class="hero-lede">
+            這個世界講求「效率」，每個人都想一夕致富，但立即見效是不可能的。即使你已經具備了「獨樹一格的知識」、「槓桿」與真心熱愛的技能，仍必須穿越一段長度未知的「不確定的時間」。
+          </p>
+          <div class="hero-meta-bar">
+            <span>筆記日期：2024 年 1 月 29 日</span>
+            <span>作者視角：理工博士 × 創業管理 × MBA 進修</span>
+            <span>核心命題：不數日子的複利修練</span>
+          </div>
+          <div class="scroll-cue">↓ 向下捲動，沿著時間軸觀察「耐心與複利」的六個轉折</div>
+        </div>
+
+        <aside class="washi-card washi-card--cinnabar" aria-label="核心警語">
+          <div class="label-zh" style="color: var(--tertiary);">核心提醒</div>
+          <p style="margin-top: var(--space-sm); font-family: var(--font-headline); font-weight: 500; font-size: 1.1rem; line-height: 1.6;">
+            「不要數日子，一旦這麼做，你會耗盡心力。」
+          </p>
+          <div class="note" style="margin-top: var(--space-sm);">
+            在成功真正來臨之前，計較時間與付出，往往是讓人提前退場的原因。
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- ══ Section I: Sticky Scrollytelling ══ -->
+    <section class="section-block" aria-labelledby="scrolly-heading">
+      <div class="section-header">
+        <span class="label-mono">01 · THE UNCERTAIN TIME</span>
+        <h2 class="section-title" id="scrolly-heading">為什麼具備了一切條件，還是必須等待一段「不確定的時間」？</h2>
+        <p class="section-lead">
+          工程思維追求效率與可預測的輸出，但個人成長與財富累積是非線性的。以下六個節奏，拆解《納瓦爾寶典》如何看待「準備、行動、等待與翻轉」。
+        </p>
+      </div>
+
+      <div class="scrolly">
+        <!-- Sticky Graphic -->
+        <figure class="scrolly-graphic">
+          <div class="graphic-panel">
+            <div class="graphic-header">
+              <span class="label-zh">模型圖譜：耐心複利與線性期待的落差</span>
+              <span class="label-mono" id="graphic-step-counter">01 / 06</span>
+            </div>
+
+            <div class="graphic-svg-wrap">
+              <svg class="graphic-svg" viewBox="0 0 640 420" role="img" aria-label="耐心複利與線性期待對照曲線圖">
+                <!-- Gridlines -->
+                <line class="svg-grid" x1="64" y1="90" x2="600" y2="90"></line>
+                <line class="svg-grid" x1="64" y1="185" x2="600" y2="185"></line>
+                <line class="svg-grid" x1="64" y1="280" x2="600" y2="280"></line>
+
+                <!-- Uncertain time zone (Beat 3+) -->
+                <rect id="svg-uncertain-zone" class="svg-zone-uncertain" x="150" y="45" width="215" height="315"></rect>
+
+                <!-- Axes -->
+                <line class="svg-axis" x1="64" y1="360" x2="604" y2="360"></line>
+                <line class="svg-axis" x1="64" y1="360" x2="64" y2="40"></line>
+                <text class="svg-label" x="598" y="384" text-anchor="end">時間推進（投入與堅持）→</text>
+                <text class="svg-label" x="72" y="52">累積價值 / 內在狀態</text>
+
+                <!-- Beat 1: Origin Foundations -->
+                <g id="layer-origin" class="svg-layer">
+                  <circle class="svg-node-origin" cx="84" cy="340" r="5"></circle>
+                  <line x1="84" y1="340" x2="84" y2="262" stroke="var(--outline-variant)" stroke-width="1.2"></line>
+                  <rect x="74" y="196" width="146" height="68" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.2"></rect>
+                  <text class="svg-label-strong" x="84" y="216">起始條件已具備</text>
+                  <text class="svg-label" x="84" y="234">· 獨樹一格的知識</text>
+                  <text class="svg-label" x="84" y="251">· 槓桿 × 熱愛 × 責任</text>
+                </g>
+
+                <!-- Beat 2: Linear Impatience Expectation -->
+                <g id="layer-expect" class="svg-layer">
+                  <path id="svg-curve-expect" class="svg-curve-expect" d="M 84 340 L 295 85" style="opacity: 1;"></path>
+                  <text class="svg-label" x="288" y="74" text-anchor="middle">世俗期待：講求效率、一夕致富</text>
+                  <line x1="195" y1="205" x2="195" y2="332" stroke="var(--outline-variant)" stroke-dasharray="2 2"></line>
+                  <text class="svg-label-mono" x="202" y="250">期待落差</text>
+                </g>
+
+                <!-- Beat 3: Uncertain Time Bracket -->
+                <g id="layer-uncertain" class="svg-layer">
+                  <line x1="150" y1="45" x2="150" y2="360" stroke="var(--outline-variant)" stroke-dasharray="4 4"></line>
+                  <line x1="365" y1="45" x2="365" y2="360" stroke="var(--outline-variant)" stroke-dasharray="4 4"></line>
+                  <text class="svg-label-strong" x="257" y="66" text-anchor="middle">「不確定的時間」</text>
+                  <text class="svg-label" x="257" y="84" text-anchor="middle">投入一切後，回報尚未顯現的平緩期</text>
+                </g>
+
+                <!-- Beat 4: Counting Days Burnout Fork -->
+                <g id="layer-burnout" class="svg-layer">
+                  <path id="svg-curve-burnout" class="svg-curve-burnout" d="M 240 330 Q 290 342 336 392" style="opacity: 1;"></path>
+                  <circle class="svg-node-ring" cx="240" cy="330" r="6"></circle>
+                  <circle class="svg-node-cinnabar" cx="336" cy="392" r="4.5"></circle>
+                  <text class="svg-label-cinnabar" x="248" y="388">一直在數日子 → 心力耗盡・失去耐心</text>
+                </g>
+
+                <!-- Beat 5: Karma Loop -->
+                <g id="layer-karma" class="svg-layer">
+                  <ellipse class="svg-karma-loop" cx="305" cy="316" rx="44" ry="20"></ellipse>
+                  <text class="svg-label-strong" x="305" y="282" text-anchor="middle">因果循環</text>
+                  <text class="svg-label" x="305" y="297" text-anchor="middle">重複模式與優缺點・放膽去做</text>
+                </g>
+
+                <!-- Main Compounding Curve (progressive stroke-dashoffset) -->
+                <path id="svg-curve-compound" class="svg-curve-compound" d="M 84 340 C 170 338, 285 335, 365 305 C 445 275, 515 180, 588 68"></path>
+
+                <!-- Beat 6: Payoff & Happiness Reminder -->
+                <g id="layer-payoff" class="svg-layer">
+                  <circle class="svg-node-moss" cx="588" cy="68" r="6"></circle>
+                  <rect x="392" y="102" width="198" height="72" rx="2" fill="var(--background)" stroke="var(--secondary)" stroke-width="1.4"></rect>
+                  <text class="svg-label-moss" x="404" y="123">應得的回報（槓桿放大）</text>
+                  <text class="svg-label" x="404" y="142">外在問題被金錢解決，</text>
+                  <text class="svg-label" x="404" y="159">但仍需「學會怎麼變快樂」。</text>
+                </g>
+
+                <!-- Active Playhead Marker -->
+                <g id="svg-playhead">
+                  <line id="playhead-drop" x1="84" y1="340" x2="84" y2="360" stroke="var(--tertiary)" stroke-width="1.2"></line>
+                  <circle id="playhead-dot" cx="84" cy="340" r="6" fill="var(--tertiary)"></circle>
+                </g>
+              </svg>
+            </div>
+
+            <div class="graphic-caption-bar">
+              <span class="graphic-stage-badge" id="graphic-stage-badge">步驟 1：立足</span>
+              <span class="graphic-stage-note" id="graphic-stage-note">先找到自己的位置，凝聚知識、槓桿與真心熱愛的技能。</span>
+            </div>
+          </div>
+        </figure>
+
+        <!-- Scroll Steps -->
+        <div class="steps" id="scrolly-steps"></div>
+      </div>
+    </section>
+
+    <!-- ══ Section II: Interactive Practice Bench ══ -->
+    <section class="section-block" aria-labelledby="lab-heading">
+      <div class="section-header">
+        <span class="label-mono">02 · PRACTICE SIMULATOR</span>
+        <h2 class="section-title" id="lab-heading">行動與心態的雙軸推演：你是「數日子」還是「樂此不疲」？</h2>
+        <p class="section-lead">
+          這不是財務試算器，而是《納瓦爾寶典》概念的動態推演台。調整心態取向、行動方式與時間跨度，觀察為何同樣的條件會走向截然不同的心力與累積結果。
+        </p>
+      </div>
+
+      <div class="lab-grid">
+        <div class="lab-controls">
+          <div class="control-group">
+            <span class="control-label">
+              <span>1. 心態模式（面對等待與付出）</span>
+            </span>
+            <div class="btn-row" role="group" aria-label="心態模式選擇">
+              <button type="button" class="kiln-btn" id="btn-mindset-counting" aria-pressed="false" onclick="setMindset('counting')">
+                算時間、斤斤計較付出
+              </button>
+              <button type="button" class="kiln-btn" id="btn-mindset-joy" aria-pressed="true" onclick="setMindset('joy')">
+                不數日子、樂此不疲堅持
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <span class="control-label">
+              <span>2. 行動策略（面對建議與不確定性）</span>
+            </span>
+            <div class="btn-row" role="group" aria-label="行動策略選擇">
+              <button type="button" class="kiln-btn" id="btn-action-wait" aria-pressed="false" onclick="setAction('wait')">
+                聽建議卻停步、一等再等
+              </button>
+              <button type="button" class="kiln-btn" id="btn-action-do" aria-pressed="true" onclick="setAction('do')">
+                放膽去做、投入因果循環
+              </button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-label" for="horizon-slider">
+              <span>3. 投入的「不確定時間」跨度（概念尺度）</span>
+              <span class="control-value-readout" id="horizon-readout">階段 7 / 10（長期深耕）</span>
+            </label>
+            <input type="range" id="horizon-slider" class="kiln-range" min="1" max="10" step="1" value="7" oninput="setHorizon(this.value)">
+            <div style="display: flex; justify-content: space-between; font-size: var(--label-size); color: var(--on-surface-variant);">
+              <span>初期（立即見效幻想）</span>
+              <span>中期（平緩等待）</span>
+              <span>長期（槓桿顯現）</span>
+            </div>
+          </div>
+
+          <div class="preset-bar">
+            <span class="label-zh">常見情境預設：</span>
+            <button type="button" class="preset-btn" id="preset-impatient" aria-pressed="false" onclick="applyPreset('impatient')">急躁試探者</button>
+            <button type="button" class="preset-btn" id="preset-hesitant" aria-pressed="false" onclick="applyPreset('hesitant')">猶豫觀察者</button>
+            <button type="button" class="preset-btn" id="preset-builder" aria-pressed="true" onclick="applyPreset('builder')">長期實踐者</button>
+          </div>
+        </div>
+
+        <div class="lab-outputs">
+          <div class="lab-metrics-row">
+            <div class="washi-card" id="card-energy">
+              <div class="label-zh">心力狀態</div>
+              <div class="value" id="out-energy" style="font-size: var(--subhead-size); margin-top: var(--space-xs);">穩定持久</div>
+              <div class="note" id="out-energy-note">把注意力放在打磨技藝，而非倒數計時。</div>
+            </div>
+
+            <div class="washi-card washi-card--moss" id="card-karma">
+              <div class="label-zh">學習與因果累積</div>
+              <div class="value" id="out-karma" style="font-size: var(--subhead-size); margin-top: var(--space-xs);">複利循環啟動</div>
+              <div class="note" id="out-karma-note">重複模式、修正優缺點，朝應得回報前進。</div>
+            </div>
+          </div>
+
+          <div class="lab-chart-panel">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-sm);">
+              <span class="label-zh">概念曲線預覽：心力餘裕（紅）與能力複利（綠）</span>
+              <span class="label-mono" id="lab-regime-tag">COMPOUNDING</span>
+            </div>
+            <div class="lab-chart-box">
+              <svg class="graphic-svg" viewBox="0 0 520 190" role="img" aria-label="概念推演曲線圖">
+                <line class="svg-grid" x1="36" y1="35" x2="500" y2="35"></line>
+                <line class="svg-grid" x1="36" y1="95" x2="500" y2="95"></line>
+                <line class="svg-axis" x1="36" y1="155" x2="500" y2="155"></line>
+                <line class="svg-axis" x1="36" y1="155" x2="36" y2="20"></line>
+                <text class="svg-label-mono" x="498" y="175" text-anchor="end">時間推進 →</text>
+                <path id="lab-path-energy" fill="none" stroke="var(--data-2)" stroke-width="2" stroke-dasharray="4 3" d=""></path>
+                <path id="lab-path-compound" fill="none" stroke="var(--data-1)" stroke-width="2.5" d=""></path>
+                <circle id="lab-dot-compound" cx="36" cy="155" r="5" fill="var(--data-1)"></circle>
+                <circle id="lab-dot-energy" cx="36" cy="40" r="4.5" fill="var(--data-2)"></circle>
+              </svg>
+            </div>
+          </div>
+
+          <div class="lab-insight">
+            <div class="label-zh">對應原文章節洞察</div>
+            <p id="out-quote" style="font-family: var(--font-headline); font-weight: 500; font-size: 1.05rem;">
+              「真正學會一樣東西的唯一方法，就是放膽去做。不計較自己的付出，不表示這件事很簡單；相反地，它其實難得要命，甚至是你要做的最困難的一件事，但也非常值得。」
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ Section III: Wealth vs Happiness Paradox ══ -->
+    <section class="section-block" aria-labelledby="paradox-heading">
+      <div class="section-header">
+        <span class="label-mono">03 · THE PARADOX OF SUCCESS</span>
+        <h2 class="section-title" id="paradox-heading">金錢能買到外在自由，卻關不掉數十年訓練出的焦慮</h2>
+        <p class="section-lead">
+          作者在讀書筆記後半段特別點出納瓦爾對「成功之後」的提醒：當我們為了賺錢把自己打造成高壓競爭的機器，往往在獲得物質自由後，依然困在慣性裡。
+        </p>
+      </div>
+
+      <div class="paradox-grid">
+        <article class="washi-card washi-card--moss">
+          <span class="label-zh">金錢的邊界：能解決的事</span>
+          <h3 style="font-size: var(--subhead-size); margin: var(--space-xs) 0 var(--space-sm);">買到物質世界裡的自由</h3>
+          <p>
+            金錢可以解決許多外在的問題，為你在物質世界裡換取時間與選擇的空間。然而，它只是一項外在工具，無法自動改寫內在狀態。
+          </p>
+        </article>
+
+        <article class="washi-card washi-card--cinnabar">
+          <span class="label-zh" style="color: var(--tertiary);">金錢的無能為力：買不到的事</span>
+          <h3 style="font-size: var(--subhead-size); margin: var(--space-xs) 0 var(--space-sm);">不會讓你快樂，也換不來平靜</h3>
+          <p>
+            金錢不會讓你快樂、不會自動解決你的健康問題、不會讓你家庭幸福，也不會讓你心情平靜。這些內在課題，必須靠另一套修練來學會。
+          </p>
+        </article>
+      </div>
+
+      <div class="kiln-table-wrap">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th>修練維度</th>
+              <th>「單純追求賺錢」的慣性陷阱</th>
+              <th>《納瓦爾寶典》建議的雙軌平衡</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>性格訓練</td>
+              <td>為了贏得競爭，長期把自己訓練成高度焦慮、壓力大、賣力工作、好勝的人。</td>
+              <td>在做困難的事創造意義的同時，保有對所學與所做之事的熱愛，不靠恐慌驅動。</td>
+            </tr>
+            <tr>
+              <td>達標之後</td>
+              <td>持續幾十年後突然賺到錢，卻發現「無法把這樣的自己關掉」，繼續活在焦慮裡。</td>
+              <td>清楚區分外在物質問題與內在幸福課題，不把賺錢的手段誤認為人生的終點。</td>
+            </tr>
+            <tr>
+              <td>時間態度</td>
+              <td>世界講求效率，天天數日子計算回報，尚未見效就耗盡心力。</td>
+              <td>接納「不確定的時間」，專注於因果循環與自身能力的重複打磨。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ══ Section IV: Three Pillars of Reflection ══ -->
+    <section class="section-block" aria-labelledby="pillars-heading">
+      <div class="section-header">
+        <span class="label-mono">04 · THREE DISCIPLINES</span>
+        <h2 class="section-title" id="pillars-heading">從工程師到管理者的筆記凝鍊：三個可以立刻校準的日常視角</h2>
+        <p class="section-lead">
+          將整篇讀書筆記的核心摘要化為三個可反覆檢視的自我提問，協助在工作、創業與學習過程中保持清醒。
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <article class="lens-card">
+          <span class="label-mono">DISCIPLINE 01</span>
+          <h3>放膽去做，別讓「建議」變成停步的藉口</h3>
+          <p>
+            別人的建議當然可以聽，但不該因此停下腳步，也不要一等再等。真正學會一樣東西的唯一方法，就是親自投入實作與試錯。
+          </p>
+          <div class="lens-divider"></div>
+          <div class="label-zh">自我校準：我現在是在收集更多建議，還是已經動手做困難的事？</div>
+        </article>
+
+        <article class="lens-card">
+          <span class="label-mono">DISCIPLINE 02</span>
+          <h3>承擔「困難卻值得」的不計較修練</h3>
+          <p>
+            不斤斤計較自己的付出，不是因為這件事很簡單——相反地，它難得要命，甚至是你最困難的一件事。但做些困難的事，才能為人生創造意義。
+          </p>
+          <div class="lens-divider"></div>
+          <div class="label-zh">自我校準：我是否正用短期得失，來衡量需要長期因果循環的事？</div>
+        </article>
+
+        <article class="lens-card">
+          <span class="label-mono">DISCIPLINE 03</span>
+          <h3>把「學會變快樂」放進同樣重要的課表</h3>
+          <p>
+            不要等到幾十年後賺到錢才驚覺關不掉焦慮。健康、家庭幸福與內心情緒的平靜，需要從現在就開始刻意練習，而非交給未來的財富代勞。
+          </p>
+          <div class="lens-divider"></div>
+          <div class="label-zh">自我校準：今天的努力，是讓自己更接近平靜，還是更依賴焦慮？</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ══ Closing Takeaway ══ -->
+    <section class="closing-banner" aria-label="結語">
+      <span class="label-mono">TAKEAWAY</span>
+      <blockquote class="closing-quote" style="margin: 0;">
+        「學會賺錢固然重要，但你也應該學會怎麼變快樂。」
+      </blockquote>
+      <p style="color: var(--on-surface-variant);">
+        在「不確定的時間」裡保持耐心，不是被動乾等，而是運用獨樹一格的知識與槓桿、放膽去做困難而有意義的事、不數日子地重複修正——同時照顧好內在的平靜與快樂。
+      </p>
+    </section>
+
+    <footer class="source-footer">
+      <div class="label-zh">資料來源與脈絡說明</div>
+      <p>
+        本頁面內容改編並整理自部落格〈一個工程師的管理之旅〉於 2024 年 1 月 29 日發表之讀書筆記：《今日閱讀: 從白手起家到財務自由 [納瓦爾寶典] (三) 耐心》（作者背景為理工博士、大學兼任助理教授、B2B 公司共同創辦人暨 MBA 進修者，記錄其跨足管理與讀書探索之感悟）。
+      </p>
+      <p>
+        頁面中的推演曲線與情境模型僅為輔助理解原文「時間、槓桿、因果循環與心態」關聯之概念示意，不構成具體財務預測。
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // ═══ Scrollytelling Beats Data (Strictly grounded in source) ════════════════
+    const STEPS = [
+      {
+        badge: `步驟 1：立足`,
+        title: `先找到自己的位置，凝聚獨特知識與槓桿`,
+        body: `成功並不是靠盲目忙碌換來的。你必須先找到自己的位置，運用你獨樹一格的知識、槓桿、真心熱愛並培養出的技能，同時勇於承擔責任，成為自己領域的佼佼者。`,
+        quote: `「利用『槓桿』，發揮你獨樹一格的知識，總有一天，你會得到應得的回報。」`,
+        note: `起點具備四項核心條件：位置、獨特知識、槓桿、熱愛與承擔責任。`,
+        dot: { x: 84, y: 340 },
+        dashOffset: 760,
+        layers: { origin: true, expect: false, uncertain: false, burnout: false, karma: false, payoff: false }
+      },
+      {
+        badge: `步驟 2：錯覺`,
+        title: `世界講求「效率」，但立即見效是不可能的`,
+        body: `現代社會與工程思維都習慣追求即時反饋與高效率，因此每個人都想一夕致富。然而真正的價值累積並非線性發生，當真實回報遠低於世俗的直線期待時，焦躁感便會浮現。`,
+        quote: `「每個人都想一夕致富，這個世界講求『效率』，但立即見效是不可能的。」`,
+        note: `虛線代表急於求成的線性幻想，實線則才剛進入平緩打底期。`,
+        dot: { x: 150, y: 338 },
+        dashOffset: 690,
+        layers: { origin: true, expect: true, uncertain: false, burnout: false, karma: false, payoff: false }
+      },
+      {
+        badge: `步驟 3：考驗`,
+        title: `即使具備了一切，仍需投入「不確定的時間」`,
+        body: `最磨人的地方在於：就算你把該準備的知識、技能與槓桿都就位了，結果也不會馬上出現。你仍必須付出一段無法事先寫進時程表的「不確定的時間」。`,
+        quote: `「即使你已具備一切，仍需投入一段『不確定的時間』。」`,
+        note: `陰影帶標示出「條件已備齊，但收穫尚未顯現」的不確定等待區間。`,
+        dot: { x: 225, y: 333 },
+        dashOffset: 605,
+        layers: { origin: true, expect: true, uncertain: true, burnout: false, karma: false, payoff: false }
+      },
+      {
+        badge: `步驟 4：警訊`,
+        title: `不要數日子——一旦算時間，就會耗盡心力`,
+        body: `為什麼多數人在轉折點前退場？因為他們一直在倒數計時。當你天天盯著進度條、斤斤計較已經付出了多久，心理能量就會在成功真正來臨之前先行枯竭。`,
+        quote: `「你要樂此不疲，持續不斷地堅持下去；不要數日子，一旦這麼做，你會耗盡心力。」`,
+        note: `硃砂紅分岔線描繪「算時間、失去耐心」導致心力耗盡的提前退場點。`,
+        dot: { x: 265, y: 329 },
+        dashOffset: 550,
+        layers: { origin: true, expect: true, uncertain: true, burnout: true, karma: false, payoff: false }
+      },
+      {
+        badge: `步驟 5：實踐`,
+        title: `放膽去做，在因果循環裡重複與修正`,
+        body: `別人的建議可以聽，但不能因此一等再等。真正學會一樣東西的唯一方法就是放膽去做；所謂因果循環，就是一再重複自己的模式、優點與缺點，不斤斤計較付出，做困難卻有意義的事。`,
+        quote: `「不計較自己的付出，不表示這件事很簡單；相反地，它其實難得要命，甚至是你要做的最困難的一件事，但也非常值得。」`,
+        note: `不再盯著時間，而是把注意力轉回「行動 → 重複 → 修正」的因果循環。`,
+        dot: { x: 365, y: 305 },
+        dashOffset: 430,
+        layers: { origin: true, expect: false, uncertain: true, burnout: true, karma: true, payoff: false }
+      },
+      {
+        badge: `步驟 6：翻轉`,
+        title: `槓桿終將放大回報，但別忘了學會快樂`,
+        body: `熬過不確定的時間後，累積的知識與槓桿會帶來應得的回報。但這不是故事的終點：金錢只解決外在問題，若為了賺錢把自己訓練成關不掉的焦慮機器，贏了財富卻仍得不到平靜。`,
+        quote: `「學會賺錢固然重要，但你也應該學會怎麼變快樂。」`,
+        note: `複利曲線完整展開；在獲得外在自由的同時，必須同步修練內在平靜。`,
+        dot: { x: 588, y: 68 },
+        dashOffset: 0,
+        layers: { origin: true, expect: false, uncertain: true, burnout: false, karma: true, payoff: true }
+      }
+    ];
+
+    // ═══ Scrollytelling Visual Renderer ═════════════════════════════════════════
+    function setLayerVisibility(id, isOn) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (isOn) {
+        el.classList.add('is-on');
+      } else {
+        el.classList.remove('is-on');
+      }
+    }
+
+    function renderGraphic(i) {
+      const step = STEPS[i];
+      if (!step) return;
+
+      const counterEl = document.getElementById('graphic-step-counter');
+      const badgeEl = document.getElementById('graphic-stage-badge');
+      const noteEl = document.getElementById('graphic-stage-note');
+      if (counterEl) counterEl.textContent = `0${i + 1} / 0${STEPS.length}`;
+      if (badgeEl) badgeEl.textContent = step.badge;
+      if (noteEl) noteEl.textContent = step.note;
+
+      const curveEl = document.getElementById('svg-curve-compound');
+      if (curveEl) {
+        curveEl.style.strokeDashoffset = String(step.dashOffset);
+      }
+
+      const zoneEl = document.getElementById('svg-uncertain-zone');
+      if (zoneEl) {
+        zoneEl.style.opacity = step.layers.uncertain ? '0.65' : '0';
+      }
+
+      setLayerVisibility('layer-origin', step.layers.origin);
+      setLayerVisibility('layer-expect', step.layers.expect);
+      setLayerVisibility('layer-uncertain', step.layers.uncertain);
+      setLayerVisibility('layer-burnout', step.layers.burnout);
+      setLayerVisibility('layer-karma', step.layers.karma);
+      setLayerVisibility('layer-payoff', step.layers.payoff);
+
+      const dotEl = document.getElementById('playhead-dot');
+      const dropEl = document.getElementById('playhead-drop');
+      if (dotEl && dropEl) {
+        dotEl.setAttribute('cx', String(step.dot.x));
+        dotEl.setAttribute('cy', String(step.dot.y));
+        dropEl.setAttribute('x1', String(step.dot.x));
+        dropEl.setAttribute('y1', String(step.dot.y));
+        dropEl.setAttribute('x2', String(step.dot.x));
+        dropEl.setAttribute('y2', '360');
+      }
+    }
+
+    // ═══ ENGINE (Keep sticky scroller contract intact) ══════════════════════════
+    const stepsEl = document.getElementById('scrolly-steps');
+    if (stepsEl) {
+      STEPS.forEach((s, i) => {
+        stepsEl.insertAdjacentHTML('beforeend',
+          `<div class="step" data-step="${i}">` +
+            `<article class="step-card">` +
+              `<div class="step-meta">` +
+                `<span class="label-mono">BEAT 0${i + 1} / 0${STEPS.length}</span>` +
+                `<span class="tag">${s.badge}</span>` +
+              `</div>` +
+              `<h3>${s.title}</h3>` +
+              `<p>${s.body}</p>` +
+              `<blockquote class="step-quote" style="margin: 0;">${s.quote}</blockquote>` +
+            `</article>` +
+          `</div>`
+        );
+      });
+    }
+
+    renderGraphic(0);
+
+    const stepNodes = document.querySelectorAll('.scrolly .step');
+    function activateStep(i) {
+      stepNodes.forEach((n) => n.classList.remove('is-active'));
+      if (stepNodes[i]) {
+        stepNodes[i].classList.add('is-active');
+      }
+      renderGraphic(i);
+    }
+
+    activateStep(0);
+
+    if (window.scrollama && stepNodes.length > 0) {
+      const scroller = window.scrollama();
+      scroller
+        .setup({ step: '.scrolly .step', offset: 0.55 })
+        .onStepEnter(({ index }) => activateStep(index));
+      window.addEventListener('resize', scroller.resize);
+    } else if (stepNodes.length > 0) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const idx = Number(entry.target.dataset.step);
+            if (!Number.isNaN(idx)) activateStep(idx);
+          }
+        });
+      }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+      stepNodes.forEach((n) => io.observe(n));
+    }
+
+    // ═══ Section II: Practice Simulator Logic ═══════════════════════════════════
+    const labState = {
+      mindset: 'joy',      // 'counting' | 'joy'
+      action: 'do',        // 'wait' | 'do'
+      horizon: 7           // 1..10
+    };
+
+    const QUOTES_BY_REGIME = {
+      'counting-wait': `「如果你一直在算時間，在成功真正來臨前，你就會失去耐心。別人的建議當然可以聽，但不該因此停下腳步，也不要一等再等。」`,
+      'counting-do': `「不要數日子，一旦這麼做，你會耗盡心力。為了賺錢變成一個高度焦慮、壓力大的人，即使賺到錢也無法把這樣的自己關掉。」`,
+      'joy-wait': `「真正學會一樣東西的唯一方法，就是放膽去做。別人的建議當然可以聽，但不該因此停下腳步，也不要一等再等。」`,
+      'joy-do': `「不計較自己的付出，不表示這件事很簡單；相反地，它其實難得要命，甚至是你要做的最困難的一件事，但也非常值得。」`
+    };
+
+    function syncPresetButtons() {
+      const pImp = document.getElementById('preset-impatient');
+      const pHes = document.getElementById('preset-hesitant');
+      const pBld = document.getElementById('preset-builder');
+      if (!pImp || !pHes || !pBld) return;
+
+      pImp.setAttribute('aria-pressed', String(labState.mindset === 'counting' && labState.action === 'do'));
+      pHes.setAttribute('aria-pressed', String(labState.action === 'wait'));
+      pBld.setAttribute('aria-pressed', String(labState.mindset === 'joy' && labState.action === 'do'));
+    }
+
+    function updateLabUI() {
+      const btnCount = document.getElementById('btn-mindset-counting');
+      const btnJoy = document.getElementById('btn-mindset-joy');
+      const btnWait = document.getElementById('btn-action-wait');
+      const btnDo = document.getElementById('btn-action-do');
+      const slider = document.getElementById('horizon-slider');
+      const readout = document.getElementById('horizon-readout');
+
+      if (btnCount) btnCount.setAttribute('aria-pressed', String(labState.mindset === 'counting'));
+      if (btnJoy) btnJoy.setAttribute('aria-pressed', String(labState.mindset === 'joy'));
+      if (btnWait) btnWait.setAttribute('aria-pressed', String(labState.action === 'wait'));
+      if (btnDo) btnDo.setAttribute('aria-pressed', String(labState.action === 'do'));
+      if (slider) slider.value = String(labState.horizon);
+
+      let horizonLabel = `初期試探`;
+      if (labState.horizon >= 4 && labState.horizon <= 6) horizonLabel = `不確定的過渡期`;
+      if (labState.horizon >= 7) horizonLabel = `長期深耕`;
+      if (readout) readout.textContent = `階段 ${labState.horizon} / 10（${horizonLabel}）`;
+
+      syncPresetButtons();
+
+      const outEnergy = document.getElementById('out-energy');
+      const outEnergyNote = document.getElementById('out-energy-note');
+      const outKarma = document.getElementById('out-karma');
+      const outKarmaNote = document.getElementById('out-karma-note');
+      const outQuote = document.getElementById('out-quote');
+      const regimeTag = document.getElementById('lab-regime-tag');
+      const cardEnergy = document.getElementById('card-energy');
+
+      const key = `${labState.mindset}-${labState.action}`;
+      if (outQuote) outQuote.textContent = QUOTES_BY_REGIME[key] || QUOTES_BY_REGIME['joy-do'];
+
+      if (labState.mindset === 'counting') {
+        if (outEnergy) outEnergy.textContent = labState.horizon >= 5 ? `心力高度耗損` : `焦慮開始累積`;
+        if (outEnergyNote) outEnergyNote.textContent = `每天倒數與計較付出，使心理能量隨時間快速下降。`;
+        if (cardEnergy) cardEnergy.className = `washi-card washi-card--cinnabar`;
+      } else {
+        if (outEnergy) outEnergy.textContent = `節奏穩定、保持餘裕`;
+        if (outEnergyNote) outEnergyNote.textContent = `樂此不疲地專注當下，不被「還要多久」耗盡心力。`;
+        if (cardEnergy) cardEnergy.className = `washi-card washi-card--moss`;
+      }
+
+      if (labState.action === 'wait') {
+        if (outKarma) outKarma.textContent = `原地打轉、尚未啟動`;
+        if (outKarmaNote) outKarmaNote.textContent = `僅停留在聽取建議與觀望，無法觸發實作的因果循環。`;
+        if (regimeTag) regimeTag.textContent = `STALLED`;
+      } else if (labState.mindset === 'counting') {
+        if (outKarma) outKarma.textContent = labState.horizon >= 6 ? `有進展但易中斷` : `初期推進`;
+        if (outKarmaNote) outKarmaNote.textContent = `雖有行動，但長期高壓與焦慮可能在複利翻轉前迫使放棄。`;
+        if (regimeTag) regimeTag.textContent = `HIGH ANXIETY`;
+      } else {
+        if (outKarma) outKarma.textContent = labState.horizon >= 7 ? `槓桿與複利顯現` : `因果循環持續累積`;
+        if (outKarmaNote) outKarmaNote.textContent = `放膽去做的經驗一再重複與修正，穿越不確定時間後迎來應得回報。`;
+        if (regimeTag) regimeTag.textContent = `COMPOUNDING`;
+      }
+
+      // Draw dynamic SVG paths (464px width from x=36 to x=500)
+      const pathEnergy = document.getElementById('lab-path-energy');
+      const pathCompound = document.getElementById('lab-path-compound');
+      const dotCompound = document.getElementById('lab-dot-compound');
+      const dotEnergy = document.getElementById('lab-dot-energy');
+
+      const maxX = 36 + (labState.horizon / 10) * 464;
+      const ptsEnergy = [];
+      const ptsCompound = [];
+      const steps = 24;
+
+      for (let s = 0; s <= steps; s++) {
+        const t = (s / steps) * (labState.horizon / 10); // 0 .. horizon/10
+        const x = 36 + t * 464;
+
+        // Energy curve (higher is calmer/more sustainable; y=35 top, y=150 bottom)
+        let energyVal;
+        if (labState.mindset === 'counting') {
+          energyVal = Math.max(0.08, 0.86 - 0.82 * Math.pow(t, 1.15));
+        } else {
+          energyVal = 0.82 - 0.08 * Math.sin(t * Math.PI);
+        }
+        const yEnergy = 152 - energyVal * 116;
+        ptsEnergy.push(`${s === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${yEnergy.toFixed(1)}`);
+
+        // Compounding curve
+        let compVal;
+        if (labState.action === 'wait') {
+          compVal = 0.06 + 0.06 * t;
+        } else if (labState.mindset === 'counting') {
+          // rises moderately then plateaus or dips from burnout
+          compVal = t < 0.55 ? 0.1 + 0.35 * Math.pow(t, 1.3) : 0.26 + 0.08 * (t - 0.55);
+        } else {
+          // flat uncertain time, then exponential compounding
+          compVal = 0.08 + 0.90 * Math.pow(t, 2.35);
+        }
+        const yComp = 152 - Math.min(0.98, compVal) * 124;
+        ptsCompound.push(`${s === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${yComp.toFixed(1)}`);
+
+        if (s === steps) {
+          if (dotEnergy) {
+            dotEnergy.setAttribute('cx', x.toFixed(1));
+            dotEnergy.setAttribute('cy', yEnergy.toFixed(1));
+          }
+          if (dotCompound) {
+            dotCompound.setAttribute('cx', x.toFixed(1));
+            dotCompound.setAttribute('cy', yComp.toFixed(1));
+          }
+        }
+      }
+
+      if (pathEnergy) pathEnergy.setAttribute('d', ptsEnergy.join(' '));
+      if (pathCompound) pathCompound.setAttribute('d', ptsCompound.join(' '));
+    }
+
+    function setMindset(val) {
+      labState.mindset = val;
+      updateLabUI();
+    }
+
+    function setAction(val) {
+      labState.action = val;
+      updateLabUI();
+    }
+
+    function setHorizon(val) {
+      const parsed = Number(val);
+      if (!Number.isNaN(parsed)) {
+        labState.horizon = Math.min(10, Math.max(1, parsed));
+        updateLabUI();
+      }
+    }
+
+    function applyPreset(name) {
+      if (name === 'impatient') {
+        labState.mindset = 'counting';
+        labState.action = 'do';
+        labState.horizon = 5;
+      } else if (name === 'hesitant') {
+        labState.mindset = 'counting';
+        labState.action = 'wait';
+        labState.horizon = 4;
+      } else {
+        labState.mindset = 'joy';
+        labState.action = 'do';
+        labState.horizon = 8;
+      }
+      updateLabUI();
+    }
+
+    updateLabUI();
+  </script>
+</body>
+</html>

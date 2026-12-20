@@ -1,0 +1,1987 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="kiln">
+<title>重塑習慣，從改變常規開始 — 一個工程師的思維與決策覆盤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Kiln style tokens */
+  --background: #f4f1ea;
+  --surface-container-low: #ebe6db;
+  --surface-container: #e3ddd0;
+  --surface-container-high: #d9d1c2;
+
+  --on-surface: #1c1b18;
+  --on-surface-variant: #5e5a51;
+
+  --outline: #1c1b18;
+  --outline-variant: #d2cbbd;
+
+  --primary: #1c1b18;
+  --on-primary: #f4f1ea;
+  --primary-container: #ebe6db;
+  --on-primary-container: #1c1b18;
+  --secondary: #4a5d46;
+  --tertiary: #9e3b2b;
+  --error: #9e2a22;
+  --on-error: #f4f1ea;
+
+  --data-1: #4a5d46;
+  --data-2: #9e3b2b;
+  --data-3: #1c1b18;
+  --data-4: #8a6f48;
+  --data-context: #c7bfb0;
+
+  --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+  --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+  --rounded: 0.125rem;
+  --rounded-lg: 0.125rem;
+  --rounded-full: 0.125rem;
+
+  --rule-sumi-left: 2px solid var(--outline);
+  --rule-sumi: 1px solid var(--outline);
+  --rule-linen: 1px solid var(--outline-variant);
+  --label-tracking: 0.12em;
+
+  /* 2. Shared semantic & focus tokens */
+  --positive: #3f5e42;
+  --warning: #8a6f48;
+  --focus: #1c1b18;
+  --highlight-wash: #efe8d8;
+  --tertiary-soft: #f3e4e0;
+  --secondary-soft: #e3ebe1;
+
+  /* Type scale for Narrative */
+  --display-size: clamp(2.25rem, 1.4rem + 3.2vw, 3.75rem);
+  --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+  --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --body-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xl);
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+  max-width: 1040px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Masthead / Title block */
+.masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-lg);
+  align-items: start;
+  padding-bottom: var(--space-xl);
+  border-bottom: var(--rule-sumi);
+}
+
+.kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--secondary);
+  letter-spacing: 0;
+  margin: 0 0 var(--space-sm) 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.kicker-mono {
+  font-family: var(--font-label);
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+
+.display-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.subhead-moss {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: var(--subhead-size);
+  line-height: 1.45;
+  color: var(--secondary);
+  margin: var(--space-md) 0 0 0;
+  max-width: 54ch;
+}
+
+.seal-stamp {
+  border: 1px solid var(--tertiary);
+  color: var(--tertiary);
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.18em;
+  padding: var(--space-sm) var(--space-xs);
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  user-select: none;
+  background: var(--background);
+}
+
+/* Summary Strip */
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+
+/* Washi Card (Defining Kiln treatment) */
+.washi-card {
+  background: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.washi-card-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.washi-card-value {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.2;
+  color: var(--on-surface);
+  font-variant-numeric: lining-nums tabular-nums;
+  margin: 0;
+}
+
+.washi-card-note {
+  color: var(--secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: var(--space-xs) 0 0 0;
+}
+
+/* Sections */
+.narrative-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: var(--rule-linen);
+}
+
+.narrative-section:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.section-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.section-index {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--secondary);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  line-height: 1.25;
+  color: var(--on-surface);
+  margin: 0;
+  max-width: 34ch;
+}
+
+.prose {
+  max-width: 65ch;
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.prose + .prose {
+  margin-top: calc(var(--space-sm) * -0.5);
+}
+
+.prose-em {
+  font-weight: 600;
+  color: var(--on-surface);
+  background: var(--highlight-wash);
+  padding: 0 var(--space-xs);
+}
+
+/* Pull Quote */
+.pull-quote {
+  margin: var(--space-sm) 0;
+  padding: var(--space-md) var(--space-lg);
+  border-left: 2px solid var(--tertiary);
+  background: var(--surface-container-low);
+  max-width: 62ch;
+}
+
+.pull-quote-text {
+  font-family: var(--font-headline);
+  font-size: var(--subhead-size);
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--on-surface);
+  margin: 0;
+}
+
+.pull-quote-caption {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--tertiary);
+  margin: var(--space-sm) 0 0 0;
+}
+
+/* Interactive Workbench Shell */
+.interactive-panel {
+  background: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-md);
+  padding-bottom: var(--space-md);
+  border-bottom: var(--rule-linen);
+}
+
+.panel-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  margin: 0;
+  color: var(--on-surface);
+}
+
+.panel-subtitle {
+  font-size: 0.9375rem;
+  color: var(--on-surface-variant);
+  margin: var(--space-xs) 0 0 0;
+}
+
+/* Buttons */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  border: var(--rule-sumi);
+  background: var(--background);
+  color: var(--on-surface);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out),
+              color var(--dur-short) var(--ease-out),
+              box-shadow var(--dur-short) var(--ease-out);
+}
+
+.btn:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+  border: var(--rule-sumi);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--secondary);
+  border-color: var(--secondary);
+}
+
+.btn-secondary {
+  background: var(--surface-container-low);
+  color: var(--on-surface);
+  border: 1px solid var(--outline-variant);
+}
+
+.btn-secondary[aria-pressed="true"],
+.btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.btn-danger-armed {
+  background: var(--tertiary);
+  color: var(--on-error);
+  border-color: var(--tertiary);
+}
+
+.btn-danger-armed:hover:not(:disabled) {
+  background: var(--error);
+  border-color: var(--error);
+}
+
+/* Tags */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--background);
+  color: var(--secondary);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+}
+
+.tag-cinnabar {
+  border-color: var(--tertiary);
+  color: var(--tertiary);
+  background: var(--tertiary-soft);
+}
+
+.tag-moss {
+  border-color: var(--secondary);
+  color: var(--secondary);
+  background: var(--secondary-soft);
+}
+
+/* Section 1: Habit Layer Explorer */
+.habit-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+
+.habit-tab-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: var(--space-xs);
+  min-height: 44px;
+  padding: var(--space-md);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  background: var(--background);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out),
+              box-shadow var(--dur-short) var(--ease-out);
+}
+
+.habit-tab-btn:hover {
+  background: var(--surface-container);
+}
+
+.habit-tab-btn[aria-selected="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.habit-tab-num {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+}
+
+.habit-tab-btn[aria-selected="true"] .habit-tab-num {
+  color: var(--surface-container);
+}
+
+.habit-tab-name {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+
+.habit-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: var(--space-md);
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+
+.detail-block-title {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.detail-block-body {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.meter-track {
+  width: 100%;
+  height: 8px;
+  background: var(--surface-container);
+  border-radius: var(--rounded);
+  overflow: hidden;
+  margin-top: var(--space-sm);
+}
+
+.meter-fill {
+  height: 100%;
+  background: var(--secondary);
+  transition: width var(--dur-long) var(--ease-out);
+}
+
+.meter-fill.cinnabar {
+  background: var(--tertiary);
+}
+
+/* Section 2: Motivated Reasoning X-Ray */
+.xray-container {
+  container-type: inline-size;
+}
+
+.xray-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+@container (max-width: 660px) {
+  .xray-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.xray-card {
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  transition: background-color var(--dur-short) var(--ease-out),
+              box-shadow var(--dur-short) var(--ease-out);
+}
+
+.xray-card.is-xray {
+  border-left: 3px solid var(--tertiary);
+  background: var(--tertiary-soft);
+}
+
+.xray-card.is-surface {
+  border-left: 3px solid var(--secondary);
+}
+
+.xray-list {
+  margin: 0;
+  padding-left: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.xray-list li {
+  line-height: 1.6;
+}
+
+/* Section 3: 2x2 Decision vs Outcome Matrix */
+.matrix-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+}
+
+.matrix-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-sm);
+  align-items: stretch;
+}
+
+.matrix-axis-top {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  text-align: center;
+  padding: var(--space-xs);
+}
+
+.matrix-axis-side {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xs);
+}
+
+.matrix-cell {
+  min-height: 112px;
+  padding: var(--space-md);
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-short) var(--ease-out),
+              box-shadow var(--dur-short) var(--ease-out);
+}
+
+.matrix-cell:hover {
+  background: var(--surface-container);
+}
+
+.matrix-cell[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+
+.matrix-cell-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.0625rem;
+}
+
+.matrix-cell-sub {
+  font-size: 0.8125rem;
+  color: var(--on-surface-variant);
+}
+
+.matrix-cell[aria-pressed="true"] .matrix-cell-sub {
+  color: var(--surface-container);
+}
+
+.matrix-cell.is-trap {
+  border-left: 3px solid var(--tertiary);
+}
+
+.matrix-cell.is-swan {
+  border-left: 3px solid var(--data-4);
+}
+
+.matrix-diagnosis {
+  background: var(--background);
+  border: var(--rule-linen);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* Section 4: Decision Journal Workbench */
+.journal-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.field-row-two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  align-items: end;
+}
+
+.field-label {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--on-surface);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+
+.field-hint {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  margin: 0 0 var(--space-xs) 0;
+}
+
+.input-control,
+.textarea-control,
+.select-control {
+  width: 100%;
+  background: var(--background);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  line-height: 1.5;
+  color: var(--on-surface);
+  transition: box-shadow var(--dur-micro) var(--ease-out),
+              background-color var(--dur-micro) var(--ease-out);
+}
+
+.input-control,
+.select-control {
+  min-height: 44px;
+}
+
+.select-control {
+  padding-right: var(--space-xl);
+}
+
+.textarea-control {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.input-control:focus,
+.textarea-control:focus,
+.select-control:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--focus);
+}
+
+.input-error {
+  box-shadow: 0 0 0 2px var(--error);
+}
+
+.status-banner {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  border-left: 3px solid var(--secondary);
+  background: var(--secondary-soft);
+  color: var(--on-surface);
+  font-size: 0.9375rem;
+}
+
+.status-banner.is-error {
+  border-left-color: var(--error);
+  background: var(--tertiary-soft);
+}
+
+.saved-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.saved-entry {
+  background: var(--background);
+  border: var(--rule-linen);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.saved-entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--rule-linen);
+}
+
+.saved-entry-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.125rem;
+  margin: 0;
+}
+
+.empty-state {
+  background: var(--background);
+  border: 1px dashed var(--outline-variant);
+  border-radius: var(--rounded);
+  padding: var(--space-xl) var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+
+/* Section 5: Self-Serving Bias Attribution Mirror */
+.bias-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--background);
+}
+
+.bias-table th,
+.bias-table td {
+  text-align: left;
+  padding: var(--space-md);
+  vertical-align: top;
+}
+
+.bias-table thead th {
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-sumi);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.bias-table tbody tr {
+  border-bottom: var(--rule-linen);
+}
+
+.checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  min-height: 44px;
+}
+
+.checklist-item input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  accent-color: var(--secondary);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* Footer / Colophon */
+.colophon {
+  padding-top: var(--space-xl);
+  border-top: var(--rule-sumi);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  color: var(--on-surface-variant);
+  font-size: 0.875rem;
+}
+
+.colophon p {
+  margin: 0;
+  max-width: 70ch;
+}
+
+/* Scroll reveal animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-long) var(--ease-out),
+              transform var(--dur-long) var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 760px) {
+  .matrix-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-lg) var(--space-md) var(--space-2xl);
+    gap: var(--space-xl);
+  }
+  .masthead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .seal-stamp {
+    writing-mode: horizontal-tb;
+    justify-self: start;
+    letter-spacing: 0.14em;
+    padding: var(--space-xs) var(--space-sm);
+  }
+  .interactive-panel {
+    padding: var(--space-md);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<main class="page-grid">
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div>
+      <p class="kicker">
+        <span class="kicker-mono">HABIT &amp; DECISION LOG · 2026-12-14</span>
+        <span>·</span>
+        <span>一個工程師的管理之旅</span>
+      </p>
+      <h1 class="display-title">重塑習慣，從改變常規開始</h1>
+      <p class="subhead-moss">從近三十年改不掉的咬指甲，到拆解「動機性推理」與「自利偏差」的內在戰場——一位工程師讀《高勝算決策》的坦誠覆盤</p>
+
+      <div class="metric-strip">
+        <div class="washi-card">
+          <p class="washi-card-label">外顯習慣的鬆動</p>
+          <p class="washi-card-value">近 30 年</p>
+          <p class="washi-card-note">從大拇指轉移到食指的摳指甲慣性，最近意外止步於右手無名指</p>
+        </div>
+        <div class="washi-card">
+          <p class="washi-card-label">飲食常規的意外紅利</p>
+          <p class="washi-card-value">釋放頻寬</p>
+          <p class="washi-card-note">因 LDL 超標調整早餐常規，不需每天做選擇反而減輕大腦負荷</p>
+        </div>
+        <div class="washi-card">
+          <p class="washi-card-label">決策覆盤結構</p>
+          <p class="washi-card-value">5 大項 × 2×2</p>
+          <p class="washi-card-note">透過「決策日誌」顯性化動機，將決策品質與結果好壞分開檢視</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="seal-stamp" aria-hidden="true">思維覆盤錄</div>
+  </header>
+
+  <!-- SECTION 01: FOUR HABIT LAYERS -->
+  <section class="narrative-section reveal">
+    <div class="section-header">
+      <span class="section-index">01 · 由外而內的習慣光譜</span>
+      <h2 class="section-title">外在行為靠契機就能鬆動，內在思維的壞習慣卻藏在防衛機制裡</h2>
+    </div>
+
+    <p class="prose">故事的起點是一次書單對話。作者與 AI 討論投資類書籍時，除了霍華‧馬克斯（Howard Marks）那兩本反覆翻過兩次、深刻影響投資與人生思維的《投資最重要的事》與《掌握市場週期》之外，清單裡還出現了這本《高勝算決策》（Thinking in Bets）。原本只想在睡前翻個幾頁，沒想到愛不釋手一路讀到凌晨；更特別的是，自從開始與 AI 協作後，作者其實很久沒有完整讀完一本書，這回卻是邊看邊與 AI 對話，逐一釐清書中觀念與自己既有想法的落差，光前兩章就花了大量時間反芻。</p>
+
+    <p class="prose">書中那句「重塑習慣，從改變常規開始」，讓作者回望自己身上從外顯動作到深層思考的四層習慣。有些壞習慣以為這輩子再也改不掉，卻在某個時間點悄然改變；然而往內走進大腦的歸因模式時，阻力才真正開始顯現。</p>
+
+    <div class="interactive-panel" aria-label="四層習慣阻力探索器">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">習慣光譜解剖台：從指甲邊緣到潛意識歸因</h3>
+          <p class="panel-subtitle">點選下方四種習慣，比較它們的觸發機制、改變契機與難度差異</p>
+        </div>
+        <span class="tag" id="habit-difficulty-tag">改變難度：外顯物理層</span>
+      </div>
+
+      <div class="habit-tabs" role="tablist" aria-label="選擇習慣層級">
+        <button type="button" class="habit-tab-btn" role="tab" id="tab-habit-0" aria-selected="true" onclick="selectHabit(0)">
+          <span class="habit-tab-num">01 · 身體微動作</span>
+          <span class="habit-tab-name">摳／咬手指甲</span>
+        </button>
+        <button type="button" class="habit-tab-btn" role="tab" id="tab-habit-1" aria-selected="false" onclick="selectHabit(1)">
+          <span class="habit-tab-num">02 · 飲食常規</span>
+          <span class="habit-tab-name">早餐亂吃</span>
+        </button>
+        <button type="button" class="habit-tab-btn" role="tab" id="tab-habit-2" aria-selected="false" onclick="selectHabit(2)">
+          <span class="habit-tab-num">03 · 內在思維 I</span>
+          <span class="habit-tab-name">動機性推理</span>
+        </button>
+        <button type="button" class="habit-tab-btn" role="tab" id="tab-habit-3" aria-selected="false" onclick="selectHabit(3)">
+          <span class="habit-tab-num">04 · 內在思維 II</span>
+          <span class="habit-tab-name">自利偏差</span>
+        </button>
+      </div>
+
+      <div class="habit-detail-grid" id="habit-detail-panel" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02: MOTIVATED REASONING X-RAY -->
+  <section class="narrative-section reveal">
+    <div class="section-header">
+      <span class="section-index">02 · 動機性推理（Motivated Reasoning）</span>
+      <h2 class="section-title">「先射箭再畫靶」：越聰明的人，越擅長替感性需求披上理性外衣</h2>
+    </div>
+
+    <p class="prose">作者坦言，初讀「動機性推理」時有點一知半解，細看作者解釋後才恍然大悟——那就是日常所說的「先射箭再畫靶」。書中點出一個反直覺的真相：<span class="prose-em">這與聰明才智無關，甚至知識越多、邏輯越強的人陷得越深</span>。因為他們能編出一套極度自洽的論證，不僅說服身邊所有反對者，連自己都深信不疑。</p>
+
+    <p class="prose">為了維持「我是個理性、務實的創業者」這個自我形象，大腦會自動啟動辯護機制，把純粹的情感渴望翻譯成「功能性、功利性的商業投資」。回頭檢視人生兩個耗費數年與重金的重大決定，作者用 X 光般的坦誠拆解了自己當年如何「先射箭再畫靶」。</p>
+
+    <div class="interactive-panel xray-container" aria-label="動機性推理雙案例解構器">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">動機 X 光透視：兩個重大決策的表面敘事與真實渴望</h3>
+          <p class="panel-subtitle">切換視角，看大腦如何為「身分焦慮」與「名校情結」寫出合理劇本</p>
+        </div>
+        <div class="btn-row" role="group" aria-label="透視模式切換">
+          <button type="button" class="btn" id="btn-xray-compare" aria-pressed="true" onclick="setXrayMode('compare')">並排對照</button>
+          <button type="button" class="btn" id="btn-xray-only" aria-pressed="false" onclick="setXrayMode('xray')">只看真實核心動機</button>
+        </div>
+      </div>
+
+      <div class="xray-layout" id="xray-cases">
+        <!-- Case A -->
+        <article class="xray-card is-surface" id="case-phd">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <span class="tag">案例 A · 創業前</span>
+            <span class="tag tag-moss" id="tag-phd-mode">表面敘事 vs 核心動機</span>
+          </div>
+          <h4 class="panel-title">赴海外攻讀名校博士學位</h4>
+          <div class="surface-layer" data-layer="surface">
+            <p class="detail-block-title">大腦編織的「功能性合理外衣」（畫出的靶）</p>
+            <p class="detail-block-body">說服自己與身邊的人：未來創業時，擁有海外博士學位會更順利——有助於組建團隊、募資、開拓新市場或行銷。但現在回頭看，把「學術研究訓練」硬連上「商業實戰能力」，其實相當牽強。</p>
+          </div>
+          <div class="xray-layer" data-layer="xray">
+            <p class="detail-block-title" style="color:var(--tertiary);">X 光透視：真實的情感與心理需求（先射的箭）</p>
+            <ul class="xray-list">
+              <li><strong>彌補「非頂大純血」的起點自卑：</strong>在台灣升學與職場文化裡隱隱覺得矮人一截，拿到海外名校博士是最直接的「洗學歷與身分翻身」，一勞永逸解決出身焦慮。</li>
+              <li><strong>單純想體驗國外留學生活：</strong>年輕時對海外生活與開拓眼界的純粹嚮往。</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Case B -->
+        <article class="xray-card is-surface" id="case-mba">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+            <span class="tag">案例 B · 創業三年後</span>
+            <span class="tag tag-moss" id="tag-mba-mode">表面敘事 vs 核心動機</span>
+          </div>
+          <h4 class="panel-title">在職攻讀頂大 MBA 學位</h4>
+          <div class="surface-layer" data-layer="surface">
+            <p class="detail-block-title">大腦編織的「功能性合理外衣」（畫出的靶）</p>
+            <p class="detail-block-body">用「為了拓展商業人脈」、「為了系統化學習管理知識」這類高大上的理由替自己圓場，讓這筆數年的時間與金錢支出看起來像一項理性的商業進修。</p>
+          </div>
+          <div class="xray-layer" data-layer="xray">
+            <p class="detail-block-title" style="color:var(--tertiary);">X 光透視：真實的情感與心理需求（先射的箭）</p>
+            <ul class="xray-list">
+              <li><strong>名校情結與補償心理：</strong>坦承只是因為沒念過頂大，想去當一下頂大的學生、滿足虛榮感。</li>
+              <li><strong>買斷一輩子的遺憾：</strong>用有限的金錢與時間徹底治好「沒念過頂大」的心結；最大收穫其實是滿足自身的「情緒價值」，其餘好處都是附帶的，但也確實填滿了內心缺口。</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <blockquote class="pull-quote">
+        <p class="pull-quote-text">從今以後，我做任何新決策（投資、合作、接案或生活方式選擇）時，再也不需要為了「證明自己」、「補齊某種世俗光環」或「滿足虛榮感」而去承擔不必要的成本。我可以把 100% 的籌碼，純粹留給那些真正讓我感到自由、有意義、並符合我價值觀的事情。</p>
+        <p class="pull-quote-caption">—— 拆解動機之後的決策邊界</p>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- SECTION 03: DECISION QUALITY VS OUTCOME MATRIX -->
+  <section class="narrative-section reveal">
+    <div class="section-header">
+      <span class="section-index">03 · 覆盤的關鍵難點</span>
+      <h2 class="section-title">區分「決策品質」與「結果好壞」，才不會從好運裡學到錯誤教訓</h2>
+    </div>
+
+    <p class="prose">即使寫了筆記、願意回頭檢討，作者指出最困難的一關仍是把「當下的決策品質」與「事後的結果好壞」分開來看。現實充滿隨機性：有時動機性推理剛好矇對了結果，有時嚴謹評估卻不幸遇上黑天鵝。如果不拆開這兩個維度，事後覆盤反而會強化錯誤的直覺。</p>
+
+    <div class="interactive-panel" aria-label="決策品質與結果好壞互動矩陣">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">決策品質 × 結果好壞 2×2 診斷矩陣</h3>
+          <p class="panel-subtitle">點選任意象限，檢視這類情境如何誤導或校準未來的直覺</p>
+        </div>
+        <span class="tag tag-cinnabar" id="matrix-active-tag">目前檢視：高危陷阱區</span>
+      </div>
+
+      <div class="matrix-layout">
+        <div class="matrix-grid" role="group" aria-label="四象限選擇">
+          <div></div>
+          <div class="matrix-axis-top">結果：好結果</div>
+          <div class="matrix-axis-top">結果：壞結果</div>
+
+          <div class="matrix-axis-side">高決策品質</div>
+          <button type="button" class="matrix-cell" id="cell-good-good" aria-pressed="false" onclick="selectQuadrant('good-good')">
+            <span class="matrix-cell-title">實至名歸</span>
+            <span class="matrix-cell-sub">好決策 × 好結果</span>
+          </button>
+          <button type="button" class="matrix-cell is-swan" id="cell-good-bad" aria-pressed="false" onclick="selectQuadrant('good-bad')">
+            <span class="matrix-cell-title">黑天鵝考驗</span>
+            <span class="matrix-cell-sub">好決策 × 壞結果</span>
+          </button>
+
+          <div class="matrix-axis-side">低決策品質</div>
+          <button type="button" class="matrix-cell is-trap" id="cell-bad-good" aria-pressed="true" onclick="selectQuadrant('bad-good')">
+            <span class="matrix-cell-title">矇對的陷阱</span>
+            <span class="matrix-cell-sub">爛決策 × 好結果</span>
+          </button>
+          <button type="button" class="matrix-cell" id="cell-bad-bad" aria-pressed="false" onclick="selectQuadrant('bad-bad')">
+            <span class="matrix-cell-title">雙重警訊</span>
+            <span class="matrix-cell-sub">爛決策 × 壞結果</span>
+          </button>
+        </div>
+
+        <div class="matrix-diagnosis" id="matrix-diagnosis" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: 5-STEP DECISION JOURNAL WORKBENCH -->
+  <section class="narrative-section reveal">
+    <div class="section-header">
+      <span class="section-index">04 · 可執行的流程解藥</span>
+      <h2 class="section-title">重大決策前的「五步決策日誌」：用白紙黑字逼大腦走出同溫層</h2>
+    </div>
+
+    <p class="prose">因為動機性推理可以靠流程與工具來約束，作者借鏡投資筆記的作法，設計了一套包含五大項的「決策日誌」：事前先誠實記下時空背景、情緒偏好、反方盲點與失敗劇本，事後覆盤時才有了客觀的對照錨點，不讓大腦隨記憶改寫歷史。</p>
+
+    <div class="interactive-panel" aria-label="互動式五步決策日誌工作坊">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">五步決策日誌實作台</h3>
+          <p class="panel-subtitle">可載入預設案例觀察五個步驟如何拆解偏誤，或寫下你自己的下一個重大決策（資料將自動保存）</p>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="loadPreset('mba')">載入：MBA 進修覆盤</button>
+          <button type="button" class="btn btn-secondary" onclick="loadPreset('collab')">載入：新合作／投資評估</button>
+          <button type="button" class="btn btn-secondary" onclick="clearForm()">清空重寫</button>
+        </div>
+      </div>
+
+      <form class="journal-form" id="journal-form" onsubmit="return saveJournalEntry(event);">
+        <div class="field-row-two">
+          <div class="field-group">
+            <label class="field-label" for="j-title">決策主題</label>
+            <input type="text" id="j-title" class="input-control" placeholder="例如：是否投入半年時間承接跨界顧問案">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="j-category">決策類別</label>
+            <select id="j-category" class="select-control">
+              <option value="投資決策">投資決策</option>
+              <option value="合作與接案">合作與接案</option>
+              <option value="進修與職涯">進修與職涯</option>
+              <option value="生活方式選擇">生活方式選擇</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="j-step1">
+            <span>01 · 我現在最想要的結論（顯性化動機）</span>
+            <span class="tag">對抗潛意識偽裝</span>
+          </label>
+          <p class="field-hint">坦白寫出心裡偏好的選項或立場，以及當下的真實情緒（如：焦慮、想逃離、想證明自己、補償心理）。</p>
+          <textarea id="j-step1" class="textarea-control"></textarea>
+        </div>
+
+        <div class="field-row-two">
+          <div class="field-group">
+            <label class="field-label" for="j-step2">02 · 支撐決策的證據</label>
+            <p class="field-hint">列出讓你覺得「這很合理」的理由與事實。</p>
+            <textarea id="j-step2" class="textarea-control"></textarea>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="j-evidence-type">證據性質自我檢核</label>
+            <p class="field-hint">誠實判斷這些證據的客觀程度。</p>
+            <select id="j-evidence-type" class="select-control">
+              <option value="多為客觀可驗證數據">多為客觀可驗證數據</option>
+              <option value="數據與主觀推測各半">數據與主觀推測各半</option>
+              <option value="多為符合胃口的片段敘事">多為符合胃口的片段敘事</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="j-step3">
+            <span>03 · 反方證據與盲點（強迫寫出 2–3 個）</span>
+            <span class="tag">對抗確認偏誤</span>
+          </label>
+          <p class="field-hint">如果我錯了，最可能是什麼原因？堅決反對的人會怎麼看這件事？</p>
+          <textarea id="j-step3" class="textarea-control"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="j-step4">
+            <span>04 · 事前驗屍（Pre-mortem）</span>
+            <span class="tag">降低過度樂觀</span>
+          </label>
+          <p class="field-hint">假設一年後這個決策徹底搞砸了，最可能的失敗劇本是什麼？提醒自己別輕信「這一次不一樣」。</p>
+          <textarea id="j-step4" class="textarea-control"></textarea>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="j-step5">
+            <span>05 · 事後覆盤（Post-mortem）與回饋校準</span>
+            <span class="tag">建立真實回饋迴路</span>
+          </label>
+          <p class="field-hint">若決策尚未有結果，可先記下預計覆盤時間與觀察指標；若已發生，寫下實際結果與當初哪個判斷被情緒帶偏。</p>
+          <textarea id="j-step5" class="textarea-control"></textarea>
+        </div>
+
+        <div class="field-row-two">
+          <div class="field-group">
+            <label class="field-label" for="j-quality">當下評估：決策品質</label>
+            <select id="j-quality" class="select-control">
+              <option value="嚴謹（已檢視反方與情緒）">嚴謹（已檢視反方與情緒）</option>
+              <option value="尚可（仍有部分盲點）">尚可（仍有部分盲點）</option>
+              <option value="偏弱（高度受情緒或虛榮驅動）">偏弱（高度受情緒或虛榮驅動）</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="j-outcome">目前狀態：結果好壞</label>
+            <select id="j-outcome" class="select-control">
+              <option value="尚未揭曉（事前紀錄中）">尚未揭曉（事前紀錄中）</option>
+              <option value="好結果">好結果</option>
+              <option value="壞結果">壞結果</option>
+            </select>
+          </div>
+          <div class="btn-row">
+            <button type="submit" class="btn btn-primary">儲存這份決策日誌</button>
+          </div>
+        </div>
+
+        <div id="journal-feedback" class="status-banner" style="display:none;" role="status" aria-live="polite"></div>
+      </form>
+
+      <div style="border-top: var(--rule-linen); padding-top: var(--space-lg); display:flex; flex-direction:column; gap:var(--space-md);">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+          <h4 class="panel-title">已儲存的決策日誌紀錄（<span id="saved-count">0</span>）</h4>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary" id="btn-export-journal" onclick="exportJournalEntries()">匯出純文字日誌 (.txt)</button>
+          </div>
+        </div>
+        <div id="saved-entries-container"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: SELF-SERVING BIAS -->
+  <section class="narrative-section reveal">
+    <div class="section-header">
+      <span class="section-index">05 · 動機性推理的親兄弟</span>
+      <h2 class="section-title">自利偏差（Self-Serving Bias）：成功都是我厲害，失敗全是環境差</h2>
+    </div>
+
+    <p class="prose">如果說動機性推理是「大腦幫想要的結論找理由」，那麼它的親兄弟——自利偏差，就是「大腦自動把功勞攬在自己身上、把過錯推給外界」的歸因習慣。作者坦白自己雖然有事後覆盤的習慣，也常常被妻子提醒，但仍然很難完全避免把成功歸於努力與眼光、忽略運氣佔比，失敗時卻忍不住想找戰犯。</p>
+
+    <div class="interactive-panel" aria-label="自利偏差歸因鏡像">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">歸因鏡像對照：大腦的自我防衛機制如何運作</h3>
+          <p class="panel-subtitle">切換結果方向，看同一件事如何觸發截然相反的內／外歸因</p>
+        </div>
+        <div class="btn-row" role="group" aria-label="切換成功與失敗視角">
+          <button type="button" class="btn" id="btn-bias-all" aria-pressed="true" onclick="setBiasFilter('all')">全部對照</button>
+          <button type="button" class="btn" id="btn-bias-success" aria-pressed="false" onclick="setBiasFilter('success')">只看成功時</button>
+          <button type="button" class="btn" id="btn-bias-fail" aria-pressed="false" onclick="setBiasFilter('fail')">只看失敗時</button>
+        </div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="bias-table">
+          <thead>
+            <tr>
+              <th>生活與投資場景</th>
+              <th>結果</th>
+              <th>大腦的自動歸因</th>
+              <th>歸因方向</th>
+              <th>背後被遮蔽的學習代價</th>
+            </tr>
+          </thead>
+          <tbody id="bias-table-body">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="washi-card">
+        <p class="washi-card-label">深層代價：不只是個人學習停滯</p>
+        <p class="detail-block-body">自利偏差的本質不是「人品差」，而是大腦為了維護自尊與掌控感的防禦機制。但它除了阻礙我們從錯誤中修正（因為錯永遠在別人或大環境），更嚴重的副作用是<strong>不自覺貶低同儕或他人的成就</strong>——總覺得別人成功是背景好或運氣好，而自己只是時運不濟、「不然換我上我也行」。</p>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <p class="pull-quote-text">「自利偏差」這個內在思維的壞習慣，我覺得比「動機性推理」還難改，因為後者可以靠流程與工具來解決，前者很多時候是從小養成的價值觀。總之，雖然我點出了自己上述的這些壞習慣，但有些能改、有些只能慢慢來，像「自利偏差」這個壞習慣，我就還沒想到該怎麼處理它。</p>
+      <p class="pull-quote-caption">—— 一個誠實停在未竟之處的結尾</p>
+    </div>
+
+    <div class="interactive-panel" aria-label="覆盤自省練習勾選">
+      <div class="panel-header">
+        <div>
+          <h3 class="panel-title">延續作者的未解之題：下次覆盤時的三個反直覺提問</h3>
+          <p class="panel-subtitle">既然還沒有標準流程，不妨在下一次成功或受挫時，先試著停下來問自己一個問題（勾選狀態會自動記住）</p>
+        </div>
+        <span class="tag tag-moss" id="reflection-progress">已實踐 0 / 3 項</span>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:var(--space-sm);">
+        <label class="checklist-item" for="chk-luck">
+          <input type="checkbox" id="chk-luck" onchange="toggleReflection('luck', this.checked)">
+          <span><strong>當結果順利時：</strong>先刻意估算「這次成功裡，有多少百分比其實來自運氣、時機或別人的鋪路？」</span>
+        </label>
+        <label class="checklist-item" for="chk-control">
+          <input type="checkbox" id="chk-control" onchange="toggleReflection('control', this.checked)">
+          <span><strong>當結果不如預期時：</strong>在抱怨大環境或題目太偏之前，先找出「哪怕只有 10%，我下次可以怎麼調整？」</span>
+        </label>
+        <label class="checklist-item" for="chk-peer">
+          <input type="checkbox" id="chk-peer" onchange="toggleReflection('peer', this.checked)">
+          <span><strong>當看見同儕取得成就時：</strong>克制「他只是背景好／運氣好」的反射動作，試著具體說出對方做對了哪一件事。</span>
+        </label>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLOPHON -->
+  <footer class="colophon">
+    <p><strong>資料來源與延伸閱讀（純文字標註）：</strong></p>
+    <p>本文互動內容取材自《一個工程師的管理之旅》網誌文章〈重塑習慣，從改變常規開始〉（2026年12月14日），並提及同系列文章〈為什麼要控制飲食？〉（2026年12月2日）。</p>
+    <p>文中引用與延伸討論書目：安妮‧杜克（Annie Duke）《高勝算決策》（Thinking in Bets）、霍華‧馬克斯（Howard Marks）《投資最重要的事》與《掌握市場週期》。</p>
+  </footer>
+
+</main>
+
+<api-shim></api-shim>
+<script>
+const HABIT_LAYERS = [
+  {
+    num: `01 · 外顯身體層`,
+    title: `摳／咬手指甲（近三十年慣性）`,
+    difficultyLabel: `改變難度：外顯身體習慣（近期意外鬆動）`,
+    difficultyPct: 28,
+    isInternal: false,
+    trigger: `學生時代便養成，只要一緊張或在想事情，就會不自覺去摳手指甲。`,
+    pattern: `十根手指從來沒有同時完整過；最早忍住大拇指後轉移到食指，除了小拇指外一路摳了接近三十年。`,
+    turningPoint: `最近突然忍住不去摳右手無名指的指甲，而且奇妙地沒有再轉移到其他手指，雖然偶爾還是會覺得手癢，但都成功忍了下來。`,
+    takeaway: `原本以為這輩子再也改不掉的頑固動作，隨著年齡增長竟然能鬆動——證明「習慣是可以重塑的，自己還有機會提升」。`
+  },
+  {
+    num: `02 · 飲食常規層`,
+    title: `早餐亂吃（追求味蕾與多樣化）`,
+    difficultyLabel: `改變難度：日常常規（健康警訊觸發）`,
+    difficultyPct: 45,
+    isInternal: false,
+    trigger: `多年來總是挑選看著不營養但滿足味蕾的早餐，還曾自豪每天都會換著吃不同品項。`,
+    pattern: `長時間漠視飲食習慣對身體數值的累積影響，以為改變會讓人痛苦抗拒。`,
+    turningPoint: `因體檢發現 LDL（低密度脂蛋白）超標，意識到不能再放任，決定開始控制並簡化早餐常規。`,
+    takeaway: `試行幾週後不僅適應良好，還獲得意料之外的紅利：「不用每天選擇早餐要吃什麼，反而釋放了大腦頻寬」，雖然仍需時間驗證能否長期維持。`
+  },
+  {
+    num: `03 · 內在思維層 I`,
+    title: `動機性推理（先射箭再畫靶）`,
+    difficultyLabel: `改變難度：高（可用流程與工具約束）`,
+    difficultyPct: 75,
+    isInternal: true,
+    trigger: `想做出某個自己渴望的重大選擇，卻不願承認情感與虛榮動機，於是大腦啟動「理性創業者」的防衛敘事。`,
+    pattern: `越聰明、知識越多，靶畫得越漂亮——如把「洗學歷／體驗留學」包裝成「幫助創業募資」，把「名校情結」包裝成「拓展人脈與管理知識」。`,
+    turningPoint: `透過閱讀《高勝算決策》與 AI 辯證，意識到這筆支出其實是為了「情緒價值」與買斷遺憾，今後不再為世俗光環付費。`,
+    takeaway: `解法明確：重大決策前寫下「五大項決策日誌」，把偏好動機、反方盲點與事前驗屍白紙黑字固定下來，避免事後改寫記憶。`
+  },
+  {
+    num: `04 · 內在思維層 II`,
+    title: `自利偏差（攬功推過）`,
+    difficultyLabel: `改變難度：極高（目前尚未找到解法）`,
+    difficultyPct: 95,
+    isInternal: true,
+    trigger: `面對成敗結果時，大腦為了維護自尊與掌控感而自動開啟的歸因防衛機制。`,
+    pattern: `成功歸因內在（我聰明、眼光精準），失敗歸因外在（題目偏、沒睡好、大環境差、主力割韭菜），甚至不自覺貶低同儕成就。`,
+    turningPoint: `妻子一天到晚提醒，作者自己也清楚這一點並保持事後覆盤習慣，但因涉及從小養成的價值觀，依舊極難根除。`,
+    takeaway: `目前仍處於「誠實看見問題、尚未想到系統性處理方法」的階段——承認這比動機性推理更難，本身就是清醒的起點。`
+  }
+];
+
+const QUADRANTS = {
+  'good-good': {
+    tag: `理想象限`,
+    title: `實至名歸：好決策 × 好結果`,
+    summary: `事前已誠實檢視動機、納入反方證據與事前驗屍，最後也得到理想的成果。`,
+    risk: `唯一需提防「自利偏差」趁機膨脹——即使決策嚴謹，仍應回顧結果裡有多少來自運氣與市場順風。`,
+    lesson: `把這次有效的推論過程保留為基準，但不要把 100% 功勞都記在個人神準上。`
+  },
+  'bad-good': {
+    tag: `高危陷阱區`,
+    title: `矇對的陷阱：爛決策 × 好結果`,
+    summary: `動機性推理剛好矇對了結果（例如當年抱著補償心理進修或衝動下注，最後卻因為剛好搭上環境紅利而賺錢）。`,
+    risk: `這是最危險的象限。大腦會把「好結果」誤當成「決策正確」的證明，進而強化下次繼續先射箭再畫靶的壞習慣。`,
+    lesson: `覆盤時必須對照事前寫下的決策日誌，誠實承認「這次是運氣好，不是邏輯對」。`
+  },
+  'good-bad': {
+    tag: `黑天鵝考驗`,
+    title: `無奈的黑天鵝：好決策 × 壞結果`,
+    summary: `事前已充分蒐集客觀數據、設想失敗劇本並保留安全邊際，卻遭遇無法預期的黑天鵝事件。`,
+    risk: `容易產生不必要的自我懷疑，或在事後被旁人以結果論否定；另一端則是誘發情緒挫折，轉而找尋外部戰犯。`,
+    lesson: `不要因為一次壞結果就放棄嚴謹的決策流程；確認失利來自小機率風險後，微調下一次的風險曝險即可。`
+  },
+  'bad-bad': {
+    tag: `雙重警訊`,
+    title: `雙重警訊：爛決策 × 壞結果`,
+    summary: `當初便是在情緒、焦慮或虛榮驅動下強行畫靶，最後結果也如事前驗屍般搞砸。`,
+    risk: `自利偏差在此時最容易接手善後——把失敗全推給「大環境太差」或「時運不濟」，讓自己失去唯一一次痛定思痛的學習機會。`,
+    lesson: `比對事前日誌中的第 3 點（反方盲點）與第 4 點（事前驗屍），看看哪一項警訊當初被自己刻意忽略了。`
+  }
+};
+
+const BIAS_ROWS = [
+  {
+    scene: `學業與考試表現`,
+    outcomeType: `success`,
+    outcomeLabel: `高分過關`,
+    attribution: `「我本來就很聰明，而且這次準備得夠努力。」`,
+    direction: `歸因於內在實力`,
+    cost: `忽略考題剛好命中擅長範圍或批改寬鬆等運氣成份。`
+  },
+  {
+    scene: `學業與考試表現`,
+    outcomeType: `fail`,
+    outcomeLabel: `成績不理想`,
+    attribution: `「這次題目出得太偏了，加上昨晚剛好沒睡好。」`,
+    direction: `歸因於外在干擾`,
+    cost: `沒有檢討複習方法或時間分配漏洞，下次遇到變形題依舊失分。`
+  },
+  {
+    scene: `市場投資損益`,
+    outcomeType: `success`,
+    outcomeLabel: `投資賺錢`,
+    attribution: `「果然被我看準了，我的投資眼光精準。」`,
+    direction: `歸因於內在判斷`,
+    cost: `容易把牛市β收益誤當成個人α能力，進而過度放大槓桿。`
+  },
+  {
+    scene: `市場投資損益`,
+    outcomeType: `fail`,
+    outcomeLabel: `投資賠錢`,
+    attribution: `「最近大環境太差，根本是主力刻意割韭菜。」`,
+    direction: `歸因於外在戰犯`,
+    cost: `逃避檢視進場前是否受「動機性推理」影響而忽略反方證據。`
+  },
+  {
+    scene: `同儕與他人比較`,
+    outcomeType: `fail`,
+    outcomeLabel: `他人取得成就`,
+    attribution: `「他只是背景好、運氣好罷了，換我上我也行。」`,
+    direction: `貶低他人歸因`,
+    cost: `切斷向同儕學習的通道，用心理防禦替自己維持虛假的優越與掌控感。`
+  }
+];
+
+const PRESETS = {
+  mba: {
+    title: `在職攻讀頂大 MBA 學位（作者事後覆盤演練）`,
+    category: `進修與職涯`,
+    step1: `我心裡其實非常想去念頂大。因為沒念過頂大一直有個心結，我想透過這張文憑買斷一輩子的遺憾、獲得身分認同與情緒價值。`,
+    step2: `已經創業三年，對管理實務感到不足；這間頂大 MBA 課程完整，能系統化學習管理知識，也能拓展高階商業人脈。`,
+    evidenceType: `多為符合胃口的片段敘事`,
+    step3: `1) 管理知識其實靠閱讀與實戰演練也能學，不一定要花數年與高額學費；2) B2B 創業真正關鍵的客戶人脈未必在 MBA 教室裡；3) 時間精力分散可能影響公司日常營運。`,
+    step4: `一年後若覺得搞砸了，最可能的劇本是：發現商業人脈變現率不如預期，管理理論與 B2B 現場落差大，時間被課業切碎。但若事前就坦承是為了「情緒價值」，就不會在事後失望。`,
+    step5: `實際發生：確實沒有帶來神奇的商業奇蹟，但內心對「頂大」的遺憾徹底被填滿了。覆盤收穫：看清未來不能再拿「商業投資」包裝「情緒消費」。`,
+    quality: `偏弱（高度受情緒或虛榮驅動）`,
+    outcome: `好結果`
+  },
+  collab: {
+    title: `跨界高報酬新專案／合作邀約評估`,
+    category: `合作與接案`,
+    step1: `偏向答應合作。當下有些焦慮感，想快速證明自己的商業價值，也有點捨不得帳面看起來很漂亮的報酬與名聲光環。`,
+    step2: `對方品牌知名度高，提案簡報的市場預估成長率亮眼，且跟我現有技術背景有 60% 重疊。`,
+    evidenceType: `數據與主觀推測各半`,
+    step3: `1) 對方並未提供真實付費客戶名單與轉換率數據；2) 我低估了溝通磨合與客製化維護的隱形成本；3) 一旦接下來，會排擠我真正想長期深耕的核心產品與自由時間。`,
+    step4: `一年後搞砸的劇本：專案需求無限上綱、驗收標準模糊，最後賺到微薄現金卻耗盡大腦頻寬，甚至賠上既有團隊節奏。`,
+    step5: `（尚未揭曉）設定三個月後覆盤：屆時檢視實際工時佔比，以及是否真如當初擔心的被「光環效應」帶偏。`,
+    quality: `嚴謹（已檢視反方與情緒）`,
+    outcome: `尚未揭曉（事前紀錄中）`
+  }
+};
+
+let appState = {
+  selectedHabit: 0,
+  xrayMode: 'compare',
+  selectedQuadrant: 'bad-good',
+  biasFilter: 'all',
+  reflections: { luck: false, control: false, peer: false },
+  journalEntries: []
+};
+
+let armedDeleteId = null;
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+async function persistState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (err) {
+    // Graceful fallback if host API is unavailable during standalone preview
+  }
+}
+
+function selectHabit(index) {
+  appState.selectedHabit = index;
+  renderHabitPanel();
+  persistState();
+}
+
+function renderHabitPanel() {
+  const idx = appState.selectedHabit;
+  const item = HABIT_LAYERS[idx] || HABIT_LAYERS[0];
+
+  for (let i = 0; i < HABIT_LAYERS.length; i++) {
+    const btn = document.getElementById('tab-habit-' + i);
+    if (btn) {
+      btn.setAttribute('aria-selected', i === idx ? 'true' : 'false');
+    }
+  }
+
+  const tag = document.getElementById('habit-difficulty-tag');
+  if (tag) {
+    tag.textContent = item.difficultyLabel;
+    tag.className = item.isInternal ? 'tag tag-cinnabar' : 'tag tag-moss';
+  }
+
+  const panel = document.getElementById('habit-detail-panel');
+  if (!panel) return;
+  panel.innerHTML = `
+    <div>
+      <p class="detail-block-title">${escapeHtml(item.num)}</p>
+      <h4 style="font-family:var(--font-headline); font-size:1.25rem; margin:0 0 var(--space-sm) 0;">${escapeHtml(item.title)}</h4>
+      <p class="detail-block-title">觸發與慣性表現</p>
+      <p class="detail-block-body">${escapeHtml(item.trigger)} ${escapeHtml(item.pattern)}</p>
+      <div style="margin-top:var(--space-md);">
+        <span class="detail-block-title">思維介入難度指標（${item.difficultyPct}%）</span>
+        <div class="meter-track"><div class="meter-fill ${item.isInternal ? 'cinnabar' : ''}" style="width:${item.difficultyPct}%;"></div></div>
+      </div>
+    </div>
+    <div>
+      <p class="detail-block-title">改變契機或現況</p>
+      <p class="detail-block-body" style="margin-bottom:var(--space-md);">${escapeHtml(item.turningPoint)}</p>
+      <p class="detail-block-title" style="color:var(--tertiary);">核心收穫與反思</p>
+      <p class="detail-block-body">${escapeHtml(item.takeaway)}</p>
+    </div>
+  `;
+}
+
+function setXrayMode(mode) {
+  appState.xrayMode = mode;
+  renderXrayMode();
+  persistState();
+}
+
+function renderXrayMode() {
+  const mode = appState.xrayMode;
+  const btnCompare = document.getElementById('btn-xray-compare');
+  const btnXray = document.getElementById('btn-xray-only');
+  if (btnCompare) btnCompare.setAttribute('aria-pressed', mode === 'compare' ? 'true' : 'false');
+  if (btnXray) btnXray.setAttribute('aria-pressed', mode === 'xray' ? 'true' : 'false');
+
+  const surfaces = document.querySelectorAll('[data-layer="surface"]');
+  surfaces.forEach(function(el) {
+    el.style.display = mode === 'xray' ? 'none' : 'block';
+  });
+
+  const cards = [document.getElementById('case-phd'), document.getElementById('case-mba')];
+  cards.forEach(function(card) {
+    if (!card) return;
+    card.className = mode === 'xray' ? 'xray-card is-xray' : 'xray-card is-surface';
+  });
+
+  const tagPhd = document.getElementById('tag-phd-mode');
+  const tagMba = document.getElementById('tag-mba-mode');
+  const labelText = mode === 'xray' ? 'X 光透視：真實核心動機' : '表面敘事 vs 核心動機';
+  const labelClass = mode === 'xray' ? 'tag tag-cinnabar' : 'tag tag-moss';
+  if (tagPhd) { tagPhd.textContent = labelText; tagPhd.className = labelClass; }
+  if (tagMba) { tagMba.textContent = labelText; tagMba.className = labelClass; }
+}
+
+function selectQuadrant(key) {
+  appState.selectedQuadrant = key;
+  renderQuadrant();
+  persistState();
+}
+
+function renderQuadrant() {
+  const key = appState.selectedQuadrant;
+  const data = QUADRANTS[key] || QUADRANTS['bad-good'];
+  const keys = ['good-good', 'good-bad', 'bad-good', 'bad-bad'];
+  keys.forEach(function(k) {
+    const cell = document.getElementById('cell-' + k);
+    if (cell) cell.setAttribute('aria-pressed', k === key ? 'true' : 'false');
+  });
+
+  const activeTag = document.getElementById('matrix-active-tag');
+  if (activeTag) {
+    activeTag.textContent = '目前檢視：' + data.tag;
+    activeTag.className = (key === 'bad-good' || key === 'bad-bad') ? 'tag tag-cinnabar' : 'tag tag-moss';
+  }
+
+  const diag = document.getElementById('matrix-diagnosis');
+  if (!diag) return;
+  diag.innerHTML = `
+    <div>
+      <span class="tag">${escapeHtml(data.tag)}</span>
+      <h4 style="font-family:var(--font-headline); font-size:1.25rem; margin:var(--space-sm) 0 0 0;">${escapeHtml(data.title)}</h4>
+    </div>
+    <div>
+      <p class="detail-block-title">情境解析</p>
+      <p class="detail-block-body">${escapeHtml(data.summary)}</p>
+    </div>
+    <div>
+      <p class="detail-block-title" style="color:var(--tertiary);">認知陷阱</p>
+      <p class="detail-block-body">${escapeHtml(data.risk)}</p>
+    </div>
+    <div>
+      <p class="detail-block-title" style="color:var(--secondary);">覆盤原則</p>
+      <p class="detail-block-body">${escapeHtml(data.lesson)}</p>
+    </div>
+  `;
+}
+
+function setBiasFilter(filter) {
+  appState.biasFilter = filter;
+  renderBiasTable();
+  persistState();
+}
+
+function renderBiasTable() {
+  const filter = appState.biasFilter;
+  const btnAll = document.getElementById('btn-bias-all');
+  const btnSuccess = document.getElementById('btn-bias-success');
+  const btnFail = document.getElementById('btn-bias-fail');
+  if (btnAll) btnAll.setAttribute('aria-pressed', filter === 'all' ? 'true' : 'false');
+  if (btnSuccess) btnSuccess.setAttribute('aria-pressed', filter === 'success' ? 'true' : 'false');
+  if (btnFail) btnFail.setAttribute('aria-pressed', filter === 'fail' ? 'true' : 'false');
+
+  const tbody = document.getElementById('bias-table-body');
+  if (!tbody) return;
+
+  const rows = BIAS_ROWS.filter(function(r) {
+    return filter === 'all' || r.outcomeType === filter;
+  });
+
+  tbody.innerHTML = rows.map(function(r) {
+    const tagClass = r.outcomeType === 'success' ? 'tag tag-moss' : 'tag tag-cinnabar';
+    return `
+      <tr>
+        <td><strong>${escapeHtml(r.scene)}</strong></td>
+        <td><span class="${tagClass}">${escapeHtml(r.outcomeLabel)}</span></td>
+        <td>${escapeHtml(r.attribution)}</td>
+        <td>${escapeHtml(r.direction)}</td>
+        <td>${escapeHtml(r.cost)}</td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function toggleReflection(key, checked) {
+  appState.reflections[key] = Boolean(checked);
+  renderReflections();
+  persistState();
+}
+
+function renderReflections() {
+  const keys = ['luck', 'control', 'peer'];
+  let count = 0;
+  keys.forEach(function(k) {
+    const cb = document.getElementById('chk-' + k);
+    const val = Boolean(appState.reflections[k]);
+    if (cb) cb.checked = val;
+    if (val) count++;
+  });
+  const prog = document.getElementById('reflection-progress');
+  if (prog) prog.textContent = '已實踐 ' + count + ' / 3 項';
+}
+
+function loadPreset(presetKey) {
+  const p = PRESETS[presetKey];
+  if (!p) return;
+  setVal('j-title', p.title);
+  setVal('j-category', p.category);
+  setVal('j-step1', p.step1);
+  setVal('j-step2', p.step2);
+  setVal('j-evidence-type', p.evidenceType);
+  setVal('j-step3', p.step3);
+  setVal('j-step4', p.step4);
+  setVal('j-step5', p.step5);
+  setVal('j-quality', p.quality);
+  setVal('j-outcome', p.outcome);
+  showFeedback('已載入預設情境，你可以修改任意欄位或直接儲存到下方日誌。', false);
+}
+
+function clearForm() {
+  setVal('j-title', '');
+  setVal('j-category', '投資決策');
+  setVal('j-step1', '');
+  setVal('j-step2', '');
+  setVal('j-evidence-type', '多為客觀可驗證數據');
+  setVal('j-step3', '');
+  setVal('j-step4', '');
+  setVal('j-step5', '');
+  setVal('j-quality', '嚴謹（已檢視反方與情緒）');
+  setVal('j-outcome', '尚未揭曉（事前紀錄中）');
+  clearInputErrors();
+  showFeedback('表單已清空，請填寫你眼前的真實決策。', false);
+}
+
+function setVal(id, val) {
+  const el = document.getElementById(id);
+  if (el) el.value = val;
+}
+
+function getVal(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function clearInputErrors() {
+  ['j-title', 'j-step1', 'j-step3'].forEach(function(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('input-error');
+  });
+}
+
+function showFeedback(msg, isError) {
+  const el = document.getElementById('journal-feedback');
+  if (!el) return;
+  el.style.display = 'block';
+  el.textContent = msg;
+  el.className = isError ? 'status-banner is-error' : 'status-banner';
+}
+
+function saveJournalEntry(event) {
+  if (event) event.preventDefault();
+  clearInputErrors();
+
+  const title = getVal('j-title');
+  const step1 = getVal('j-step1');
+  const step3 = getVal('j-step3');
+
+  if (!title || !step1 || !step3) {
+    if (!title) markError('j-title');
+    if (!step1) markError('j-step1');
+    if (!step3) markError('j-step3');
+    showFeedback('請至少填寫「決策主題」、「01 最想要的結論與情緒」及「03 反方證據與盲點」，才能有效對抗動機性推理。', true);
+    return false;
+  }
+
+  const entry = {
+    id: 'entry_' + Date.now(),
+    createdAt: new Date().toLocaleDateString('zh-TW'),
+    title: title,
+    category: getVal('j-category'),
+    step1: step1,
+    step2: getVal('j-step2') || '（未填寫）',
+    evidenceType: getVal('j-evidence-type'),
+    step3: step3,
+    step4: getVal('j-step4') || '（未填寫）',
+    step5: getVal('j-step5') || '（待事後覆盤）',
+    quality: getVal('j-quality'),
+    outcome: getVal('j-outcome')
+  };
+
+  appState.journalEntries.unshift(entry);
+  armedDeleteId = null;
+  renderSavedEntries();
+  persistState();
+  showFeedback('已儲存至你的決策日誌列表！', false);
+  return false;
+}
+
+function markError(id) {
+  const el = document.getElementById(id);
+  if (el) el.classList.add('input-error');
+}
+
+function requestDeleteEntry(id) {
+  if (armedDeleteId !== id) {
+    armedDeleteId = id;
+    renderSavedEntries();
+    return;
+  }
+  appState.journalEntries = appState.journalEntries.filter(function(item) {
+    return item.id !== id;
+  });
+  armedDeleteId = null;
+  renderSavedEntries();
+  persistState();
+}
+
+function loadEntryToForm(id) {
+  const entry = appState.journalEntries.find(function(item) {
+    return item.id === id;
+  });
+  if (!entry) return;
+  setVal('j-title', entry.title);
+  setVal('j-category', entry.category);
+  setVal('j-step1', entry.step1);
+  setVal('j-step2', entry.step2);
+  setVal('j-evidence-type', entry.evidenceType);
+  setVal('j-step3', entry.step3);
+  setVal('j-step4', entry.step4);
+  setVal('j-step5', entry.step5);
+  setVal('j-quality', entry.quality);
+  setVal('j-outcome', entry.outcome);
+  showFeedback('已將該筆紀錄帶回上方編輯區，可補充事後覆盤後另存新版本。', false);
+}
+
+function renderSavedEntries() {
+  const container = document.getElementById('saved-entries-container');
+  const countEl = document.getElementById('saved-count');
+  const exportBtn = document.getElementById('btn-export-journal');
+  const list = appState.journalEntries || [];
+
+  if (countEl) countEl.textContent = String(list.length);
+  if (exportBtn) exportBtn.disabled = list.length === 0;
+  if (!container) return;
+
+  if (list.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <p class="washi-card-label">尚無決策日誌紀錄</p>
+        <p class="detail-block-body">這裡將記錄你在重大決策前寫下的「真實動機、反方盲點與事前驗屍」，方便日後比對決策品質與結果好壞。</p>
+        <button type="button" class="btn btn-secondary" onclick="loadPreset('mba')">先載入作者的 MBA 覆盤範例看看</button>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = `<div class="saved-list">` + list.map(function(entry) {
+    const isArmed = armedDeleteId === entry.id;
+    return `
+      <article class="saved-entry">
+        <div class="saved-entry-head">
+          <div>
+            <span class="tag">${escapeHtml(entry.category)} · ${escapeHtml(entry.createdAt)}</span>
+            <h5 class="saved-entry-title" style="margin-top:var(--space-xs);">${escapeHtml(entry.title)}</h5>
+          </div>
+          <div class="btn-row">
+            <span class="tag tag-moss">${escapeHtml(entry.quality)}</span>
+            <span class="tag tag-cinnabar">${escapeHtml(entry.outcome)}</span>
+          </div>
+        </div>
+        <p class="detail-block-body"><strong>01 最想要的結論與情緒：</strong>${escapeHtml(entry.step1)}</p>
+        <p class="detail-block-body"><strong>02 支撐證據（${escapeHtml(entry.evidenceType)}）：</strong>${escapeHtml(entry.step2)}</p>
+        <p class="detail-block-body"><strong>03 反方證據與盲點：</strong>${escapeHtml(entry.step3)}</p>
+        <p class="detail-block-body"><strong>04 事前驗屍：</strong>${escapeHtml(entry.step4)}</p>
+        <p class="detail-block-body"><strong>05 事後覆盤：</strong>${escapeHtml(entry.step5)}</p>
+        <div class="btn-row" style="margin-top:var(--space-xs);">
+          <button type="button" class="btn btn-secondary" onclick="loadEntryToForm('${escapeHtml(entry.id)}')">帶回表單補充覆盤</button>
+          <button type="button" class="btn ${isArmed ? 'btn-danger-armed' : 'btn-secondary'}" onclick="requestDeleteEntry('${escapeHtml(entry.id)}')">${isArmed ? '再次點擊確認刪除' : '刪除紀錄'}</button>
+        </div>
+      </article>
+    `;
+  }).join('') + `</div>`;
+}
+
+function exportJournalEntries() {
+  const list = appState.journalEntries || [];
+  if (list.length === 0) {
+    showFeedback('目前沒有可匯出的決策日誌。', true);
+    return;
+  }
+
+  const lines = [
+    `五步決策日誌匯出（取材自《重塑習慣，從改變常規開始》）`,
+    `匯出日期：${new Date().toLocaleDateString('zh-TW')}`,
+    `==================================================`,
+    ``
+  ];
+
+  list.forEach(function(e, idx) {
+    lines.push(`[${idx + 1}] ${e.title} (${e.category} | ${e.createdAt})`);
+    lines.push(`決策品質：${e.quality} | 結果狀態：${e.outcome}`);
+    lines.push(`01 我現在最想要的結論與情緒：${e.step1}`);
+    lines.push(`02 支撐決策的證據（${e.evidenceType}）：${e.step2}`);
+    lines.push(`03 反方證據與盲點：${e.step3}`);
+    lines.push(`04 事前驗屍：${e.step4}`);
+    lines.push(`05 事後覆盤：${e.step5}`);
+    lines.push(`--------------------------------------------------`);
+    lines.push(``);
+  });
+
+  const textContent = lines.join('\n');
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    window.notebookAppApi.triggerFileDownload({
+      content: textContent,
+      contentType: 'text/plain',
+      encoding: 'UTF-8',
+      filename: 'decision-journal.txt'
+    });
+    showFeedback('已觸發下載 decision-journal.txt。', false);
+  } else {
+    showFeedback('目前預覽環境不支援檔案匯出，但你的紀錄已保存於目前工作區。', false);
+  }
+}
+
+function initScrollReveal() {
+  const nodes = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    nodes.forEach(function(n) { n.classList.add('is-visible'); });
+    return;
+  }
+  const observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  nodes.forEach(function(n) { observer.observe(n); });
+}
+
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        if (typeof saved.selectedHabit === 'number') appState.selectedHabit = saved.selectedHabit;
+        if (saved.xrayMode === 'compare' || saved.xrayMode === 'xray') appState.xrayMode = saved.xrayMode;
+        if (saved.selectedQuadrant && QUADRANTS[saved.selectedQuadrant]) appState.selectedQuadrant = saved.selectedQuadrant;
+        if (saved.biasFilter) appState.biasFilter = saved.biasFilter;
+        if (saved.reflections && typeof saved.reflections === 'object') {
+          appState.reflections = Object.assign({}, appState.reflections, saved.reflections);
+        }
+        if (Array.isArray(saved.journalEntries)) {
+          appState.journalEntries = saved.journalEntries;
+        }
+      }
+    }
+  } catch (err) {
+    // Proceed with default state if shim unavailable
+  }
+
+  renderHabitPanel();
+  renderXrayMode();
+  renderQuadrant();
+  renderBiasTable();
+  renderReflections();
+  renderSavedEntries();
+  initScrollReveal();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
