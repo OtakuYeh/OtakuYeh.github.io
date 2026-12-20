@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>《財富階梯》的台灣版本：扣除房產後的真實自由度</title>
+  <title>《財富階梯》的台灣版本：扣除房產後的真實自由度｜宅葉的部落格</title>
   <style>
     :root {
       --bg: #f6f7f9;
@@ -11,7 +11,6 @@
       --text: #1f2937;
       --muted: #6b7280;
       --accent: #2563eb;
-      --accent-soft: #eff6ff;
       --border: #e5e7eb;
       --radius: 16px;
       --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
@@ -51,8 +50,7 @@
     .back-link:hover { text-decoration: underline; }
 
     .article-header,
-    .reader-card,
-    .article-body {
+    .reader-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
@@ -127,6 +125,7 @@
       height: auto;
       border-radius: 8px;
       display: inline-block;
+      color: #e5e7eb;
     }
 
     .pager {
@@ -184,7 +183,7 @@
 <body>
   <main class="container">
     <div class="topbar">
-      <a class="back-link" href="../index.html">← 回到宅葉的部落格首頁</a>
+      <a class="back-link" href="https://otakuyeh.github.io/">← 回到宅葉的部落格首頁</a>
       <span class="meta">漫畫共 12 頁</span>
     </div>
 
@@ -208,17 +207,12 @@
         </div>
         <div class="pager">
           <button type="button" class="nav-btn" id="prevBtn">← 上一頁</button>
-          <span class="page-indicator" id="pageText">#01 / 12</span>
+          <span class="page-indicator" id="pageText">01 / 12</span>
           <button type="button" class="nav-btn" id="nextBtn">下一頁 →</button>
         </div>
       </div>
 
       <div class="scroll-list" id="scrollView"></div>
-    </section>
-
-    <section class="article-body">
-      <h2>文章正文</h2>
-      <p>（在這裡放你的文字版文章內容，或與漫畫版互相對照。）</p>
     </section>
 
     <footer>
@@ -227,11 +221,11 @@
   </main>
 
   <script>
+    const BASE_DIR = "/blog/comics/taiwan-wealth-ladder/";
     const TOTAL_PAGES = 12;
-    const BASE_DIR = "comics/taiwan-wealth-ladder/";
 
-    // 建議實體檔名為 01.jpg ~ 12.jpg（避免網址出現 # 造成錨點誤判）
-    const pageSrc = (i) => `${BASE_DIR}${String(i).padStart(2, "0")}.jpg`;
+    const pageFile = (i) => `${String(i).padStart(2, "0")}.jpg`;
+    const pageSrc = (i) => `${BASE_DIR}${pageFile(i)}`;
 
     let current = 1;
     const comicImg = document.getElementById("comicImg");
@@ -244,10 +238,10 @@
     const scrollView = document.getElementById("scrollView");
 
     function renderPager() {
-      const label = `#${String(current).padStart(2, "0")}`;
+      const file = pageFile(current);
       comicImg.src = pageSrc(current);
-      comicImg.alt = `《財富階梯》的台灣版本 ${label}`;
-      pageText.textContent = `${label} / ${TOTAL_PAGES}`;
+      comicImg.alt = `《財富階梯》的台灣版本 ${file}`;
+      pageText.textContent = `${file.replace(".jpg", "")} / ${TOTAL_PAGES}`;
       prevBtn.disabled = current <= 1;
       nextBtn.disabled = current >= TOTAL_PAGES;
     }
@@ -255,15 +249,15 @@
     function buildScrollView() {
       const frag = document.createDocumentFragment();
       for (let i = 1; i <= TOTAL_PAGES; i++) {
-        const label = `#${String(i).padStart(2, "0")}`;
+        const file = pageFile(i);
         const fig = document.createElement("figure");
         const img = document.createElement("img");
         img.src = pageSrc(i);
-        img.alt = `《財富階梯》的台灣版本 ${label}`;
+        img.alt = `《財富階梯》的台灣版本 ${file}`;
         img.loading = "lazy";
         const cap = document.createElement("figcaption");
         cap.className = "cap";
-        cap.textContent = label;
+        cap.textContent = file;
         fig.append(img, cap);
         frag.appendChild(fig);
       }
