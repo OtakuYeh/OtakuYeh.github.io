@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《財富階梯》的台灣版本：扣除房產後的真實自由度</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --border: #e5e7eb;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 280px);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    .article-header,
+    .reader-card,
+    .article-body {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .article-header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      color: #111827;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    .reader-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #f3f4f6;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .mode-btn,
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* 翻頁模式 */
+    .stage {
+      text-align: center;
+      background: #111827;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .stage img {
+      max-width: 100%;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      display: inline-block;
+    }
+
+    .pager {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .page-indicator {
+      font-weight: 600;
+      min-width: 96px;
+      text-align: center;
+    }
+
+    /* 直向連續模式 */
+    .scroll-list {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .scroll-list.active { display: flex; }
+    .pager-mode.hidden { display: none; }
+
+    .scroll-list figure {
+      margin: 0;
+      text-align: center;
+    }
+
+    .scroll-list img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .cap {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a class="back-link" href="../index.html">← 回到宅葉的部落格首頁</a>
+      <span class="meta">漫畫共 12 頁</span>
+    </div>
+
+    <header class="article-header">
+      <h1>《財富階梯》的台灣版本：扣除房產後的真實自由度</h1>
+      <p class="meta">文章漫畫版（支援左右翻頁、鍵盤方向鍵與直向連續閱讀）</p>
+    </header>
+
+    <section class="reader-card" aria-label="漫畫閱讀器">
+      <div class="reader-toolbar">
+        <strong>漫畫閱讀器</strong>
+        <div class="mode-switch" role="group" aria-label="閱讀模式">
+          <button type="button" class="mode-btn active" id="btnPager">單頁翻閱</button>
+          <button type="button" class="mode-btn" id="btnScroll">直向連續</button>
+        </div>
+      </div>
+
+      <div class="pager-mode" id="pagerView">
+        <div class="stage">
+          <img id="comicImg" src="" alt="漫畫第 1 頁" />
+        </div>
+        <div class="pager">
+          <button type="button" class="nav-btn" id="prevBtn">← 上一頁</button>
+          <span class="page-indicator" id="pageText">#01 / 12</span>
+          <button type="button" class="nav-btn" id="nextBtn">下一頁 →</button>
+        </div>
+      </div>
+
+      <div class="scroll-list" id="scrollView"></div>
+    </section>
+
+    <section class="article-body">
+      <h2>文章正文</h2>
+      <p>（在這裡放你的文字版文章內容，或與漫畫版互相對照。）</p>
+    </section>
+
+    <footer>
+      網頁設計：Gemini
+    </footer>
+  </main>
+
+  <script>
+    const TOTAL_PAGES = 12;
+    const BASE_DIR = "comics/taiwan-wealth-ladder/";
+
+    // 建議實體檔名為 01.jpg ~ 12.jpg（避免網址出現 # 造成錨點誤判）
+    const pageSrc = (i) => `${BASE_DIR}${String(i).padStart(2, "0")}.jpg`;
+
+    let current = 1;
+    const comicImg = document.getElementById("comicImg");
+    const pageText = document.getElementById("pageText");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const btnPager = document.getElementById("btnPager");
+    const btnScroll = document.getElementById("btnScroll");
+    const pagerView = document.getElementById("pagerView");
+    const scrollView = document.getElementById("scrollView");
+
+    function renderPager() {
+      const label = `#${String(current).padStart(2, "0")}`;
+      comicImg.src = pageSrc(current);
+      comicImg.alt = `《財富階梯》的台灣版本 ${label}`;
+      pageText.textContent = `${label} / ${TOTAL_PAGES}`;
+      prevBtn.disabled = current <= 1;
+      nextBtn.disabled = current >= TOTAL_PAGES;
+    }
+
+    function buildScrollView() {
+      const frag = document.createDocumentFragment();
+      for (let i = 1; i <= TOTAL_PAGES; i++) {
+        const label = `#${String(i).padStart(2, "0")}`;
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        img.src = pageSrc(i);
+        img.alt = `《財富階梯》的台灣版本 ${label}`;
+        img.loading = "lazy";
+        const cap = document.createElement("figcaption");
+        cap.className = "cap";
+        cap.textContent = label;
+        fig.append(img, cap);
+        frag.appendChild(fig);
+      }
+      scrollView.appendChild(frag);
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (current > 1) { current--; renderPager(); }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (current < TOTAL_PAGES) { current++; renderPager(); }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (pagerView.classList.contains("hidden")) return;
+      if (e.key === "ArrowLeft" && current > 1) { current--; renderPager(); }
+      if (e.key === "ArrowRight" && current < TOTAL_PAGES) { current++; renderPager(); }
+    });
+
+    btnPager.addEventListener("click", () => {
+      btnPager.classList.add("active");
+      btnScroll.classList.remove("active");
+      pagerView.classList.remove("hidden");
+      scrollView.classList.remove("active");
+    });
+
+    btnScroll.addEventListener("click", () => {
+      btnScroll.classList.add("active");
+      btnPager.classList.remove("active");
+      pagerView.classList.add("hidden");
+      scrollView.classList.add("active");
+    });
+
+    buildScrollView();
+    renderPager();
+  </script>
+</body>
+</html>
