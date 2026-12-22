@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>家庭財富與發展階段的對照關係｜淨金融資產自我定位與教養矩陣</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --input-border: #c8c4b8;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Named tonal & semantic fills */
+      --pill-amber-bg: #f5e6c4;
+      --secondary-tint: #eaf2f5;
+      --positive-bg: #e7f3ee;
+      --warning-bg: #fdf3dc;
+      --error-bg: #fdecec;
+      --stage-1-tint: #f8ecea;
+      --stage-2-tint: #fdf5e2;
+      --stage-3-tint: #eaf2f5;
+      --stage-4-tint: #e7f3ee;
+      --anchor-band-fill: #f4efe1;
+      --hover-ink: #2b2d31;
+
+      /* Fonts (Traditional Chinese paired with Briefing families) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+
+      /* 3. Shared tokens */
+      --positive: #2b6e52;
+      --warning: #9a5b00;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2rem, 1.35rem + 2.4vw, 3.1rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Defining Treatment #1: Dossier section bar */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .dossier-pill-ascii {
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs) var(--space-sm);
+      align-items: center;
+    }
+    .meta-sep {
+      color: var(--data-context);
+    }
+
+    /* Briefing Defining Treatment #2: Editorial serif headline + petrol-slate standfirst */
+    .hero-header {
+      padding-top: var(--space-sm);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 58ch;
+    }
+
+    .prose-col {
+      max-width: 66ch;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md);
+    }
+    .prose-col p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Briefing Defining Treatment #3 & #4: Bordered white figure cards & index numbers */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+    }
+
+    /* Briefing Defining Treatment #5: Warm stone callout with 1.5px black top rule */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    /* Section typography */
+    .narrative-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 34ch;
+    }
+    .section-deck {
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+      max-width: 64ch;
+    }
+
+    /* Opening asset comparison (Consumption vs Financial Leverage) */
+    .dual-compare {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .asset-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .asset-panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+    .asset-panel-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--pill-amber-bg);
+      color: var(--tertiary);
+      white-space: nowrap;
+    }
+    .tag-chip-secondary {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+    .tag-chip-positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-chip-error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+    .clean-list {
+      margin: 0;
+      padding-left: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+    }
+    .clean-list strong {
+      color: var(--on-surface);
+    }
+
+    /* Interactive Calculator Module */
+    .calc-shell {
+      container-type: inline-size;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+    }
+    .preset-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      border: 1px solid var(--input-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn:active {
+      background: var(--surface-container-high);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--hover-ink);
+    }
+    .btn-preset.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-preset:not(.is-active):hover {
+      background: var(--surface-container);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .control-hint {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .input-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 128px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .range-input {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      margin: 0;
+    }
+    .num-wrap {
+      display: flex;
+      align-items: center;
+      background: var(--surface-container-low);
+      border: 1px solid var(--input-border);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .num-wrap:focus-within {
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+    .num-input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      outline: none;
+      min-height: 40px;
+    }
+    .num-unit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-left: var(--space-xs);
+      white-space: nowrap;
+    }
+
+    /* Diagnostic Result Panel */
+    .diag-panel {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .diag-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .diag-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-weight: 600;
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .diag-stage-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.75rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.25;
+    }
+    .diag-ladder-badge {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      white-space: nowrap;
+    }
+
+    .diag-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .mini-stat {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .mini-stat-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .mini-stat-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.05rem + 0.6vw, 1.65rem);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.15;
+    }
+    .mini-stat-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+      display: block;
+    }
+
+    /* Ratio bar comparing primary home net worth vs net financial assets */
+    .ratio-block {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .ratio-labels {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      font-size: var(--label-size);
+      font-family: var(--font-label);
+    }
+    .ratio-track {
+      height: 10px;
+      width: 100%;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+    }
+    .ratio-seg-fin {
+      background: var(--data-1);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .ratio-seg-home {
+      background: var(--data-context);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .alert-banner {
+      border-left: 4px solid var(--error);
+      background: var(--error-bg);
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .alert-banner.is-visible {
+      display: block;
+    }
+    .alert-banner.is-anchor-pass {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+    }
+    .alert-banner strong {
+      color: var(--error);
+    }
+    .alert-banner.is-anchor-pass strong {
+      color: var(--positive);
+    }
+
+    .diag-summary {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.6;
+      margin: 0;
+    }
+    .diag-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+    .save-status {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Interactive Chart Section */
+    .chart-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs);
+    }
+    .chart-subtitle {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .chart-legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .legend-swatch {
+      width: 14px;
+      height: 4px;
+      border-radius: 1px;
+      display: inline-block;
+    }
+    .legend-swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+    .chart-wrap {
+      width: 100%;
+      min-height: 360px;
+      position: relative;
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      min-height: 340px;
+      display: block;
+      overflow: visible;
+    }
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Stage Spotlight Bar synced with chart click */
+    .stage-inspector {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+    .stage-tab-btn {
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .stage-tab-btn:hover {
+      background: var(--surface-container);
+    }
+    .stage-tab-btn.is-selected {
+      background: var(--secondary-tint);
+      box-shadow: inset 0 3px 0 var(--secondary);
+    }
+    .stage-tab-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .stage-tab-name {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .stage-tab-range {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* 4-Stage Deep Breakdown Cards */
+    .stages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .stage-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: box-shadow var(--dur-short) var(--ease-out);
+      position: relative;
+    }
+    .stage-card.is-highlighted {
+      box-shadow: 0 0 0 2px var(--secondary);
+    }
+    .stage-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .stage-threshold {
+      font-family: var(--font-headline);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: var(--space-xs) 0 0;
+    }
+    .stage-name {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--secondary);
+    }
+    .stage-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+    .stage-detail-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+    .stage-detail-block strong {
+      color: var(--on-surface);
+    }
+
+    /* Comprehensive Matrix Table */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+      min-width: 680px;
+    }
+    .dossier-table thead th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      background: var(--surface-container);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    .dossier-table tbody td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      color: var(--on-surface-variant);
+    }
+    .dossier-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    .dossier-table tbody tr.is-active-row td {
+      background: var(--secondary-tint);
+      color: var(--on-surface);
+    }
+    .col-mono {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    /* Middle-class Anchor & 3 Core Takeaways */
+    .anchor-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .anchor-meter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .anchor-bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .anchor-bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      gap: var(--space-sm);
+    }
+    .anchor-bar-track {
+      height: 12px;
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .anchor-bar-fill {
+      height: 100%;
+      border-radius: var(--rounded);
+    }
+
+    .takeaways-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .takeaway-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .takeaway-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Collapsible methodology & footer */
+    .method-details {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .method-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--secondary);
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      list-style: none;
+    }
+    .method-details summary::-webkit-details-marker {
+      display: none;
+    }
+    .method-body {
+      padding-top: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      margin-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9375rem;
+    }
+
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Container queries for calc shell */
+    @container (max-width: 740px) {
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+      .stage-inspector {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @container (max-width: 460px) {
+      .input-pair {
+        grid-template-columns: 1fr;
+      }
+      .diag-metrics {
+        grid-template-columns: 1fr;
+      }
+      .stage-inspector {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Responsive mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .dual-compare,
+      .anchor-card,
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+      .stage-inspector {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- HERO & THESIS -->
+    <header class="hero-header">
+      <div class="dossier-bar">
+        <span class="dossier-pill">家庭發展定位報告</span>
+        <div class="dossier-meta">
+          <span class="dossier-pill-ascii">WEALTH &times; DEVELOPMENT</span>
+          <span class="meta-sep">/</span>
+          <span>台灣三至四口家庭基準</span>
+          <span class="meta-sep">/</span>
+          <span>淨金融資產量化模型</span>
+        </div>
+      </div>
+
+      <h1 class="title">家庭財富與發展階段的對照關係：為什麼 2,000 萬的台北老公寓，救不了現金流斷裂？</h1>
+      <p class="standfirst">從社會階級與資源累積視角出發，唯有「扣除自住房後的淨金融資產」，才是衡量一個家庭容錯率、風險承擔底氣與下一代教養策略的真實座標。</p>
+
+      <div class="prose-col">
+        <p>每個時期的核心矛盾不同，所需要的關鍵特質也完全不同。但要看清自己與下一代正處於哪個「發展階段」，不能只靠感覺或外在頭銜，而必須有一套客觀的量化基準。以台灣當前的經濟與物價水準而言，把「自住房」扣除後所剩下的<strong>淨金融資產</strong>，正是那把最精準的尺。</p>
+      </div>
+    </header>
+
+    <!-- CONSUMPTION ASSET VS NET FINANCIAL ASSET -->
+    <section aria-label="自住房與淨金融資產對照">
+      <div class="dual-compare">
+        <article class="figure-card asset-panel">
+          <div class="asset-panel-head">
+            <h2 class="asset-panel-title">自住房（消費性資產）</h2>
+            <span class="tag-chip">不計入發展階段</span>
+          </div>
+          <p>自住房屬於「生活必需品」。我們不可能為了支付日常開銷或填補創業虧損，就把自己正在居住的房子賣掉、讓全家流落街頭。</p>
+          <ul class="clean-list">
+            <li><strong>提供的價值：</strong>生存居住的尊嚴與穩定居所。</li>
+            <li><strong>計算方式：</strong>計算家庭發展階段時，須先扣除自住房市值與自住房貸。</li>
+            <li><strong>常見盲點：</strong>高價自住房常讓人產生「資產豐厚」的錯覺，卻無法在失業或生病時提供即時現金流。</li>
+          </ul>
+        </article>
+
+        <article class="figure-card asset-panel">
+          <div class="asset-panel-head">
+            <h2 class="asset-panel-title">淨金融資產（真正的發展槓桿）</h2>
+            <span class="tag-chip tag-chip-secondary">核心量化指標</span>
+          </div>
+          <p>扣除自住房與自住房貸後，隨時能變現、能產生被動現金流、能在創業失敗或失業時拿來救命的流動與投資性淨值。</p>
+          <ul class="clean-list">
+            <li><strong>組成內容：</strong>股票、債券、現金、基金，以及能穩定產生租金的投資性房產淨值。</li>
+            <li><strong>提供的價值：</strong>打破規則、承擔高風險與實現跨世代躍升的槓桿。</li>
+            <li><strong>核心意義：</strong>決定家庭面對意外時的「容錯率」，以及下一代是否具備「輸得起」的底氣。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 01: INTERACTIVE DIAGNOSTIC CALCULATOR -->
+    <section class="narrative-section" aria-labelledby="sec-calc-title">
+      <div class="dossier-bar">
+        <span class="dossier-pill">互動診斷</span>
+        <span class="index-num">01 / SELF-POSITIONING MODEL</span>
+      </div>
+      <div>
+        <h2 id="sec-calc-title" class="section-heading">自我定位試算：測出家庭的真實發展階段與「資產錯覺」</h2>
+        <p class="section-deck">調整自住房、房貸與淨金融資產數值，或套用文章中的代表性家庭情境，即時檢視對應的財富階梯、被動現金流與容錯率評估。</p>
+      </div>
+
+      <div class="figure-card calc-shell">
+        <div class="preset-row" role="group" aria-label="代表性家庭情境預設">
+          <span class="preset-label">載入典型情境：</span>
+          <button type="button" class="btn btn-preset" id="preset-taipei" onclick="applyPreset('taipei')">台北老宅繼承家庭</button>
+          <button type="button" class="btn btn-preset" id="preset-hsinchu" onclick="applyPreset('hsinchu')">竹科雙薪工程師</button>
+          <button type="button" class="btn btn-preset" id="preset-civil" onclick="applyPreset('civil')">雙軍公教定錨對照</button>
+          <button type="button" class="btn btn-preset" id="preset-breakthrough" onclick="applyPreset('breakthrough')">突破槓桿期家庭</button>
+          <button type="button" class="btn btn-preset" id="preset-hnwi" onclick="applyPreset('hnwi')">高淨值傳承家族</button>
+        </div>
+
+        <div class="calc-grid">
+          <div class="controls-stack">
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="input-fin-assets">家庭淨金融資產（扣除自住房）</label>
+                <span class="control-hint">股票、債券、現金、基金、收租房產淨值</span>
+              </div>
+              <div class="input-pair">
+                <input type="range" class="range-input" id="slider-fin-assets" min="0" max="18000" step="50" value="1000" aria-label="家庭淨金融資產滑桿" oninput="syncFinFromSlider(this.value)">
+                <div class="num-wrap">
+                  <input type="number" class="num-input" id="input-fin-assets" min="0" max="50000" step="10" value="1000" oninput="syncFinFromNumber(this.value)">
+                  <span class="num-unit">萬元</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="input-home-val">自住房目前市值（僅作錯覺對照）</label>
+                <span class="control-hint">不計入發展階段門檻</span>
+              </div>
+              <div class="input-pair">
+                <input type="range" class="range-input" id="slider-home-val" min="0" max="10000" step="100" value="2500" aria-label="自住房市值滑桿" oninput="syncHomeFromSlider(this.value)">
+                <div class="num-wrap">
+                  <input type="number" class="num-input" id="input-home-val" min="0" max="30000" step="50" value="2500" oninput="syncHomeFromNumber(this.value)">
+                  <span class="num-unit">萬元</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="input-mortgage">自住房剩餘房貸餘額</label>
+                <span class="control-hint">用以計算自住房淨值比例</span>
+              </div>
+              <div class="input-pair">
+                <input type="range" class="range-input" id="slider-mortgage" min="0" max="5000" step="50" value="1000" aria-label="自住房貸餘額滑桿" oninput="syncMortgageFromSlider(this.value)">
+                <div class="num-wrap">
+                  <input type="number" class="num-input" id="input-mortgage" min="0" max="20000" step="50" value="1000" oninput="syncMortgageFromNumber(this.value)">
+                  <span class="num-unit">萬元</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="input-yield">投資組合年化被動殖利率</label>
+                <span class="control-hint">原文隱含基準為 5.0%</span>
+              </div>
+              <div class="input-pair">
+                <input type="range" class="range-input" id="slider-yield" min="2.0" max="8.0" step="0.1" value="5.0" aria-label="年化殖利率滑桿" oninput="syncYieldFromSlider(this.value)">
+                <div class="num-wrap">
+                  <input type="number" class="num-input" id="input-yield" min="1.0" max="15.0" step="0.1" value="5.0" oninput="syncYieldFromNumber(this.value)">
+                  <span class="num-unit">%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Diagnostic Output -->
+          <div class="diag-panel" aria-live="polite">
+            <div class="diag-top">
+              <div>
+                <span class="diag-kicker" id="diag-stage-code">STAGE 2 / 發展階段判定</span>
+                <h3 class="diag-stage-title" id="diag-stage-name">階段 2：體制與保底期</h3>
+              </div>
+              <span class="diag-ladder-badge" id="diag-ladder-badge">第 2–3 階｜超市與餐廳自由</span>
+            </div>
+
+            <div class="diag-metrics">
+              <div class="mini-stat">
+                <span class="mini-stat-label">預估年被動現金流</span>
+                <div class="mini-stat-value" id="diag-passive-flow">50 萬 / 年</div>
+                <span class="mini-stat-sub" id="diag-anchor-ratio">約為雙軍公教中位年收 (300萬) 之 17%</span>
+              </div>
+              <div class="mini-stat">
+                <span class="mini-stat-label">家庭容錯率等級</span>
+                <div class="mini-stat-value" id="diag-tolerance">有限度允許失敗</div>
+                <span class="mini-stat-sub" id="diag-next-gap">距階段 3 門檻尚差 800 萬</span>
+              </div>
+            </div>
+
+            <div class="ratio-block">
+              <div class="ratio-labels">
+                <span id="ratio-fin-label">淨金融資產（可動用槓桿）：1,000 萬 (40%)</span>
+                <span id="ratio-home-label">自住房淨值（不可動用）：1,500 萬 (60%)</span>
+              </div>
+              <div class="ratio-track" role="img" aria-label="淨金融資產與自住房淨值比例條">
+                <div class="ratio-seg-fin" id="ratio-seg-fin" style="width: 40%;"></div>
+                <div class="ratio-seg-home" id="ratio-seg-home" style="width: 60%;"></div>
+              </div>
+            </div>
+
+            <div class="alert-banner" id="diag-alert-banner">
+              <strong id="diag-alert-title">資產錯覺警示：</strong>
+              <span id="diag-alert-text"></span>
+            </div>
+
+            <p class="diag-summary" id="diag-summary-text"></p>
+
+            <div class="diag-actions">
+              <span class="save-status" id="save-status-text">已套用台灣標準三至四口家庭模型</span>
+              <button type="button" class="btn" onclick="resetDefaults()">重設為基準值</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: INTERACTIVE CURVE & THRESHOLD MAP -->
+    <section class="narrative-section" aria-labelledby="sec-chart-title">
+      <div class="dossier-bar">
+        <span class="dossier-pill">量化圖譜</span>
+        <span class="index-num">02 / EXPONENTIAL CONFIDENCE CURVE</span>
+      </div>
+      <div>
+        <h2 id="sec-chart-title" class="section-heading">跨越 1,800 萬後，被動現金流與「冒險底氣」呈指數型拉開</h2>
+        <p class="section-deck">下圖以對數區間對照淨金融資產規模、年被動現金流（依設定殖利率），以及雙軍公教家庭年收定錨帶（200–400 萬）。點選下方階段標籤可切換檢視各階段轉折點。</p>
+      </div>
+
+      <div class="figure-card chart-card">
+        <div class="chart-head">
+          <div>
+            <h3 class="chart-title">四階段淨金融資產門檻 vs. 年被動現金流與容錯率躍升軌跡</h3>
+            <p class="chart-subtitle" id="chart-sub-label">橫軸：淨金融資產（萬元，分段比例）｜縱軸：年被動現金流（萬元，目前殖利率 5.0%）</p>
+          </div>
+          <div class="chart-legend-inline">
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-1);"></span>年被動現金流</span>
+            <span class="legend-item"><span class="legend-swatch" style="background: var(--data-2);"></span>雙軍公教年收定錨 (200–400萬)</span>
+            <span class="legend-item"><span class="legend-swatch-dot" style="background: var(--data-4);"></span>您的目前設定位置</span>
+          </div>
+        </div>
+
+        <div class="chart-wrap">
+          <svg id="wealth-chart-svg" class="chart-svg" viewBox="0 0 880 360" role="img" aria-label="家庭淨金融資產與發展階段對照圖表"></svg>
+        </div>
+
+        <div class="stage-inspector" role="group" aria-label="圖表階段快速定位">
+          <button type="button" class="stage-tab-btn" id="tab-stage-1" onclick="focusStage(1)">
+            <span class="stage-tab-num">STAGE 01</span>
+            <span class="stage-tab-name">生存與累積期</span>
+            <span class="stage-tab-range">&lt; 320 萬｜極低容錯</span>
+          </button>
+          <button type="button" class="stage-tab-btn" id="tab-stage-2" onclick="focusStage(2)">
+            <span class="stage-tab-num">STAGE 02</span>
+            <span class="stage-tab-name">體制與保底期</span>
+            <span class="stage-tab-range">320萬–1,800萬｜有限失敗</span>
+          </button>
+          <button type="button" class="stage-tab-btn" id="tab-stage-3" onclick="focusStage(3)">
+            <span class="stage-tab-num">STAGE 03</span>
+            <span class="stage-tab-name">突破與槓桿期</span>
+            <span class="stage-tab-range">1,800萬–1.2億｜指數增強</span>
+          </button>
+          <button type="button" class="stage-tab-btn" id="tab-stage-4" onclick="focusStage(4)">
+            <span class="stage-tab-num">STAGE 04</span>
+            <span class="stage-tab-name">使命與傳承期</span>
+            <span class="stage-tab-range">&gt; 1.2 億｜邊際效用遞減</span>
+          </button>
+        </div>
+
+        <div class="aside-box" id="chart-stage-callout">
+          <strong id="callout-title">階段 2 重點解讀：</strong>
+          <span id="callout-body">320 萬至 1,800 萬的流動資產足以支持出國讀博士或中低風險嘗試，但尚不足以支撐父母提早退休或數千萬等級的商業豪賭，仍需靠「文化資本」保底。</span>
+        </div>
+
+        <div class="chart-source">
+          <span>基準：標準三至四口家庭；雙軍公教家庭年收區間 200–400 萬。</span>
+          <span>來源模型：〈家庭財富與發展階段的對照關係〉（2026年8月）</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: FOUR STAGES DEEP BREAKDOWN -->
+    <section class="narrative-section" aria-labelledby="sec-stages-title">
+      <div class="dossier-bar">
+        <span class="dossier-pill">階段全覽</span>
+        <span class="index-num">03 / FOUR DEVELOPMENT STAGES</span>
+      </div>
+      <div>
+        <h2 id="sec-stages-title" class="section-heading">四個發展階段的真實面貌：容錯率、典型家庭與教養策略</h2>
+        <p class="section-deck">對應〈《財富階梯》的台灣版本〉第 1 至第 6 階，每個階段的財務緩衝厚度，直接決定下一代能採取哪種風險策略。</p>
+      </div>
+
+      <div class="stages-grid">
+        <article class="figure-card stage-card" id="card-stage-1">
+          <div class="stage-card-top">
+            <span class="index-num">STAGE 01</span>
+            <span class="tag-chip tag-chip-error">容錯率：極低</span>
+          </div>
+          <p class="stage-threshold">&lt; 320 萬</p>
+          <h3 class="stage-name">生存與累積期</h3>
+          <div class="stage-meta-row">
+            <span class="tag-chip">第 1 階：生存</span>
+          </div>
+          <div class="stage-detail-block">
+            <p><strong>真實狀態：</strong>即使在台北擁有一棟父母留下的 2,000 萬自住老公寓，只要戶頭淨金融資產低於 320 萬，發展階段仍屬於階段 1。</p>
+            <p><strong>風險與試錯：</strong>隨時面臨失業或生病的「現金流斷裂危機」。只要停工半年，連繳稅或基本生活費都會出問題，孩子幾乎沒有本錢進行高風險創業或長期不支薪嘗試。</p>
+          </div>
+        </article>
+
+        <article class="figure-card stage-card" id="card-stage-2">
+          <div class="stage-card-top">
+            <span class="index-num">STAGE 02</span>
+            <span class="tag-chip">容錯率：有限度允許失敗</span>
+          </div>
+          <p class="stage-threshold">320 萬 – 1,800 萬</p>
+          <h3 class="stage-name">體制與保底期</h3>
+          <div class="stage-meta-row">
+            <span class="tag-chip tag-chip-secondary">第 2–3 階：超市自由與餐廳自由</span>
+          </div>
+          <div class="stage-detail-block">
+            <p><strong>真實狀態：</strong>竹科高薪工程師、雙薪醫師或外商高管家庭最常見的型態——擁有一棟自住房，另有 320 萬至 1,800 萬股票與預備金。</p>
+            <p><strong>風險與試錯：</strong>足夠供孩子出國讀完博士，或進行中低風險創業與短期不支薪嘗試；但不足以讓父母提早退休，也禁不起燒掉數千萬的豪賭，孩子仍須強大的「文化資本（學歷/技能）」保底。</p>
+          </div>
+        </article>
+
+        <article class="figure-card stage-card" id="card-stage-3">
+          <div class="stage-card-top">
+            <span class="index-num">STAGE 03</span>
+            <span class="tag-chip tag-chip-secondary">容錯率：高（指數型增強）</span>
+          </div>
+          <p class="stage-threshold">1,800 萬 – 1.2 億</p>
+          <h3 class="stage-name">突破與槓桿期</h3>
+          <div class="stage-meta-row">
+            <span class="tag-chip tag-chip-secondary">第 4 階：旅行自由</span>
+          </div>
+          <div class="stage-detail-block">
+            <p><strong>真實狀態：</strong>自住房之外掌握 1,800 萬至 1.2 億流動金融資產（約每年穩定產出 90 萬至 600 萬被動現金流）。</p>
+            <p><strong>風險與試錯：</strong>即使孩子微型創業失敗或公司倒閉，家庭實質生活品質完全不受影響，甚至可休息一年重來。隨資產往 1.2 億邁進，金融資產轉化為爭取「資本所有權」與承擔高風險的強大底氣。</p>
+          </div>
+        </article>
+
+        <article class="figure-card stage-card" id="card-stage-4">
+          <div class="stage-card-top">
+            <span class="index-num">STAGE 04</span>
+            <span class="tag-chip tag-chip-positive">容錯率：極高</span>
+          </div>
+          <p class="stage-threshold">&gt; 1.2 億以上</p>
+          <h3 class="stage-name">使命與傳承期</h3>
+          <div class="stage-meta-row">
+            <span class="tag-chip tag-chip-positive">第 5–6 階：住宅自由與影響力自由</span>
+          </div>
+          <div class="stage-detail-block">
+            <p><strong>真實狀態：</strong>扣除自住房後隨時可動用的金融資產逾 1.2 億台幣，已達國際私人銀行高淨值人士門檻，孳息遠超日常消費極限。</p>
+            <p><strong>風險與試錯：</strong>金錢邊際效用遞減，資產不再只用來「保底」或「避險」，而是轉作下一代開闢全新賽道、追尋個人使命感與全球資源配置的槓桿工具。</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Structured Comparison Matrix -->
+      <div class="figure-card">
+        <div class="table-scroll">
+          <table class="dossier-table" aria-label="家庭發展階段與財富階梯完整對照表">
+            <thead>
+              <tr>
+                <th>發展階段</th>
+                <th>淨金融資產門檻</th>
+                <th>對應財富階梯與自由度</th>
+                <th>年被動現金流 (5%)</th>
+                <th>容錯率與下一代行動邊界</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="row-stage-1">
+                <td class="col-mono">階段 1｜生存與累積期</td>
+                <td class="col-mono">&lt; 320 萬</td>
+                <td>第 1 階（生存）</td>
+                <td class="col-mono">&lt; 16 萬 / 年</td>
+                <td>極低。停工半年即生計困難；無本錢高風險創業或長期無薪試錯。</td>
+              </tr>
+              <tr id="row-stage-2">
+                <td class="col-mono">階段 2｜體制與保底期</td>
+                <td class="col-mono">320 萬 – 1,800 萬</td>
+                <td>第 2–3 階（超市 / 餐廳自由）</td>
+                <td class="col-mono">16 – 90 萬 / 年</td>
+                <td>有限度允許失敗。可支應出國讀博或中低風險嘗試，仍需學歷與技能保底。</td>
+              </tr>
+              <tr id="row-stage-3">
+                <td class="col-mono">階段 3｜突破與槓桿期</td>
+                <td class="col-mono">1,800 萬 – 1.2 億</td>
+                <td>第 4 階（旅行自由）</td>
+                <td class="col-mono">90 – 600 萬 / 年</td>
+                <td>高。微創倒閉不影響家庭生活品質；年孳息破 400 萬即準備跨入下一階段。</td>
+              </tr>
+              <tr id="row-stage-4">
+                <td class="col-mono">階段 4｜使命與傳承期</td>
+                <td class="col-mono">&gt; 1.2 億以上</td>
+                <td>第 5–6 階（住宅 / 影響力自由）</td>
+                <td class="col-mono">&gt; 600 萬 / 年</td>
+                <td>極高。金錢邊際效用遞減；重心轉往使命與意義期教養與全球資源配置。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: MIDDLE-CLASS ANCHOR & CORE INSIGHTS -->
+    <section class="narrative-section" aria-labelledby="sec-anchor-title">
+      <div class="dossier-bar">
+        <span class="dossier-pill">實證定錨</span>
+        <span class="index-num">04 / TAIWAN MIDDLE-CLASS BENCHMARK</span>
+      </div>
+      <div>
+        <h2 id="sec-anchor-title" class="section-heading">以「雙軍公教家庭」為定錨：何時真正準備好躍升至下一階段？</h2>
+        <p class="section-deck">台灣社會的中流砥柱——雙薪軍公教家庭年收入普遍落在 200 萬至 400 萬之間。當金融資產的被動孳息足以跨過這條收入上限，安全感與教養邏輯也隨之質變。</p>
+      </div>
+
+      <div class="figure-card anchor-card">
+        <div class="prose-col">
+          <p>若以雙軍公教家庭的年收入（<strong>200 萬至 400 萬</strong>）作為台灣穩健中產階級的定錨基準，我們就能看清「階段 3 後段」為何是個關鍵轉折點：</p>
+          <p>當一個家庭的淨金融資產每年穩定孳息超過 <strong>400 萬</strong>（以 5% 報酬率估算約對應 8,000 萬淨金融資產），代表光靠資本利得與配息，便已完全覆蓋中流砥柱家庭的最高主動薪資水準，可說是準備躍升至下一個階段。</p>
+          <p>因此，一旦淨金融資產跨越 <strong>1.2 億</strong>（年孳息約 600 萬以上），就該參照「使命與意義期」的教養方式——避免讓極致的財務安全感變成進取心的剋星。</p>
+        </div>
+
+        <div class="anchor-meter-group">
+          <div class="anchor-bar-row">
+            <div class="anchor-bar-head">
+              <span>階段 3 起點（1,800 萬 × 5%）</span>
+              <span>90 萬 / 年</span>
+            </div>
+            <div class="anchor-bar-track">
+              <div class="anchor-bar-fill" style="width: 15%; background: var(--data-context);"></div>
+            </div>
+          </div>
+
+          <div class="anchor-bar-row">
+            <div class="anchor-bar-head">
+              <span>雙軍公教年收入區間（定錨基準）</span>
+              <span>200 – 400 萬 / 年</span>
+            </div>
+            <div class="anchor-bar-track">
+              <div class="anchor-bar-fill" style="width: 66.7%; background: var(--data-2);"></div>
+            </div>
+          </div>
+
+          <div class="anchor-bar-row">
+            <div class="anchor-bar-head">
+              <span>準備躍升線（孳息破 400 萬，約 8,000 萬資產）</span>
+              <span>400 萬 / 年</span>
+            </div>
+            <div class="anchor-bar-track">
+              <div class="anchor-bar-fill" style="width: 66.7%; background: var(--data-1);"></div>
+            </div>
+          </div>
+
+          <div class="anchor-bar-row">
+            <div class="anchor-bar-head">
+              <span>階段 4 門檻（1.2 億 × 5%）</span>
+              <span>600 萬+ / 年</span>
+            </div>
+            <div class="anchor-bar-track">
+              <div class="anchor-bar-fill" style="width: 100%; background: var(--data-3);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Actionable Insights -->
+      <div class="takeaways-grid">
+        <article class="figure-card takeaway-card">
+          <span class="index-num">INSIGHT 01</span>
+          <h3 class="takeaway-title">別把「居住尊嚴」誤當成風險資本</h3>
+          <p>許多擁有高價自住房但淨金融資產匱乏的家庭，往往誤以為自己已跨入階段 3 而大膽創業或高槓桿投資，結果一遇市場風浪，全家立刻跌回生存階段。</p>
+        </article>
+
+        <article class="figure-card takeaway-card">
+          <span class="index-num">INSIGHT 02</span>
+          <h3 class="takeaway-title">高容錯率不是躺平，而是「輸得起」的底氣</h3>
+          <p>金融資產真正的作用，不是培養安逸依賴，而是讓下一代在面對高風險、高回報的新賽道時，擁有「失敗重來也不致毀滅生活」的心理與財務空間。</p>
+        </article>
+
+        <article class="figure-card takeaway-card">
+          <span class="index-num">INSIGHT 03</span>
+          <h3 class="takeaway-title">教養策略必須隨資產階段切換</h3>
+          <p>階段 1–2 需以體制內的文化資本保底；階段 3 應逐步釋放資源讓孩子爭取資本所有權；階段 4 則必須轉向「使命與意義期」，避免安全感扼殺進取心。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- METHODOLOGY & SOURCE ATTRIBUTION -->
+    <section aria-label="模型假設與出處說明">
+      <details class="method-details">
+        <summary>
+          <span>模型假設與計算口徑說明</span>
+          <span class="index-num">展開細節 +</span>
+        </summary>
+        <div class="method-body">
+          <p><strong>家庭規模基準：</strong>本量化模型以台灣「標準三至四口家庭」及當前物價水準為假設基準。</p>
+          <p><strong>資產排除口徑：</strong>「自住房」及其對應之「自住房貸」獨立排除於淨金融資產之外；僅計入具流動性或可穩定產生租金現金流之股票、債券、現金、基金與投資性房產淨值。</p>
+          <p><strong>被動現金流推估：</strong>原文於階段 3 以 1,800 萬至 1.2 億對應每年 90 萬至 600 萬被動現金流（隱含年化 5% 報酬率），試算器預設即採用 5.0% 並開放讀者依自身配置於 2.0%–8.0% 間調整。</p>
+        </div>
+      </details>
+    </section>
+
+    <footer class="site-footer">
+      <span>資料來源：改寫與視覺化建構自部落格《一個工程師的管理之旅》（2026年8月4日）之〈家庭財富與發展階段的對照關係〉，並參照同系列〈《財富階梯》的台灣版本〉與〈極致的財務安全感，是進取心的剋星〉。</span>
+      <span>標籤歸類：教養矩陣 / 個人理財與家庭策略分析互動專題</span>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const STATE_DEFAULTS = {
+      finAssets: 1000,
+      homeVal: 2500,
+      mortgage: 1000,
+      yieldRate: 5.0,
+      selectedStage: 2,
+      activePreset: 'hsinchu'
+    };
+
+    const appState = Object.assign({}, STATE_DEFAULTS);
+
+    const PRESETS = {
+      taipei: {
+        label: `台北老宅繼承家庭`,
+        finAssets: 250,
+        homeVal: 2000,
+        mortgage: 0,
+        yieldRate: 5.0
+      },
+      hsinchu: {
+        label: `竹科雙薪工程師`,
+        finAssets: 1000,
+        homeVal: 2600,
+        mortgage: 1200,
+        yieldRate: 5.0
+      },
+      civil: {
+        label: `雙軍公教定錨對照`,
+        finAssets: 1600,
+        homeVal: 1800,
+        mortgage: 400,
+        yieldRate: 5.0
+      },
+      breakthrough: {
+        label: `突破槓桿期家庭`,
+        finAssets: 5000,
+        homeVal: 3500,
+        mortgage: 0,
+        yieldRate: 5.0
+      },
+      hnwi: {
+        label: `高淨值傳承家族`,
+        finAssets: 13500,
+        homeVal: 6000,
+        mortgage: 0,
+        yieldRate: 5.0
+      }
+    };
+
+    const STAGE_INFO = {
+      1: {
+        code: `STAGE 1 / 生存與累積期`,
+        name: `階段 1：生存與累積期`,
+        ladder: `第 1 階｜生存`,
+        tolerance: `極低（現金流脆弱）`,
+        summary: `淨金融資產不足 320 萬時，家庭隨時面臨失業或生病的現金流斷裂危機。此階段宜優先強化緊急預備金與職場主動收入，下一代應避免高風險創業或長期不支薪的嘗試。`,
+        calloutTitle: `階段 1 重點解讀（< 320 萬）：`,
+        calloutBody: `即使住在價值 2,000 萬的台北老公寓，只要流動金融資產不足 320 萬，停工半年就會面臨繳稅與基本生活壓力，容錯率極低。`
+      },
+      2: {
+        code: `STAGE 2 / 體制與保底期`,
+        name: `階段 2：體制與保底期`,
+        ladder: `第 2–3 階｜超市與餐廳自由`,
+        tolerance: `有限度允許失敗`,
+        summary: `常見於竹科工程師、雙薪醫師或外商高管家庭。這筆資產足夠供孩子出國讀博士或中低風險嘗試，但尚不足以讓父母提早退休或承擔千萬豪賭，仍需靠「文化資本（學歷與專業技能）」保底。`,
+        calloutTitle: `階段 2 重點解讀（320 萬 – 1,800 萬）：`,
+        calloutBody: `具備中低風險的試錯空間，但父母仍依賴薪資收入維持生活品質，孩子需要紮實的體制內能力或專業技能作為防護網。`
+      },
+      3: {
+        code: `STAGE 3 / 突破與槓桿期`,
+        name: `階段 3：突破與槓桿期`,
+        ladder: `第 4 階｜旅行自由`,
+        tolerance: `高（底氣指數型增強）`,
+        summary: `每年穩定的被動現金流已能托住家庭實質生活品質。即使孩子微型創業失敗，也能休息一年後重來；隨著資產從 1,800 萬往 1.2 億靠近，敢於爭取資本所有權與承擔高風險的底氣將呈指數型增強。`,
+        calloutTitle: `階段 3 重點解讀（1,800 萬 – 1.2 億）：`,
+        calloutBody: `當資產邁向 8,000 萬（年孳息跨越 400 萬雙軍公教年收上限），家庭便進入準備躍升至下一階段的關鍵轉折。`
+      },
+      4: {
+        code: `STAGE 4 / 使命與傳承期`,
+        name: `階段 4：使命與傳承期`,
+        ladder: `第 5–6 階｜住宅與影響力自由`,
+        tolerance: `極高（邊際效用遞減）`,
+        summary: `已達國際私人銀行高淨值門檻，金融孳息遠超日常消費極限。資產不再只是「保底」或「避險」，而應轉化為下一代開闢全新賽道、追尋「使命與意義」以及全球資源配置的槓桿工具。`,
+        calloutTitle: `階段 4 重點解讀（> 1.2 億）：`,
+        calloutBody: `金錢邊際效用開始遞減，教養核心應切換至「使命與意義期」，避免極致的財務安全感成為進取心的剋星。`
+      }
+    };
+
+    function formatWan(num) {
+      const rounded = Math.round(num);
+      if (rounded >= 10000) {
+        const yi = (rounded / 10000).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+        return `${yi} 億`;
+      }
+      return `${rounded.toLocaleString('zh-Hant')} 萬`;
+    }
+
+    function getStageByAssets(finAssets) {
+      if (finAssets < 320) return 1;
+      if (finAssets < 1800) return 2;
+      if (finAssets <= 12000) return 3;
+      return 4;
+    }
+
+    function syncFinFromSlider(val) {
+      const v = Math.max(0, Number(val) || 0);
+      const numEl = document.getElementById('input-fin-assets');
+      if (numEl) numEl.value = v;
+      appState.finAssets = v;
+      appState.activePreset = '';
+      updateAllViews();
+      persistState();
+    }
+
+    function syncFinFromNumber(val) {
+      const v = Math.max(0, Math.min(50000, Number(val) || 0));
+      const sliderEl = document.getElementById('slider-fin-assets');
+      if (sliderEl) sliderEl.value = Math.min(18000, v);
+      appState.finAssets = v;
+      appState.activePreset = '';
+      updateAllViews();
+      persistState();
+    }
+
+    function syncHomeFromSlider(val) {
+      const v = Math.max(0, Number(val) || 0);
+      const numEl = document.getElementById('input-home-val');
+      if (numEl) numEl.value = v;
+      appState.homeVal = v;
+      appState.activePreset = '';
+      updateAllViews();
+      persistState();
+    }
+
+    function syncHomeFromNumber(val) {
+      const v = Math.max(0, Math.min(30000, Number(val) || 0));
+      const sliderEl = document.getElementById('slider-home-val');
+      if (sliderEl) sliderEl.value = Math.min(10000, v);
+      appState.homeVal = v;
+      appState.activePreset = '';
+      updateAllViews();
+      persistState();
+    }
+
+    function syncMortgageFromSlider(val) {
+      const v = Math.max(0, Number(val) || 0);
+      const numEl = document.getElementById('input-mortgage');
+      if (numEl) numEl.value = v;
+      appState.mortgage = v;
+      appState.activePreset = '';
+      updateAllViews();
+      persistState();
+    }
+
+    function syncMortgageFromNumber(val) {
+      const v = Math.max(0, Math.min(20000, Number(val) || 0));
+      const sliderEl = document.getElementById('slider-mortgage');
+      if (sliderEl) sliderEl.value = Math.min(5000, v);
+      appState.mortgage = v;
+      appState.activePreset = '';
+      updateAllViews();
+      persistState();
+    }
+
+    function syncYieldFromSlider(val) {
+      const v = Math.max(1.0, Math.min(15.0, Number(val) || 5.0));
+      const numEl = document.getElementById('input-yield');
+      if (numEl) numEl.value = v.toFixed(1);
+      appState.yieldRate = v;
+      updateAllViews();
+      persistState();
+    }
+
+    function syncYieldFromNumber(val) {
+      const v = Math.max(1.0, Math.min(15.0, Number(val) || 5.0));
+      const sliderEl = document.getElementById('slider-yield');
+      if (sliderEl) sliderEl.value = Math.min(8.0, Math.max(2.0, v));
+      appState.yieldRate = v;
+      updateAllViews();
+      persistState();
+    }
+
+    function applyPreset(key) {
+      const preset = PRESETS[key];
+      if (!preset) return;
+      appState.finAssets = preset.finAssets;
+      appState.homeVal = preset.homeVal;
+      appState.mortgage = preset.mortgage;
+      appState.yieldRate = preset.yieldRate;
+      appState.activePreset = key;
+      appState.selectedStage = getStageByAssets(preset.finAssets);
+      syncInputsFromState();
+      updateAllViews();
+      persistState();
+    }
+
+    function resetDefaults() {
+      Object.assign(appState, STATE_DEFAULTS);
+      syncInputsFromState();
+      updateAllViews();
+      persistState();
+    }
+
+    function focusStage(stageNum) {
+      appState.selectedStage = stageNum;
+      updateStageTabsAndCallout();
+      renderWealthChart();
+      persistState();
+    }
+
+    function syncInputsFromState() {
+      const finNum = document.getElementById('input-fin-assets');
+      const finSl = document.getElementById('slider-fin-assets');
+      const homeNum = document.getElementById('input-home-val');
+      const homeSl = document.getElementById('slider-home-val');
+      const mortNum = document.getElementById('input-mortgage');
+      const mortSl = document.getElementById('slider-mortgage');
+      const yldNum = document.getElementById('input-yield');
+      const yldSl = document.getElementById('slider-yield');
+
+      if (finNum) finNum.value = appState.finAssets;
+      if (finSl) finSl.value = Math.min(18000, appState.finAssets);
+      if (homeNum) homeNum.value = appState.homeVal;
+      if (homeSl) homeSl.value = Math.min(10000, appState.homeVal);
+      if (mortNum) mortNum.value = appState.mortgage;
+      if (mortSl) mortSl.value = Math.min(5000, appState.mortgage);
+      if (yldNum) yldNum.value = appState.yieldRate.toFixed(1);
+      if (yldSl) yldSl.value = Math.min(8.0, Math.max(2.0, appState.yieldRate));
+    }
+
+    function updateAllViews(syncStage) {
+      const stage = getStageByAssets(appState.finAssets);
+      if (syncStage !== false) {
+        appState.selectedStage = stage;
+      }
+      const info = STAGE_INFO[stage];
+
+      const codeEl = document.getElementById('diag-stage-code');
+      const nameEl = document.getElementById('diag-stage-name');
+      const ladderEl = document.getElementById('diag-ladder-badge');
+      const flowEl = document.getElementById('diag-passive-flow');
+      const anchorRatioEl = document.getElementById('diag-anchor-ratio');
+      const tolEl = document.getElementById('diag-tolerance');
+      const gapEl = document.getElementById('diag-next-gap');
+      const summaryEl = document.getElementById('diag-summary-text');
+
+      if (codeEl) codeEl.textContent = info.code;
+      if (nameEl) nameEl.textContent = info.name;
+      if (ladderEl) ladderEl.textContent = info.ladder;
+      if (tolEl) tolEl.textContent = info.tolerance;
+      if (summaryEl) summaryEl.textContent = info.summary;
+
+      const passiveIncome = appState.finAssets * (appState.yieldRate / 100);
+      if (flowEl) flowEl.textContent = `${formatWan(passiveIncome)} / 年`;
+
+      const pctOfMid = Math.round((passiveIncome / 300) * 100);
+      if (anchorRatioEl) {
+        if (passiveIncome >= 400) {
+          anchorRatioEl.textContent = `已跨越雙軍公教年收上限 (400萬/年)`;
+        } else {
+          anchorRatioEl.textContent = `約為雙軍公教中位年收 (300萬) 之 ${pctOfMid}%`;
+        }
+      }
+
+      if (gapEl) {
+        if (stage === 1) {
+          gapEl.textContent = `距階段 2 門檻 (320萬) 尚差 ${formatWan(320 - appState.finAssets)}`;
+        } else if (stage === 2) {
+          gapEl.textContent = `距階段 3 門檻 (1,800萬) 尚差 ${formatWan(1800 - appState.finAssets)}`;
+        } else if (stage === 3) {
+          gapEl.textContent = `距階段 4 門檻 (1.2億) 尚差 ${formatWan(12000 - appState.finAssets)}`;
+        } else {
+          gapEl.textContent = `已超越階段 4 門檻 (1.2億) ${formatWan(appState.finAssets - 12000)}`;
+        }
+      }
+
+      // Home equity vs net financial assets bar
+      const homeEquity = Math.max(0, appState.homeVal - appState.mortgage);
+      const totalNet = appState.finAssets + homeEquity;
+      const finPct = totalNet > 0 ? Math.round((appState.finAssets / totalNet) * 100) : 0;
+      const homePct = totalNet > 0 ? 100 - finPct : 0;
+
+      const ratioFinLabel = document.getElementById('ratio-fin-label');
+      const ratioHomeLabel = document.getElementById('ratio-home-label');
+      const segFin = document.getElementById('ratio-seg-fin');
+      const segHome = document.getElementById('ratio-seg-home');
+
+      if (ratioFinLabel) ratioFinLabel.textContent = `淨金融資產（可動用槓桿）：${formatWan(appState.finAssets)} (${finPct}%)`;
+      if (ratioHomeLabel) ratioHomeLabel.textContent = `自住房淨值（不可動用）：${formatWan(homeEquity)} (${homePct}%)`;
+      if (segFin) segFin.style.width = `${finPct}%`;
+      if (segHome) segHome.style.width = `${homePct}%`;
+
+      // Illusion Warning or Anchor Pass Banner
+      const alertBanner = document.getElementById('diag-alert-banner');
+      const alertTitle = document.getElementById('diag-alert-title');
+      const alertText = document.getElementById('diag-alert-text');
+      if (alertBanner && alertTitle && alertText) {
+        alertBanner.classList.remove('is-visible', 'is-anchor-pass');
+        if (homeEquity >= 1500 && appState.finAssets < 320) {
+          alertBanner.classList.add('is-visible');
+          alertTitle.textContent = `高房產低流動性錯覺警示：`;
+          alertText.textContent = `雖然自住房淨值達 ${formatWan(homeEquity)}，但淨金融資產僅 ${formatWan(appState.finAssets)}，實質仍處於「階段 1 生存期」。切勿誤以為擁有豪宅或老宅就能承受高風險創業！`;
+        } else if (homeEquity > appState.finAssets * 2 && appState.finAssets < 1800) {
+          alertBanner.classList.add('is-visible');
+          alertTitle.textContent = `流動性失衡提醒：`;
+          alertText.textContent = `家庭淨值有 ${homePct}% 鎖在自住房中。請以淨金融資產 ${formatWan(appState.finAssets)} 為風險決策唯一依據，避免過度槓桿。`;
+        } else if (passiveIncome >= 400 && stage === 3) {
+          alertBanner.classList.add('is-visible', 'is-anchor-pass');
+          alertTitle.textContent = `跨越雙軍公教年收上限（400萬/年）：`;
+          alertText.textContent = `淨金融資產年孳息已達 ${formatWan(passiveIncome)}，正式準備由階段 3 躍升至「使命與傳承期」。`;
+        }
+      }
+
+      // Highlight active preset button
+      const presetKeys = ['taipei', 'hsinchu', 'civil', 'breakthrough', 'hnwi'];
+      for (let i = 0; i < presetKeys.length; i++) {
+        const k = presetKeys[i];
+        const btn = document.getElementById(`preset-${k}`);
+        if (btn) {
+          if (appState.activePreset === k) {
+            btn.classList.add('is-active');
+          } else {
+            btn.classList.remove('is-active');
+          }
+        }
+      }
+
+      // Highlight active stage card and table row
+      for (let s = 1; s <= 4; s++) {
+        const card = document.getElementById(`card-stage-${s}`);
+        const row = document.getElementById(`row-stage-${s}`);
+        if (card) {
+          if (s === stage) card.classList.add('is-highlighted');
+          else card.classList.remove('is-highlighted');
+        }
+        if (row) {
+          if (s === stage) row.classList.add('is-active-row');
+          else row.classList.remove('is-active-row');
+        }
+      }
+
+      updateStageTabsAndCallout();
+      renderWealthChart();
+    }
+
+    function updateStageTabsAndCallout() {
+      const s = appState.selectedStage;
+      for (let i = 1; i <= 4; i++) {
+        const tab = document.getElementById(`tab-stage-${i}`);
+        if (tab) {
+          if (i === s) tab.classList.add('is-selected');
+          else tab.classList.remove('is-selected');
+        }
+      }
+      const cTitle = document.getElementById('callout-title');
+      const cBody = document.getElementById('callout-body');
+      const info = STAGE_INFO[s];
+      if (cTitle && cBody && info) {
+        cTitle.textContent = info.calloutTitle;
+        cBody.textContent = info.calloutBody;
+      }
+    }
+
+    // Piecewise linear mapping for clean visual separation across 4 orders of magnitude:
+    // Breakpoints: [0, 320, 1800, 8000, 12000, 18000] -> X pixels across plot width
+    function mapAssetsToX(val, xStart, plotW) {
+      const clamped = Math.max(0, Math.min(18000, val));
+      const breaks = [0, 320, 1800, 8000, 12000, 18000];
+      const ratios = [0, 0.18, 0.42, 0.68, 0.84, 1.0];
+      for (let i = 0; i < breaks.length - 1; i++) {
+        if (clamped <= breaks[i + 1]) {
+          const t = (clamped - breaks[i]) / (breaks[i + 1] - breaks[i]);
+          return xStart + (ratios[i] + t * (ratios[i + 1] - ratios[i])) * plotW;
+        }
+      }
+      return xStart + plotW;
+    }
+
+    function renderWealthChart() {
+      const svg = document.getElementById('wealth-chart-svg');
+      if (!svg) return;
+
+      const chartSub = document.getElementById('chart-sub-label');
+      if (chartSub) {
+        chartSub.textContent = `橫軸：淨金融資產（分段比例）｜縱軸：年被動現金流（萬元，目前殖利率 ${appState.yieldRate.toFixed(1)}%）`;
+      }
+
+      const W = 880;
+      const H = 360;
+      const padL = 72;
+      const padR = 36;
+      const padT = 28;
+      const padB = 56;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+      const maxY = 900; // up to 900 萬/年
+
+      function mapY(yVal) {
+        const clamped = Math.max(0, Math.min(maxY, yVal));
+        return padT + plotH - (clamped / maxY) * plotH;
+      }
+
+      const x0 = mapAssetsToX(0, padL, plotW);
+      const x320 = mapAssetsToX(320, padL, plotW);
+      const x1800 = mapAssetsToX(1800, padL, plotW);
+      const x8000 = mapAssetsToX(8000, padL, plotW);
+      const x12000 = mapAssetsToX(12000, padL, plotW);
+      const x18000 = mapAssetsToX(18000, padL, plotW);
+
+      const y200 = mapY(200);
+      const y400 = mapY(400);
+      const y600 = mapY(600);
+      const y800 = mapY(800);
+      const yBase = mapY(0);
+
+      // Build curve points using dense piecewise samples
+      const sampleAssets = [0, 160, 320, 800, 1200, 1800, 3000, 5000, 8000, 10000, 12000, 15000, 18000];
+      let polyPts = [];
+      for (let i = 0; i < sampleAssets.length; i++) {
+        const a = sampleAssets[i];
+        const px = mapAssetsToX(a, padL, plotW);
+        const py = mapY(a * (appState.yieldRate / 100));
+        polyPts.push(`${px.toFixed(1)},${py.toFixed(1)}`);
+      }
+      const polylineStr = polyPts.join(' ');
+      const areaStr = `${x0.toFixed(1)},${yBase.toFixed(1)} ${polylineStr} ${x18000.toFixed(1)},${yBase.toFixed(1)}`;
+
+      // User's active point
+      const curAssets = Math.min(18000, Math.max(0, appState.finAssets));
+      const curIncome = curAssets * (appState.yieldRate / 100);
+      const curX = mapAssetsToX(curAssets, padL, plotW);
+      const curY = mapY(curIncome);
+
+      const selectedStage = appState.selectedStage;
+      const stageBands = [
+        { s: 1, xA: x0, xB: x320, fill: `var(--stage-1-tint)`, label: `階段 1` },
+        { s: 2, xA: x320, xB: x1800, fill: `var(--stage-2-tint)`, label: `階段 2` },
+        { s: 3, xA: x1800, xB: x12000, fill: `var(--stage-3-tint)`, label: `階段 3` },
+        { s: 4, xA: x12000, xB: x18000, fill: `var(--stage-4-tint)`, label: `階段 4` }
+      ];
+
+      let bandsSvg = '';
+      for (let i = 0; i < stageBands.length; i++) {
+        const b = stageBands[i];
+        const op = b.s === selectedStage ? '0.95' : '0.45';
+        const midX = (b.xA + b.xB) / 2;
+        bandsSvg += `<rect x="${b.xA.toFixed(1)}" y="${padT}" width="${(b.xB - b.xA).toFixed(1)}" height="${plotH}" fill="${b.fill}" opacity="${op}" style="cursor:pointer;" onclick="focusStage(${b.s})"></rect>`;
+        bandsSvg += `<text x="${midX.toFixed(1)}" y="${padT + 18}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11" font-weight="600">${b.label}</text>`;
+      }
+
+      // Y gridlines
+      const yTicks = [0, 200, 400, 600, 800];
+      let yGridSvg = '';
+      for (let i = 0; i < yTicks.length; i++) {
+        const tv = yTicks[i];
+        const ty = mapY(tv);
+        const strokeCol = tv === 0 ? `var(--on-surface)` : `var(--outline-variant)`;
+        const dashAttr = tv === 0 ? '' : 'stroke-dasharray="3 4"';
+        yGridSvg += `<line x1="${padL}" y1="${ty.toFixed(1)}" x2="${W - padR}" y2="${ty.toFixed(1)}" stroke="${strokeCol}" stroke-width="1" ${dashAttr}></line>`;
+        yGridSvg += `<text x="${padL - 10}" y="${(ty + 4).toFixed(1)}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">${tv}萬</text>`;
+      }
+
+      // Vertical stage threshold dividers
+      const vLines = [
+        { x: x320, label: `320萬` },
+        { x: x1800, label: `1,800萬` },
+        { x: x8000, label: `8,000萬` },
+        { x: x12000, label: `1.2億` },
+        { x: x18000, label: `1.8億+` }
+      ];
+      let vGridSvg = '';
+      for (let i = 0; i < vLines.length; i++) {
+        const vl = vLines[i];
+        const isSoft = vl.label === `8,000萬`;
+        vGridSvg += `<line x1="${vl.x.toFixed(1)}" y1="${padT}" x2="${vl.x.toFixed(1)}" y2="${yBase}" stroke="var(--outline-variant)" stroke-width="${isSoft ? '1' : '1.2'}" stroke-dasharray="${isSoft ? '2 3' : '4 3'}"></line>`;
+        vGridSvg += `<text x="${vl.x.toFixed(1)}" y="${yBase + 20}" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-label)" font-size="11" font-weight="600">${vl.label}</text>`;
+      }
+
+      // Current marker label placement (keep inside canvas)
+      const labelAnchor = curX > W - 180 ? 'end' : 'start';
+      const labelDx = curX > W - 180 ? -12 : 12;
+      const labelY = Math.max(padT + 30, curY - 12);
+
+      svg.innerHTML = `
+        ${bandsSvg}
+        <rect x="${padL}" y="${y400.toFixed(1)}" width="${plotW}" height="${(y200 - y400).toFixed(1)}" fill="var(--data-2)" opacity="0.14"></rect>
+        <line x1="${padL}" y1="${y400.toFixed(1)}" x2="${W - padR}" y2="${y400.toFixed(1)}" stroke="var(--data-2)" stroke-width="1.5" stroke-dasharray="5 3"></line>
+        <text x="${padL + 8}" y="${(y400 - 6).toFixed(1)}" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" font-weight="600">雙軍公教年收上限 400 萬（準備躍升線）</text>
+        <text x="${padL + 8}" y="${(y200 + 14).toFixed(1)}" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10">雙軍公教年收下限 200 萬</text>
+        ${yGridSvg}
+        ${vGridSvg}
+        <text x="${x0}" y="${yBase + 20}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">0</text>
+        <text x="${(padL + plotW / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="11">淨金融資產規模（新台幣，扣除自住房與房貸）</text>
+        <polygon points="${areaStr}" fill="var(--data-1)" opacity="0.10"></polygon>
+        <polyline points="${polylineStr}" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"></polyline>
+        <line x1="${curX.toFixed(1)}" y1="${curY.toFixed(1)}" x2="${curX.toFixed(1)}" y2="${yBase}" stroke="var(--data-4)" stroke-width="1.5" stroke-dasharray="3 3"></line>
+        <circle cx="${curX.toFixed(1)}" cy="${curY.toFixed(1)}" r="6.5" fill="var(--data-4)" stroke="var(--surface-container-low)" stroke-width="2"></circle>
+        <text x="${(curX + labelDx).toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="${labelAnchor}" fill="var(--data-4)" font-family="var(--font-label)" font-size="12" font-weight="700">目前設定：${formatWan(appState.finAssets)} → ${formatWan(curIncome)}/年</text>
+      `;
+    }
+
+    async function persistState() {
+      const statusEl = document.getElementById('save-status-text');
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') {
+        return;
+      }
+      try {
+        await window.notebookAppApi.setAppState({
+          finAssets: appState.finAssets,
+          homeVal: appState.homeVal,
+          mortgage: appState.mortgage,
+          yieldRate: appState.yieldRate,
+          selectedStage: appState.selectedStage,
+          activePreset: appState.activePreset
+        });
+        if (statusEl) {
+          statusEl.textContent = `試算狀態已自動儲存`;
+        }
+      } catch (err) {
+        if (statusEl) {
+          statusEl.textContent = `已套用台灣標準三至四口家庭模型`;
+        }
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (typeof saved.finAssets === 'number') appState.finAssets = saved.finAssets;
+            if (typeof saved.homeVal === 'number') appState.homeVal = saved.homeVal;
+            if (typeof saved.mortgage === 'number') appState.mortgage = saved.mortgage;
+            if (typeof saved.yieldRate === 'number') appState.yieldRate = saved.yieldRate;
+            if (typeof saved.selectedStage === 'number') appState.selectedStage = saved.selectedStage;
+            if (typeof saved.activePreset === 'string') appState.activePreset = saved.activePreset;
+            const statusEl = document.getElementById('save-status-text');
+            if (statusEl) statusEl.textContent = `已還原您上次的試算設定`;
+          }
+        } catch (err) {
+          // Use defaults gracefully
+        }
+      }
+
+      syncInputsFromState();
+      updateAllViews(false);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
