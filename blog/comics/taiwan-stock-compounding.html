@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>投資台股也能有複利效應嗎？ 謝士英教授 24 年實證與資產試算｜宅葉的部落格</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --border: #e5e7eb;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 280px);
+      color: var(--text);
+      line-height: 1.75;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .back-link:hover { text-decoration: underline; }
+
+    .article-header,
+    .reader-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .article-header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      color: #111827;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+
+    .reader-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: #f3f4f6;
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+    }
+
+    .mode-btn,
+    .nav-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .nav-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* 翻頁模式 */
+    .stage {
+      text-align: center;
+      background: #111827;
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .stage img {
+      max-width: 100%;
+      max-height: 78vh;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      display: inline-block;
+      color: #e5e7eb;
+    }
+
+    .pager {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .page-indicator {
+      font-weight: 600;
+      min-width: 96px;
+      text-align: center;
+    }
+
+    /* 直向連續模式 */
+    .scroll-list {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .scroll-list.active { display: flex; }
+    .pager-mode.hidden { display: none; }
+
+    .scroll-list figure {
+      margin: 0;
+      text-align: center;
+    }
+
+    .scroll-list img {
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .cap {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 28px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <div class="topbar">
+      <a class="back-link" href="https://otakuyeh.github.io/">← 回到宅葉的部落格首頁</a>
+      <span class="meta">漫畫共 12 頁</span>
+    </div>
+
+    <header class="article-header">
+      <h1>投資台股也能有複利效應嗎？謝士英教授 24 年實證與資產試算</h1>
+      <p class="meta">文章漫畫版（支援左右翻頁、鍵盤方向鍵與直向連續閱讀）</p>
+    </header>
+
+    <section class="reader-card" aria-label="漫畫閱讀器">
+      <div class="reader-toolbar">
+        <strong>漫畫閱讀器</strong>
+        <div class="mode-switch" role="group" aria-label="閱讀模式">
+          <button type="button" class="mode-btn active" id="btnPager">單頁翻閱</button>
+          <button type="button" class="mode-btn" id="btnScroll">直向連續</button>
+        </div>
+      </div>
+
+      <div class="pager-mode" id="pagerView">
+        <div class="stage">
+          <img id="comicImg" src="" alt="漫畫第 1 頁" />
+        </div>
+        <div class="pager">
+          <button type="button" class="nav-btn" id="prevBtn">← 上一頁</button>
+          <span class="page-indicator" id="pageText">01 / 12</span>
+          <button type="button" class="nav-btn" id="nextBtn">下一頁 →</button>
+        </div>
+      </div>
+
+      <div class="scroll-list" id="scrollView"></div>
+    </section>
+
+    <footer>
+      網頁設計：Gemini
+    </footer>
+  </main>
+
+  <script>
+    const BASE_DIR = "/blog/comics/taiwan-stock-compounding/";
+    const TOTAL_PAGES = 12;
+
+    const pageFile = (i) => `${String(i).padStart(2, "0")}.jpg`;
+    const pageSrc = (i) => `${BASE_DIR}${pageFile(i)}`;
+
+    let current = 1;
+    const comicImg = document.getElementById("comicImg");
+    const pageText = document.getElementById("pageText");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const btnPager = document.getElementById("btnPager");
+    const btnScroll = document.getElementById("btnScroll");
+    const pagerView = document.getElementById("pagerView");
+    const scrollView = document.getElementById("scrollView");
+
+    function renderPager() {
+      const file = pageFile(current);
+      comicImg.src = pageSrc(current);
+      comicImg.alt = `投資台股也能有複利效應嗎？謝士英教授 24 年實證與資產試算 ${file}`;
+      pageText.textContent = `${file.replace(".jpg", "")} / ${TOTAL_PAGES}`;
+      prevBtn.disabled = current <= 1;
+      nextBtn.disabled = current >= TOTAL_PAGES;
+    }
+
+    function buildScrollView() {
+      const frag = document.createDocumentFragment();
+      for (let i = 1; i <= TOTAL_PAGES; i++) {
+        const file = pageFile(i);
+        const fig = document.createElement("figure");
+        const img = document.createElement("img");
+        img.src = pageSrc(i);
+        img.alt = `投資台股也能有複利效應嗎？謝士英教授 24 年實證與資產試算 ${file}`;
+        img.loading = "lazy";
+        const cap = document.createElement("figcaption");
+        cap.className = "cap";
+        cap.textContent = file;
+        fig.append(img, cap);
+        frag.appendChild(fig);
+      }
+      scrollView.appendChild(frag);
+    }
+
+    prevBtn.addEventListener("click", () => {
+      if (current > 1) { current--; renderPager(); }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (current < TOTAL_PAGES) { current++; renderPager(); }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (pagerView.classList.contains("hidden")) return;
+      if (e.key === "ArrowLeft" && current > 1) { current--; renderPager(); }
+      if (e.key === "ArrowRight" && current < TOTAL_PAGES) { current++; renderPager(); }
+    });
+
+    btnPager.addEventListener("click", () => {
+      btnPager.classList.add("active");
+      btnScroll.classList.remove("active");
+      pagerView.classList.remove("hidden");
+      scrollView.classList.remove("active");
+    });
+
+    btnScroll.addEventListener("click", () => {
+      btnScroll.classList.add("active");
+      btnPager.classList.remove("active");
+      pagerView.classList.add("hidden");
+      scrollView.classList.add("active");
+    });
+
+    buildScrollView();
+    renderPager();
+  </script>
+</body>
+</html>
