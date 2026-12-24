@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>投資台股也能有複利效應嗎？——謝士英教授 24 年實證與資產試算</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Figure) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Semantic */
+      --positive: #1b8a6b;
+      --warning: #b43c0b;
+      --focus: #121212;
+
+      /* Fonts (Traditional Chinese + Figure Latin/Mono voices) */
+      --font-headline: 'Noto Sans TC', 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Noto Serif TC', 'Newsreader', serif;
+      --font-label: 'Roboto Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --ink-rule-heavy: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-1) 16%, var(--background)) 58%);
+      --highlight-2: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-2) 16%, var(--background)) 58%);
+      --highlight-3: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-3) 16%, var(--background)) 58%);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.4rem + 3.2vw, 3.625rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell: flush-left editorial column + wide figure breakout */
+    .article-shell {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+    .article-shell * { min-width: 0; }
+
+    .prose-col {
+      max-width: 66ch;
+    }
+
+    .figure-wide {
+      width: 100%;
+      margin: var(--space-xl) 0;
+    }
+
+    /* Typography */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 500;
+      margin: 0 0 var(--space-sm) 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .kicker .latin-tag {
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    h1.display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    .deck {
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+      line-height: 1.65;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 60ch;
+    }
+
+    .byline-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      padding: var(--space-sm) 0;
+      border-top: var(--hairline);
+      border-bottom: var(--ink-rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xl);
+    }
+
+    section.essay-section {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+
+    .section-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    h2.section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 34ch;
+    }
+
+    h3.sub-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: var(--space-xl) 0 var(--space-sm) 0;
+    }
+
+    p {
+      margin: 0 0 var(--space-md) 0;
+    }
+
+    /* Color-keyed prose highlights */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 0.12em;
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 0.12em;
+    }
+    .hl-3 {
+      background: var(--highlight-3);
+      color: var(--positive);
+      font-weight: 500;
+      padding: 0 0.12em;
+    }
+
+    /* Ink-ruled stat blocks */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .stat-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .stat-value.is-story { color: var(--tertiary); }
+    .stat-value.is-compare { color: var(--secondary); }
+
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+      line-height: 1.45;
+    }
+    .stat-delta.is-story { color: var(--tertiary); }
+    .stat-delta.is-compare { color: var(--secondary); }
+
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .stat-bar.is-compare > span { background: var(--data-2); }
+    .stat-bar.is-context > span { background: var(--data-context); }
+
+    /* Chart furniture */
+    .chart-block {
+      margin: var(--space-xl) 0;
+    }
+
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .chart-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+
+    .chart-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    .chart-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .btn-tab {
+      appearance: none;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 0.45rem 0.75rem;
+      min-height: 44px;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-tab:hover {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+    .btn-tab[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .chart-canvas-wrap {
+      width: 100%;
+      min-height: 340px;
+      position: relative;
+    }
+
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      overflow: visible;
+    }
+
+    .chart-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-top: var(--space-sm);
+      padding-top: var(--space-xs);
+      border-top: var(--hairline);
+    }
+
+    /* SVG classes (Figure) */
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+    .axis-tick {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .series-context {
+      stroke: var(--data-context);
+      stroke-width: var(--context-stroke);
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .series-compare {
+      stroke: var(--data-2);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .series-story {
+      stroke: var(--data-1);
+      stroke-width: var(--story-stroke);
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .series-story-end { fill: var(--data-1); }
+    .series-compare-end { fill: var(--data-2); }
+    .label-story {
+      fill: var(--tertiary);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 12px;
+    }
+    .label-compare {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: 12px;
+    }
+    .label-context {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-weight: 400;
+      font-size: 12px;
+    }
+    .anno-line {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+    .anno-text {
+      fill: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 12px;
+    }
+
+    /* Method / Aside Box */
+    .methods-box {
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--on-surface);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-lg) 0;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+    .methods-box strong {
+      color: var(--on-surface);
+      font-family: var(--font-headline);
+    }
+
+    /* Data Table (Figure rules: no vertical borders, ink header rule, mono numeric) */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: var(--space-xl) 0;
+    }
+    table.figure-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .figure-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--ink-rule);
+      white-space: nowrap;
+    }
+    .figure-table thead th.num,
+    .figure-table tbody td.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      padding-right: 0;
+      padding-left: var(--space-md);
+    }
+    .figure-table tbody td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+    .figure-table tbody tr:hover {
+      background: var(--surface-container-low);
+    }
+    .tag-chip {
+      display: inline-block;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--rounded-full);
+    }
+    .tag-chip.is-story {
+      background: color-mix(in srgb, var(--data-1) 14%, var(--background));
+      color: var(--tertiary);
+    }
+    .tag-chip.is-compare {
+      background: color-mix(in srgb, var(--data-2) 14%, var(--background));
+      color: var(--secondary);
+    }
+
+    /* Asymmetric 2-Column Reality Check */
+    .asymmetric-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin: var(--space-xl) 0;
+    }
+
+    .obstacle-card {
+      border-top: var(--ink-rule-heavy);
+      padding-top: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .obstacle-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+    }
+    .obstacle-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-sm) 0;
+    }
+
+    /* Interactive Compounding Simulator */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    .sim-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--ink-rule-heavy);
+    }
+
+    .preset-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-lg);
+    }
+    .preset-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .btn-preset {
+      appearance: none;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-preset:hover {
+      border-color: var(--on-surface);
+    }
+    .btn-preset[aria-pressed="true"] {
+      border-color: var(--on-surface);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-preset span.mono-hint {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      opacity: 0.75;
+      font-weight: 400;
+    }
+
+    .control-field {
+      margin-bottom: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-xs);
+    }
+    .control-header label {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--on-surface);
+    }
+    .control-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 88px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+      min-height: 36px;
+    }
+    input[type="number"] {
+      width: 100%;
+      min-height: 38px;
+      padding: 0.35rem 0.5rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      background: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="number"]:focus {
+      border-color: var(--on-surface);
+    }
+    .control-hint {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+      margin-top: 2px;
+    }
+
+    .sim-output {
+      min-width: 0;
+    }
+
+    .diagnostic-note {
+      border-left: 3px solid var(--data-1);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      margin-top: var(--space-md);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .diagnostic-note strong {
+      font-family: var(--font-headline);
+      color: var(--tertiary);
+    }
+
+    /* Self-check prerequisites list */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin: var(--space-lg) 0;
+    }
+    .check-item {
+      appearance: none;
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--ink-rule);
+      padding: var(--space-md);
+      min-height: 44px;
+      cursor: pointer;
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container-low);
+    }
+    .check-item[aria-checked="true"] {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+    .check-box {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded);
+      margin-top: 2px;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-label);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--on-primary);
+      background: var(--background);
+    }
+    .check-item[aria-checked="true"] .check-box {
+      background: var(--positive);
+      border-color: var(--positive);
+    }
+    .check-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .check-desc {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+
+    /* Footer / Sources */
+    footer.essay-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-lg);
+      border-top: var(--ink-rule-heavy);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.7;
+    }
+
+    /* Reveal animation */
+    .reveal-el {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-el.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Container & Mobile Responsive */
+    .card-wrapper { container-type: inline-size; }
+
+    @media (max-width: 860px) {
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+      .asymmetric-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .article-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      }
+      .chart-canvas-wrap {
+        min-height: 260px;
+      }
+      .control-input-row {
+        grid-template-columns: minmax(0, 1fr) 76px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-el {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="article-shell">
+
+    <!-- HERO / MASTHEAD -->
+    <header class="prose-col">
+      <p class="kicker">
+        <span>投資複利實證筆記</span>
+        <span class="latin-tag">TAIWAN EQUITIES · 2000–2024</span>
+      </p>
+      <h1 class="display-title">投資台股，也能滾出巴菲特式的複利雪球嗎？</h1>
+      <p class="deck">
+        台股常被貼上「短線投機」的標籤，讓人誤以為只有炒房或遠赴美股才能累積財富。透過謝士英教授 45 歲起步的 24 年真實案例，對照 0050、標普 500 與無槓桿房地產的報酬數學，我們能看清台股複利成立的真正條件——以及為何多數人依然半途而廢。
+      </p>
+      <div class="byline-bar">
+        <span>資料整理：改編自《一個工程師的管理之旅》投資筆記（二十七）</span>
+        <span>原刊日期：2025年2月10日</span>
+        <span>案例來源：謝士英教授《投資就像種咖啡樹》</span>
+      </div>
+    </header>
+
+    <div class="prose-col">
+      <p>
+        「複利效應」人人都在談，巴菲特的信徒更常把「滾雪球」掛在嘴邊。然而對台灣投資人而言，巴菲特遠在美國、擁有實體產業與截然不同的時代背景；反觀台灣股市，一夕致富的短線故事聽得多，靠長期持有致富的見證卻少之又少。久而久之，不少人甚至認為「買台股不如去買房地產」。
+      </p>
+      <p>
+        滿天理論都比不上一個真實樣本有說服力。謝士英教授 45 歲才開始投資台股，用 24 年時間把 500 萬原始本金滾成 <span class="hl-1">14 倍資產</span>——證明了只要給足時間與紀律，台股一樣能種出會複利生息的「咖啡樹」。
+      </p>
+    </div>
+
+    <!-- HEADLINE STAT STRIP -->
+    <div class="figure-wide">
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-label">謝教授 24 年本金翻倍數（2000–2024）</div>
+          <div class="stat-value is-story">14.0×</div>
+          <div class="stat-delta is-story">尚未計入退休後 14 年花掉的部份股利</div>
+          <div class="stat-bar"><span style="width: 100%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">台股 0050 近 10 年年化報酬率</div>
+          <div class="stat-value is-compare">12.23%</div>
+          <div class="stat-delta is-compare">近 5 年更達 13.49%，絲毫不遜於標普 500</div>
+          <div class="stat-bar is-compare"><span style="width: 87%;"></span></div>
+        </div>
+        <div class="stat">
+          <div class="stat-label">無槓桿房地產 25 年假設翻 4 倍年化</div>
+          <div class="stat-value">6.0%</div>
+          <div class="stat-delta">即便 2000–2024 房價翻 4 倍，仍遠低於大盤指數</div>
+          <div class="stat-bar is-context"><span style="width: 43%;"></span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 1: PROF HSIEH 24-YEAR CASE -->
+    <section class="essay-section reveal-el" id="sec-hsieh">
+      <div class="prose-col">
+        <span class="section-index">01 / 實證軌跡（2000–2024）</span>
+        <h2 class="section-heading">前 10 年本金翻 4 倍，退休後沒全數再投資仍翻 3.5 倍</h2>
+        <p>
+          投資永遠不嫌晚。謝士英教授直到 <strong>45 歲（2000 年）</strong>才起步，前八年間陸續存下並投入共 <strong>500 萬元</strong>本金。到了 2010 年（55 歲），他的股票資產已經累積到 <strong>2,000 萬元</strong>——十年之間，原始本金整整翻了 4 倍。
+        </p>
+        <p>
+          為了方便以 72 法則估算，若簡化假設這 500 萬元是一開始就全數投入，從 2000 年至 2010 年間，<span class="hl-1">謝教授的實際複利路徑</span>年化報酬率略高於 <strong>14%</strong>。而在 2011 年至 2024 年這段退休期間，由於部分股利被拿來支應生活品質、並未全數再投入，總資產仍成長為 2010 年的 <strong>3.5 倍</strong>（約 7,000 萬元規模），年化報酬率約略高於 <strong>9%</strong>、不足 10%。
+        </p>
+        <p>
+          對照之下可以看出：<span class="hl-2">股利是否全數再投資</span>，長期會拉開驚人的財富差距；但即便沒有 100% 再投入，每年接近 10% 的成長加上現金股利提升生活品質，24 年下來依舊讓原始本金翻了 <strong>14 倍</strong>。
+        </p>
+      </div>
+
+      <!-- FIGURE 1: INTERACTIVE 24-YEAR TRAJECTORY -->
+      <div class="chart-block figure-wide">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">圖一：謝士英教授 24 年資產翻倍路徑與「股利再投資」分岔推估</h3>
+            <p class="chart-sub">單位：新台幣萬元（簡化假設期初 500 萬全數投入）｜ 2000–2024 年</p>
+          </div>
+          <div class="chart-controls" role="group" aria-label="切換圖一檢視階段">
+            <button type="button" class="btn-tab" id="btn-phase-all" aria-pressed="true" onclick="setHsiehPhase('all')">全覽 24 年</button>
+            <button type="button" class="btn-tab" id="btn-phase-1" aria-pressed="false" onclick="setHsiehPhase('phase1')">前 10 年累積期</button>
+            <button type="button" class="btn-tab" id="btn-phase-2" aria-pressed="false" onclick="setHsiehPhase('phase2')">後 14 年退休領息</button>
+          </div>
+        </div>
+
+        <div class="chart-canvas-wrap" id="hsieh-chart-wrap" style="min-height: 320px;">
+          <svg id="hsieh-chart-svg" class="chart-svg" viewBox="0 0 720 330" role="img" aria-label="謝士英教授 2000 至 2024 年資產複利折線圖"></svg>
+        </div>
+
+        <!-- Phase Stat Summary Row -->
+        <div class="stat-grid" id="hsieh-phase-stats">
+          <div class="stat">
+            <div class="stat-label" id="hsieh-stat1-label">檢視區間</div>
+            <div class="stat-value" id="hsieh-stat1-val">2000–2024（24 年）</div>
+            <div class="stat-delta" id="hsieh-stat1-sub">45 歲起步至 69 歲</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label" id="hsieh-stat2-label">該階段資產倍數</div>
+            <div class="stat-value is-story" id="hsieh-stat2-val">14.0×</div>
+            <div class="stat-delta is-story" id="hsieh-stat2-sub">500 萬 → 約 7,000 萬（不含已花費股利）</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label" id="hsieh-stat3-label">約略年化報酬率（72法則推估）</div>
+            <div class="stat-value is-compare" id="hsieh-stat3-val">14.9% → 9.4%</div>
+            <div class="stat-delta is-compare" id="hsieh-stat3-sub">後期因部分股利未再投入而降速</div>
+          </div>
+        </div>
+
+        <p class="chart-source">
+          資料來源與方法註記：依原文以 72 法則之簡化基準繪製（假設 500 萬期初一次投入，真實情況為前 8 年陸續投入）。2000–2010 年翻 4 倍對應年化約 14.87%（原文稱略高於 14%）；2011–2024 年翻 3.5 倍對應年化約 9.36%（原文稱略高於 9%）。藍色虛線為假設後期維持同等再投資報酬率之理論延伸，灰色基準線為無槓桿 6% 複利對照。
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 0050 vs S&P 500 vs REAL ESTATE -->
+    <section class="essay-section reveal-el" id="sec-compare">
+      <div class="prose-col">
+        <span class="section-index">02 / 標的與工具比較</span>
+        <h2 class="section-heading">沒有選股能力也行：0050 近 10 年年化 12.23%，完勝無槓桿房產</h2>
+        <p>
+          很多人會立刻反駁：「那是謝教授會挑股票，一般人哪有這種本事？」事實上，每年穩定創造 <strong>10% 至 15%</strong> 的報酬率，並不需要高深的選股絕技。觀察美股標普 500 指數，過去 10 年年化報酬率約為 <strong>13%</strong>，拉長至 20 年也仍有約 <strong>10%</strong>；而台灣具代表性的市值型 ETF <span class="hl-1">元大台灣 50（0050）</span>，近 5 年年化報酬率約 <strong>13.49%</strong>、近 10 年約 <strong>12.23%</strong>，表現絲毫不遜於 <span class="hl-2">美股標普 500 指數</span>。
+        </p>
+        <p>
+          這代表只要堅持長期投資，就算只懂得買進追蹤大盤的 0050 或標普 500 ETF，也有機會在十年間讓本金翻上數倍。那為何多數台灣人總覺得買房地產比較好賺？
+        </p>
+        <p>
+          關鍵在於<strong>「貸款槓桿」</strong>與<strong>「交易摩擦」</strong>。房地產因為不容易變現、買賣成本高，反而迫使屋主形成「長期持有」；加上單筆總價高，符合「本小利大利不大，本大利小利不小」的體感。但若拿掉財務槓桿，單純檢視 2000 至 2024 年這 25 年間房屋價格本身的漲幅：即便房價真有翻上 <strong>4 倍</strong>，換算年化報酬率也僅有 <strong>6%</strong>，遠遜於同期股市大盤的長期表現。
+        </p>
+      </div>
+
+      <!-- FIGURE 2: BAR COMPARISON WITH METRIC TOGGLE -->
+      <div class="chart-block figure-wide">
+        <div class="chart-header">
+          <div>
+            <h3 class="chart-title">圖二：台股大盤、美股指數與無槓桿房地產之報酬效率對比</h3>
+            <p class="chart-sub" id="compare-chart-sub">指標：年化報酬率（%）｜ 橘色為台股實證與 ETF，藍色為美股對照，灰色為背景與房產基準</p>
+          </div>
+          <div class="chart-controls" role="group" aria-label="切換圖二指標單位">
+            <button type="button" class="btn-tab" id="btn-cmp-cagr" aria-pressed="true" onclick="setCompareMode('cagr')">年化報酬率 (%)</button>
+            <button type="button" class="btn-tab" id="btn-cmp-20y" aria-pressed="false" onclick="setCompareMode('mult20')">若滾動 20 年本金翻倍數</button>
+          </div>
+        </div>
+
+        <div class="chart-canvas-wrap" id="compare-chart-wrap" style="min-height: 310px;">
+          <svg id="compare-chart-svg" class="chart-svg" viewBox="0 0 720 310" role="img" aria-label="0050、標普500、謝教授與無槓桿房地產年化報酬率水平長條圖"></svg>
+        </div>
+
+        <p class="chart-source">
+          資料來源：文中列舉之歷史統計（0050 近 5 年 13.49%、近 10 年 12.23%；標普 500 近 10 年約 13%、近 20 年約 10%；房地產取 2000–2024 年 25 年無槓桿翻 4 倍之 6% 年化基準）。「20 年翻倍數」為以該年化報酬率持續複利 20 年之理論倍數，僅供複利差距視覺化參考。
+        </p>
+      </div>
+
+      <!-- STRUCTURED COMPARISON TABLE -->
+      <div class="table-wrap figure-wide">
+        <table class="figure-table">
+          <thead>
+            <tr>
+              <th>資產類別／策略</th>
+              <th>統計區間</th>
+              <th class="num">年化報酬率</th>
+              <th class="num">20 年理論倍數</th>
+              <th>驅動特性與持有門檻</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="tag-chip is-story">台股實證</span> 謝教授前期（45–55 歲）</td>
+              <td>2000–2010（10 年）</td>
+              <td class="num">&gt; 14.00%</td>
+              <td class="num">13.7×+</td>
+              <td>擇股紀律＋前 8 年年存 60 萬以上，完全不動用本金與股利</td>
+            </tr>
+            <tr>
+              <td><span class="tag-chip is-story">台股 ETF</span> 元大台灣 50（0050）</td>
+              <td>近 5 年 / 近 10 年</td>
+              <td class="num">13.49% / 12.23%</td>
+              <td class="num">12.5× / 10.0×</td>
+              <td>無須選股、高流動性；考驗下跌時能否不被洗出場</td>
+            </tr>
+            <tr>
+              <td><span class="tag-chip is-compare">美股 ETF</span> 標普 500 指數</td>
+              <td>近 10 年 / 近 20 年</td>
+              <td class="num">~13.0% / ~10.0%</td>
+              <td class="num">11.5× / 6.7×</td>
+              <td>全球核心指數長期基準，20 年尺度依然維持雙位數複利</td>
+            </tr>
+            <tr>
+              <td><span class="tag-chip">台股實證</span> 謝教授退休期</td>
+              <td>2011–2024（14 年）</td>
+              <td class="num">~9.36%</td>
+              <td class="num">6.0×</td>
+              <td>有月退金緩衝，僅花用部份股利提升生活，本金持續滾動</td>
+            </tr>
+            <tr>
+              <td><span class="tag-chip">實體資產</span> 無槓桿房地產（假設翻 4 倍）</td>
+              <td>2000–2024（25 年）</td>
+              <td class="num">6.00%</td>
+              <td class="num">3.2×</td>
+              <td>低流動性與高交易成本強迫長抱；實際獲利高度依賴房貸槓桿</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 3: THE TWO REAL PREREQUISITES -->
+    <section class="essay-section reveal-el" id="sec-reality">
+      <div class="prose-col">
+        <span class="section-index">03 / 潑冷水時刻</span>
+        <h2 class="section-heading">為什麼觀念如此簡單，真正能靠台股複利致富的人卻這麼少？</h2>
+        <p>
+          看到 10% 至 15% 的複利效果，很容易讓人熱血沸騰。但文章在此刻意潑了一盆冷水：謝教授的投資觀念看似簡單，執行起來卻極度困難——因為真正刷掉多數人的，從來不是投資公式，而是兩個殘酷的<strong>先決條件</strong>。
+        </p>
+      </div>
+
+      <div class="asymmetric-split figure-wide">
+        <div>
+          <div class="obstacle-card">
+            <div class="obstacle-num">PREREQUISITE 01 · 投資前要先理財</div>
+            <h3 class="obstacle-title">難關一：累積足夠的「原始本金」</h3>
+            <p>
+              「本小利大利不大」。如果連 50 萬本金都存得非常吃力，就算讓你遇到翻 20 倍的神級報酬，最終也只能變成 1,000 萬。謝教授看似輕鬆地從 45 歲起步，實則具備在 <strong>8 年內累積投入 500 萬元</strong>的儲蓄實力——代表平均每年必須淨存下 <strong>60 萬元以上</strong>，且這筆錢在儲蓄期間完全不能挪作他用。
+            </p>
+          </div>
+          <div class="obstacle-card">
+            <div class="obstacle-num">PREREQUISITE 02 · 現金流護城河</div>
+            <h3 class="obstacle-title">難關二：長達 20 年不被生活逼迫賣股</h3>
+            <p>
+              要在 10 到 24 年的跨度裡完全用不到投資部位的錢，其實非常困難。結婚生子、買房子、子女教育費、全家的突發醫療支出，每一關都可能迫使人中斷複利、在市場低點變現。謝教授退休後之所以能維持部位成長，是因為本身有<strong>退休月退金</strong>支撐日常開銷，只需動用部分股利、不必傷及核心本金。
+            </p>
+          </div>
+        </div>
+
+        <aside class="methods-box" style="margin-top: 0;">
+          <strong>底層邏輯：低風險，不可能對應無腦高報酬</strong>
+          <p style="margin-top: var(--space-sm);">
+            如果一個方法既「觀念簡單」，又「執行起來毫無門檻」，那麼人人都會發財，市場的超額報酬也就不復存在。
+          </p>
+          <p style="margin-bottom: 0;">
+            台股複利並非神話，但它的門票是由「高儲蓄率（本金）」與「抗風險現金流（不中途下車）」換來的。無法滿足先決條件的人會在途中被刷掉，能留在場上超過 20 年的人自然越來越少。
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 4: INTERACTIVE COMPOUNDING & REALITY SIMULATOR -->
+    <section class="essay-section reveal-el" id="sec-simulator">
+      <div class="prose-col">
+        <span class="section-index">04 / 互動情境實驗室</span>
+        <h2 class="section-heading">試算你的「台股咖啡樹」：調整本金、股利花費與人生支出衝擊</h2>
+        <p>
+          用下方的模擬器親自驗證文章裡的每一個核心論點：你可以一鍵載入「謝教授基準」、「0050 長抱族」、「50 萬小本金困境」或「中途買房育兒提領」，也可以自由微調參數，觀察 <span class="hl-1">你的實際模擬資產曲線</span> 與 <span class="hl-2">完全再投資無提領的理想路徑</span> 之間會拉開多少差距。
+        </p>
+      </div>
+
+      <div class="sim-layout figure-wide">
+        <!-- LEFT CONTROLS PANEL -->
+        <div class="sim-panel">
+          <div class="preset-group">
+            <div class="preset-label">快速載入原文情境</div>
+            <button type="button" class="btn-preset" id="preset-hsieh" aria-pressed="true" onclick="loadSimPreset('hsieh')">
+              <span>謝教授實證基準</span>
+              <span class="mono-hint">8年存500萬｜14.9%→9.4%</span>
+            </button>
+            <button type="button" class="btn-preset" id="preset-0050" aria-pressed="false" onclick="loadSimPreset('etf0050')">
+              <span>0050 定期長抱族</span>
+              <span class="mono-hint">年存36萬｜12.23%全投入</span>
+            </button>
+            <button type="button" class="btn-preset" id="preset-small" aria-pressed="false" onclick="loadSimPreset('small')">
+              <span>50 萬小本金困境</span>
+              <span class="mono-hint">一次性50萬｜12%難破千萬</span>
+            </button>
+            <button type="button" class="btn-preset" id="preset-shock" aria-pressed="false" onclick="loadSimPreset('shock')">
+              <span>第 10 年大額支出衝擊</span>
+              <span class="mono-hint">買房/醫療提領 250 萬</span>
+            </button>
+          </div>
+
+          <div class="control-field">
+            <div class="control-header">
+              <label for="num-init">第 0 年起始本金（萬元）</label>
+            </div>
+            <div class="control-input-row">
+              <input type="range" id="range-init" min="0" max="500" step="10" value="62.5" oninput="syncSimFromSlider('init', this.value)" aria-label="起始本金滑桿">
+              <input type="number" id="num-init" min="0" max="2000" step="10" value="62.5" oninput="syncSimFromNumber('init', this.value)">
+            </div>
+            <div class="control-hint">例：若第 1 年投入 62.5 萬（或一次投入 500 萬）</div>
+          </div>
+
+          <div class="control-field">
+            <div class="control-header">
+              <label for="num-annual">前 8 年每年新增投入（萬元/年）</label>
+            </div>
+            <div class="control-input-row">
+              <input type="range" id="range-annual" min="0" max="100" step="5" value="62.5" oninput="syncSimFromSlider('annual', this.value)" aria-label="每年新增投入滑桿">
+              <input type="number" id="num-annual" min="0" max="500" step="5" value="62.5" oninput="syncSimFromNumber('annual', this.value)">
+            </div>
+            <div class="control-hint">謝教授前 8 年每年存超過 60 萬累積 500 萬</div>
+          </div>
+
+          <div class="control-field">
+            <div class="control-header">
+              <label for="num-rate">基礎年化報酬率（%）</label>
+            </div>
+            <div class="control-input-row">
+              <input type="range" id="range-rate" min="4" max="16" step="0.1" value="14.9" oninput="syncSimFromSlider('rate', this.value)" aria-label="年化報酬率滑桿">
+              <input type="number" id="num-rate" min="1" max="25" step="0.1" value="14.9" oninput="syncSimFromNumber('rate', this.value)">
+            </div>
+            <div class="control-hint">參考：房產 6% · 標普20年 10% · 0050十年 12.23%</div>
+          </div>
+
+          <div class="control-field">
+            <div class="control-header">
+              <label for="num-years">投資總年期（年）</label>
+            </div>
+            <div class="control-input-row">
+              <input type="range" id="range-years" min="10" max="30" step="1" value="24" oninput="syncSimFromSlider('years', this.value)" aria-label="投資年期滑桿">
+              <input type="number" id="num-years" min="5" max="40" step="1" value="24" oninput="syncSimFromNumber('years', this.value)">
+            </div>
+          </div>
+
+          <div class="control-field">
+            <div class="control-header">
+              <label for="num-reinvest">第 11 年起股利再投資比例（%）</label>
+            </div>
+            <div class="control-input-row">
+              <input type="range" id="range-reinvest" min="0" max="100" step="5" value="0" oninput="syncSimFromSlider('reinvest', this.value)" aria-label="股利再投資比例滑桿">
+              <input type="number" id="num-reinvest" min="0" max="100" step="5" value="0" oninput="syncSimFromNumber('reinvest', this.value)">
+            </div>
+            <div class="control-hint">模擬退休後花用部分股利（設 0% 約對應報酬率降至 9.4%）</div>
+          </div>
+
+          <div class="control-field">
+            <div class="control-header">
+              <label for="num-shock">第 10 年大額人生支出提領（萬元）</label>
+            </div>
+            <div class="control-input-row">
+              <input type="range" id="range-shock" min="0" max="600" step="25" value="0" oninput="syncSimFromSlider('shock', this.value)" aria-label="第10年大額支出提領滑桿">
+              <input type="number" id="num-shock" min="0" max="2000" step="25" value="0" oninput="syncSimFromNumber('shock', this.value)">
+            </div>
+            <div class="control-hint">模擬買房、子女教育或突發醫療被迫賣股變現</div>
+          </div>
+        </div>
+
+        <!-- RIGHT LIVE OUTPUTS & CHART -->
+        <div class="sim-output">
+          <div class="chart-header" style="margin-bottom: var(--space-sm);">
+            <div>
+              <h3 class="chart-title">複利模擬軌跡：實際情境 vs. 零提領全再投資理想值</h3>
+              <p class="chart-sub" id="sim-chart-sub">單位：新台幣萬元 ｜ 灰線為同等投入但僅 6% 年化（無槓桿房產基準）之對照</p>
+            </div>
+          </div>
+
+          <div class="chart-canvas-wrap" style="min-height: 330px;">
+            <svg id="sim-chart-svg" class="chart-svg" viewBox="0 0 680 330" role="img" aria-label="個人台股複利模擬曲線圖"></svg>
+          </div>
+
+          <div class="stat-grid" style="margin-top: var(--space-md);">
+            <div class="stat">
+              <div class="stat-label" id="sim-stat-end-label">第 24 年期末總資產</div>
+              <div class="stat-value is-story" id="sim-stat-end">-- 萬</div>
+              <div class="stat-delta is-story" id="sim-stat-mult">總本金翻 -- 倍</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">累計投入原始本金</div>
+              <div class="stat-value" id="sim-stat-principal">-- 萬</div>
+              <div class="stat-delta" id="sim-stat-cash">另已領出花費股利：-- 萬</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">理想全再投資終值</div>
+              <div class="stat-value is-compare" id="sim-stat-ideal">-- 萬</div>
+              <div class="stat-delta is-compare" id="sim-stat-gap">機會成本差距：-- 萬</div>
+            </div>
+          </div>
+
+          <div class="diagnostic-note" id="sim-diagnostic"></div>
+
+          <p class="chart-source">
+            模型說明：假設總年化報酬率中約 5.5%（或不高於總報酬半數）為現金股利殖利率；前 10 年 100% 再投資，第 11 年起依設定之「股利再投資比例」決定多少現金股利繼續滾入本金，其餘則計為「已領出花費股利」。實際市場每年波動非線性，本試算供理解長期複利結構與提領衝擊之用。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: SELF-CHECK & CONCLUSION -->
+    <section class="essay-section reveal-el" id="sec-checklist">
+      <div class="prose-col">
+        <span class="section-index">05 / 實踐自我檢核</span>
+        <h2 class="section-heading">和時間當朋友之前，先檢查自己是否具備這四項先決條件</h2>
+        <p>
+          台股確實存在複利效應，甚至不需要過人的選股天分。但在把資產交給時間之前，不妨點選下方四項準備度檢查，確認自己的財務結構是否經得起 20 年考驗：
+        </p>
+      </div>
+
+      <div class="checklist-grid figure-wide" id="readiness-checklist">
+        <button type="button" class="check-item" role="checkbox" aria-checked="false" onclick="toggleReadiness(this)">
+          <span class="check-box" aria-hidden="true"></span>
+          <span>
+            <span class="check-title">1. 先理財再投資：穩定累積原始本金</span>
+            <span class="check-desc">已建立明確的儲蓄計畫（例如每年存下固定比例收入），避免「本金太小、翻倍也無感」的困境。</span>
+          </span>
+        </button>
+        <button type="button" class="check-item" role="checkbox" aria-checked="false" onclick="toggleReadiness(this)">
+          <span class="check-box" aria-hidden="true"></span>
+          <span>
+            <span class="check-title">2. 預留緊急預備金：杜絕被迫賣股</span>
+            <span class="check-desc">婚育、教育、醫療或換屋等未來 5–10 年可預見的大額開支已有獨立預算，不會打斷股票複利。</span>
+          </span>
+        </button>
+        <button type="button" class="check-item" role="checkbox" aria-checked="false" onclick="toggleReadiness(this)">
+          <span class="check-box" aria-hidden="true"></span>
+          <span>
+            <span class="check-title">3. 不依賴高風險槓桿：拿得住才算數</span>
+            <span class="check-desc">用純粹閒錢投入市值型 ETF（如 0050、標普 500）或穩健標的，不在市場劇烈回檔時面臨斷頭壓力。</span>
+          </span>
+        </button>
+        <button type="button" class="check-item" role="checkbox" aria-checked="false" onclick="toggleReadiness(this)">
+          <span class="check-box" aria-hidden="true"></span>
+          <span>
+            <span class="check-title">4. 退休前盡量股利再投資</span>
+            <span class="check-desc">在工作現金流仍充沛的累積期，將配息持續滾入擴大張數，直到真正退休再依生活需求部分領用。</span>
+          </span>
+        </button>
+      </div>
+
+      <div class="prose-col">
+        <p id="checklist-status" style="font-family: var(--font-label); font-size: var(--label-size); color: var(--on-surface-variant);">
+          目前勾選：0 / 4 項先決條件
+        </p>
+      </div>
+    </section>
+
+    <footer class="essay-footer">
+      <div>內容依據：《一個工程師的管理之旅》〈我的投資筆記 (二十七) 投資台股也能有複利效應嗎？〉（2025年2月10日）暨《商周財富網》〈投資就像種咖啡樹〉謝士英教授公開案例數據整理改寫。</div>
+      <div>免責聲明：本互動專題旨在拆解原始文章之複利數學與財務邏輯，歷史指數報酬（0050、標普 500）及過往個人案例不代表未來投資績效保證，投資前請獨立評估自身風險承受度與現金流需求。</div>
+    </footer>
+  </main>
+
+  <script>
+    // =========================================================================
+    // 1. FIGURE 1: PROF. HSIEH 24-YEAR CASE (2000-2024)
+    // =========================================================================
+    var currentHsiehPhase = 'all';
+
+    function buildHsiehData() {
+      var points = [];
+      var r1 = Math.pow(4, 1 / 10) - 1;      // ~14.87% (2000 -> 2010: 500 -> 2000)
+      var r2 = Math.pow(3.5, 1 / 14) - 1;    // ~9.36%  (2010 -> 2024: 2000 -> 7000)
+      var rHouse = 0.06;                      // 6% benchmark (unleveraged 4x in 25 yrs)
+
+      for (var y = 0; y <= 24; y++) {
+        var year = 2000 + y;
+        var actual;
+        if (y <= 10) {
+          actual = 500 * Math.pow(1 + r1, y);
+        } else {
+          actual = 2000 * Math.pow(1 + r2, y - 10);
+        }
+        var ideal = 500 * Math.pow(1 + r1, y);
+        var bench = 500 * Math.pow(1 + rHouse, y);
+        points.push({
+          y: y,
+          year: year,
+          actual: actual,
+          ideal: ideal,
+          bench: bench
+        });
+      }
+      return points;
+    }
+
+    var hsiehData = buildHsiehData();
+
+    function setHsiehPhase(phase) {
+      currentHsiehPhase = phase;
+      var btns = ['all', 'phase1', 'phase2'];
+      var mapId = { all: 'btn-phase-all', phase1: 'btn-phase-1', phase2: 'btn-phase-2' };
+      for (var i = 0; i < btns.length; i++) {
+        var b = document.getElementById(mapId[btns[i]]);
+        if (b) b.setAttribute('aria-pressed', btns[i] === phase ? 'true' : 'false');
+      }
+      renderHsiehChart();
+      updateHsiehStats();
+    }
+
+    function updateHsiehStats() {
+      var l1 = document.getElementById('hsieh-stat1-label');
+      var v1 = document.getElementById('hsieh-stat1-val');
+      var s1 = document.getElementById('hsieh-stat1-sub');
+      var l2 = document.getElementById('hsieh-stat2-label');
+      var v2 = document.getElementById('hsieh-stat2-val');
+      var s2 = document.getElementById('hsieh-stat2-sub');
+      var l3 = document.getElementById('hsieh-stat3-label');
+      var v3 = document.getElementById('hsieh-stat3-val');
+      var s3 = document.getElementById('hsieh-stat3-sub');
+
+      if (!v1 || !v2 || !v3) return;
+
+      if (currentHsiehPhase === 'phase1') {
+        l1.textContent = `檢視區間（累積階段）`;
+        v1.textContent = `2000–2010（10 年）`;
+        s1.textContent = `45 歲起步至 55 歲`;
+        l2.textContent = `十年本金成長倍數`;
+        v2.textContent = `4.0×`;
+        s2.textContent = `500 萬累積至 2,000 萬`;
+        l3.textContent = `約略年化報酬率`;
+        v3.textContent = `> 14%`;
+        s3.textContent = `依 72 法則估算約 14.87%（股利持續再投入）`;
+      } else if (currentHsiehPhase === 'phase2') {
+        l1.textContent = `檢視區間（退休階段）`;
+        v1.textContent = `2011–2024（14 年）`;
+        s1.textContent = `退休領取月退金並花費部分股利`;
+        l2.textContent = `相較 2010 年翻倍數`;
+        v2.textContent = `3.5×`;
+        s2.textContent = `2,000 萬續滾至約 7,000 萬`;
+        l3.textContent = `該階段約略年化報酬率`;
+        v3.textContent = `~9.4%`;
+        s3.textContent = `略高於 9%、不足 10%，且額外享股利改善生活`;
+      } else {
+        l1.textContent = `檢視區間（完整歷程）`;
+        v1.textContent = `2000–2024（24 年）`;
+        s1.textContent = `45 歲起步至 69 歲`;
+        l2.textContent = `24 年總資產翻倍數`;
+        v2.textContent = `14.0×`;
+        s2.textContent = `500 萬 → 約 7,000 萬（不含已花費股利）`;
+        l3.textContent = `兩階段年化報酬變化`;
+        v3.textContent = `14.9% → 9.4%`;
+        s3.textContent = `若後期維持 14.9% 全數再投資可達約 13,932 萬`;
+      }
+    }
+
+    function renderHsiehChart() {
+      var svg = document.getElementById('hsieh-chart-svg');
+      if (!svg) return;
+
+      var W = 720, H = 330;
+      var pad = { top: 26, right: 146, bottom: 40, left: 64 };
+      var pw = W - pad.left - pad.right;
+      var ph = H - pad.top - pad.bottom;
+
+      var maxVal = currentHsiehPhase === 'phase1' ? 2400 : 14500;
+      var maxYearIdx = currentHsiehPhase === 'phase1' ? 10 : 24;
+      var minYearIdx = currentHsiehPhase === 'phase2' ? 10 : 0;
+
+      function xScale(yIdx) {
+        return pad.left + ((yIdx - minYearIdx) / (maxYearIdx - minYearIdx)) * pw;
+      }
+      function yScale(val) {
+        return pad.top + ph - (val / maxVal) * ph;
+      }
+
+      var yTicks = currentHsiehPhase === 'phase1'
+        ? [0, 500, 1000, 1500, 2000]
+        : [0, 2000, 5000, 7000, 10000, 14000];
+
+      var out = [];
+
+      // Gridlines and Y ticks
+      for (var i = 0; i < yTicks.length; i++) {
+        var val = yTicks[i];
+        var yy = yScale(val);
+        if (val === 0) {
+          out.push(`<line class="baseline" x1="${pad.left}" y1="${yy}" x2="${W - pad.right}" y2="${yy}" />`);
+        } else {
+          out.push(`<line class="gridline" x1="${pad.left}" y1="${yy}" x2="${W - pad.right}" y2="${yy}" />`);
+        }
+        out.push(`<text class="axis-tick" x="${pad.left - 10}" y="${yy + 4}" text-anchor="end">${val.toLocaleString()}萬</text>`);
+      }
+
+      // X ticks
+      var xStep = currentHsiehPhase === 'phase1' ? 2 : 4;
+      for (var y = minYearIdx; y <= maxYearIdx; y += xStep) {
+        var xx = xScale(y);
+        out.push(`<line class="gridline" x1="${xx}" y1="${pad.top}" x2="${xx}" y2="${pad.top + ph}" />`);
+        out.push(`<text class="axis-tick" x="${xx}" y="${pad.top + ph + 22}" text-anchor="middle">${2000 + y}</text>`);
+      }
+      if ((maxYearIdx - minYearIdx) % xStep !== 0) {
+        var xxLast = xScale(maxYearIdx);
+        out.push(`<text class="axis-tick" x="${xxLast}" y="${pad.top + ph + 22}" text-anchor="middle">${2000 + maxYearIdx}</text>`);
+      }
+
+      // Build slice of data
+      var sliced = [];
+      for (var k = 0; k < hsiehData.length; k++) {
+        if (hsiehData[k].y >= minYearIdx && hsiehData[k].y <= maxYearIdx) {
+          sliced.push(hsiehData[k]);
+        }
+      }
+
+      // Gray benchmark (6% unleveraged)
+      var benchPath = sliced.map(function (d, idx) {
+        return (idx === 0 ? 'M' : 'L') + xScale(d.y).toFixed(1) + ' ' + yScale(d.bench).toFixed(1);
+      }).join(' ');
+      out.push(`<path class="series-context" d="${benchPath}" />`);
+
+      var lastBench = sliced[sliced.length - 1];
+      out.push(`<text class="label-context" x="${xScale(lastBench.y) + 8}" y="${yScale(lastBench.bench) + 4}">6%基準：${Math.round(lastBench.bench).toLocaleString()}萬</text>`);
+
+      // Blue theoretical full-reinvestment line (only in all or phase2)
+      if (currentHsiehPhase !== 'phase1') {
+        var idealPath = sliced.map(function (d, idx) {
+          return (idx === 0 ? 'M' : 'L') + xScale(d.y).toFixed(1) + ' ' + yScale(d.ideal).toFixed(1);
+        }).join(' ');
+        out.push(`<path class="series-compare" stroke-dasharray="5 4" d="${idealPath}" />`);
+        var lastIdeal = sliced[sliced.length - 1];
+        out.push(`<circle class="series-compare-end" cx="${xScale(lastIdeal.y)}" cy="${yScale(lastIdeal.ideal)}" r="4" />`);
+        out.push(`<text class="label-compare" x="${xScale(lastIdeal.y) + 8}" y="${yScale(lastIdeal.ideal) + 4}">全數再投資：${Math.round(lastIdeal.ideal).toLocaleString()}萬</text>`);
+      }
+
+      // Orange Story line (Prof. Hsieh actual)
+      var storyPath = sliced.map(function (d, idx) {
+        return (idx === 0 ? 'M' : 'L') + xScale(d.y).toFixed(1) + ' ' + yScale(d.actual).toFixed(1);
+      }).join(' ');
+      out.push(`<path class="series-story" d="${storyPath}" />`);
+
+      var lastStory = sliced[sliced.length - 1];
+      out.push(`<circle class="series-story-end" cx="${xScale(lastStory.y)}" cy="${yScale(lastStory.actual)}" r="5" />`);
+      out.push(`<text class="label-story" x="${xScale(lastStory.y) + 8}" y="${yScale(lastStory.actual) + 4}">謝教授實際：${Math.round(lastStory.actual).toLocaleString()}萬</text>`);
+
+      // Milestone 2010 annotation in All view
+      if (currentHsiehPhase === 'all') {
+        var p10 = hsiehData[10];
+        var mx = xScale(10);
+        var my = yScale(p10.actual);
+        out.push(`<circle cx="${mx}" cy="${my}" r="4" fill="var(--background)" stroke="var(--data-1)" stroke-width="2" />`);
+        out.push(`<line class="anno-line" x1="${mx}" y1="${my - 6}" x2="${mx - 20}" y2="${my - 36}" />`);
+        out.push(`<text class="anno-text" x="${mx - 24}" y="${my - 42}" text-anchor="end">2010年（55歲）2,000萬（4×）</text>`);
+        out.push(`<text class="anno-text" x="${mx - 24}" y="${my - 26}" text-anchor="end" fill="var(--on-surface-variant)">轉入退休期：不再全數股利再投資</text>`);
+      }
+
+      // Start label
+      var firstPt = sliced[0];
+      out.push(`<circle cx="${xScale(firstPt.y)}" cy="${yScale(firstPt.actual)}" r="3.5" fill="var(--on-surface)" />`);
+      out.push(`<text class="anno-text" x="${xScale(firstPt.y) + 8}" y="${yScale(firstPt.actual) - 10}">${firstPt.year}年：${Math.round(firstPt.actual).toLocaleString()}萬</text>`);
+
+      svg.innerHTML = out.join('');
+    }
+
+    // =========================================================================
+    // 2. FIGURE 2: ASSET COMPARISON BAR CHART
+    // =========================================================================
+    var currentCompareMode = 'cagr';
+
+    var compareItems = [
+      { label: `謝教授前期（2000–2010 推估）`, cagr: 14.87, type: 'story', note: `>14%` },
+      { label: `台股 0050（近 5 年）`, cagr: 13.49, type: 'story', note: `13.49%` },
+      { label: `美股標普 500（近 10 年）`, cagr: 13.00, type: 'compare', note: `~13.0%` },
+      { label: `台股 0050（近 10 年）`, cagr: 12.23, type: 'story', note: `12.23%` },
+      { label: `美股標普 500（近 20 年）`, cagr: 10.00, type: 'compare', note: `~10.0%` },
+      { label: `謝教授退休期（2011–2024 推估）`, cagr: 9.36, type: 'context', note: `~9.4%（部分領息）` },
+      { label: `無槓桿房地產（25年假設翻4倍）`, cagr: 6.00, type: 'context', note: `6.0%（不含房貸槓桿）` }
+    ];
+
+    function setCompareMode(mode) {
+      currentCompareMode = mode;
+      var btnCagr = document.getElementById('btn-cmp-cagr');
+      var btn20y = document.getElementById('btn-cmp-20y');
+      var sub = document.getElementById('compare-chart-sub');
+
+      if (btnCagr) btnCagr.setAttribute('aria-pressed', mode === 'cagr' ? 'true' : 'false');
+      if (btn20y) btn20y.setAttribute('aria-pressed', mode === 'mult20' ? 'true' : 'false');
+      if (sub) {
+        sub.textContent = mode === 'cagr'
+          ? `指標：年化報酬率（%）｜ 橘色為台股實證與 ETF，藍色為美股對照，灰色為退休期與無槓桿房產`
+          : `指標：若以此年化報酬率複利 20 年，原始本金翻倍數（×）｜ 複利時間拉長後差距急遽放大`;
+      }
+      renderCompareChart();
+    }
+
+    function renderCompareChart() {
+      var svg = document.getElementById('compare-chart-svg');
+      if (!svg) return;
+
+      var W = 720, H = 310;
+      var pad = { top: 16, right: 136, bottom: 32, left: 224 };
+      var pw = W - pad.left - pad.right;
+      var ph = H - pad.top - pad.bottom;
+
+      var maxVal = currentCompareMode === 'cagr' ? 16 : 18;
+      var ticks = currentCompareMode === 'cagr' ? [0, 4, 8, 12, 16] : [0, 4, 8, 12, 16];
+
+      function xScale(v) {
+        return pad.left + (v / maxVal) * pw;
+      }
+
+      var out = [];
+
+      // Gridlines
+      for (var t = 0; t < ticks.length; t++) {
+        var tv = ticks[t];
+        var tx = xScale(tv);
+        if (tv === 0) {
+          out.push(`<line class="baseline" x1="${tx}" y1="${pad.top}" x2="${tx}" y2="${pad.top + ph}" />`);
+        } else {
+          out.push(`<line class="gridline" x1="${tx}" y1="${pad.top}" x2="${tx}" y2="${pad.top + ph}" />`);
+        }
+        var unit = currentCompareMode === 'cagr' ? '%' : '×';
+        out.push(`<text class="axis-tick" x="${tx}" y="${pad.top + ph + 20}" text-anchor="middle">${tv}${unit}</text>`);
+      }
+
+      var rowH = ph / compareItems.length;
+      var barH = 18;
+
+      for (var i = 0; i < compareItems.length; i++) {
+        var item = compareItems[i];
+        var val = currentCompareMode === 'cagr'
+          ? item.cagr
+          : Math.pow(1 + item.cagr / 100, 20);
+        var cy = pad.top + i * rowH + rowH / 2;
+
+        // Track
+        out.push(`<rect x="${pad.left}" y="${cy - barH / 2}" width="${pw}" height="${barH}" fill="var(--surface-container-low)" />`);
+
+        // Bar
+        var fillCol = item.type === 'story'
+          ? 'var(--data-1)'
+          : (item.type === 'compare' ? 'var(--data-2)' : 'var(--data-context)');
+        var textCol = item.type === 'story'
+          ? 'var(--tertiary)'
+          : (item.type === 'compare' ? 'var(--secondary)' : 'var(--on-surface-variant)');
+
+        var bw = Math.max(2, xScale(val) - pad.left);
+        out.push(`<rect x="${pad.left}" y="${cy - barH / 2}" width="${bw.toFixed(1)}" height="${barH}" fill="${fillCol}" />`);
+
+        // Label left
+        out.push(`<text x="${pad.left - 12}" y="${cy + 4}" text-anchor="end" font-family="var(--font-headline)" font-size="13" font-weight="${item.type === 'story' ? '700' : '500'}" fill="var(--on-surface)">${item.label}</text>`);
+
+        // Value label right of bar
+        var valText = currentCompareMode === 'cagr'
+          ? item.note
+          : `${val.toFixed(1)}×（20年）`;
+        out.push(`<text x="${pad.left + bw + 8}" y="${cy + 4}" font-family="var(--font-label)" font-size="12" font-weight="500" fill="${textCol}">${valText}</text>`);
+      }
+
+      svg.innerHTML = out.join('');
+    }
+
+    // =========================================================================
+    // 3. INTERACTIVE SIMULATOR (SECTION 4)
+    // =========================================================================
+    var simState = {
+      init: 62.5,
+      annual: 62.5,
+      rate: 14.9,
+      years: 24,
+      reinvest: 0,
+      shock: 0
+    };
+
+    var simPresets = {
+      hsieh:   { init: 62.5, annual: 62.5, rate: 14.9, years: 24, reinvest: 0,   shock: 0 },
+      etf0050: { init: 36,   annual: 36,   rate: 12.23, years: 24, reinvest: 100, shock: 0 },
+      small:   { init: 50,   annual: 0,    rate: 12.0, years: 26, reinvest: 100, shock: 0 },
+      shock:   { init: 50,   annual: 40,   rate: 12.23, years: 24, reinvest: 100, shock: 250 }
+    };
+
+    function loadSimPreset(key) {
+      var p = simPresets[key];
+      if (!p) return;
+      simState.init = p.init;
+      simState.annual = p.annual;
+      simState.rate = p.rate;
+      simState.years = p.years;
+      simState.reinvest = p.reinvest;
+      simState.shock = p.shock;
+
+      var keys = ['init', 'annual', 'rate', 'years', 'reinvest', 'shock'];
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var rEl = document.getElementById('range-' + k);
+        var nEl = document.getElementById('num-' + k);
+        if (rEl) rEl.value = simState[k];
+        if (nEl) nEl.value = simState[k];
+      }
+
+      var presetBtns = { hsieh: 'preset-hsieh', etf0050: 'preset-0050', small: 'preset-small', shock: 'preset-shock' };
+      for (var pk in presetBtns) {
+        if (Object.prototype.hasOwnProperty.call(presetBtns, pk)) {
+          var btn = document.getElementById(presetBtns[pk]);
+          if (btn) btn.setAttribute('aria-pressed', pk === key ? 'true' : 'false');
+        }
+      }
+
+      updateSimulator();
+    }
+
+    function clearActivePreset() {
+      var ids = ['preset-hsieh', 'preset-0050', 'preset-small', 'preset-shock'];
+      for (var i = 0; i < ids.length; i++) {
+        var el = document.getElementById(ids[i]);
+        if (el) el.setAttribute('aria-pressed', 'false');
+      }
+    }
+
+    function syncSimFromSlider(field, val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) return;
+      simState[field] = num;
+      var nEl = document.getElementById('num-' + field);
+      if (nEl) nEl.value = num;
+      clearActivePreset();
+      updateSimulator();
+    }
+
+    function syncSimFromNumber(field, val) {
+      var num = parseFloat(val);
+      if (isNaN(num)) return;
+      if (field === 'years') num = Math.max(5, Math.min(40, Math.round(num)));
+      if (field === 'reinvest') num = Math.max(0, Math.min(100, num));
+      if (num < 0) num = 0;
+      simState[field] = num;
+      var rEl = document.getElementById('range-' + field);
+      if (rEl) rEl.value = num;
+      clearActivePreset();
+      updateSimulator();
+    }
+
+    function runSimulation() {
+      var years = Math.max(5, Math.round(simState.years));
+      var r = simState.rate / 100;
+      var divYield = Math.min(0.055, r * 0.5); // ~5.5% dividend portion for Taiwan value/ETF
+      var reinvestFrac = simState.reinvest / 100;
+      var benchRate = 0.06;
+
+      var actual = simState.init;
+      var ideal = simState.init;
+      var bench = simState.init;
+      var totalPrincipal = simState.init;
+      var spentDividends = 0;
+
+      var series = [{
+        t: 0,
+        actual: actual,
+        ideal: ideal,
+        bench: bench
+      }];
+
+      for (var t = 1; t <= years; t++) {
+        // Annual contribution during first 7 additional years (years 1..7 -> 8 total installments including year 0)
+        var contrib = (t <= 7) ? simState.annual : 0;
+        totalPrincipal += contrib;
+
+        // Ideal path: 100% reinvested, no shock
+        ideal = (ideal + contrib) * (1 + r);
+
+        // 6% unleveraged property benchmark
+        bench = (bench + contrib) * (1 + benchRate);
+
+        // Actual path
+        var baseActual = actual + contrib;
+        if (t <= 10) {
+          actual = baseActual * (1 + r);
+        } else {
+          var divCash = baseActual * divYield;
+          var spent = divCash * (1 - reinvestFrac);
+          spentDividends += spent;
+          actual = baseActual * (1 + r) - spent;
+        }
+
+        // Life shock at year 10
+        if (t === 10 && simState.shock > 0) {
+          actual = Math.max(0, actual - simState.shock);
+        }
+
+        series.push({
+          t: t,
+          actual: actual,
+          ideal: ideal,
+          bench: bench
+        });
+      }
+
+      return {
+        series: series,
+        endActual: actual,
+        endIdeal: ideal,
+        endBench: bench,
+        totalPrincipal: totalPrincipal,
+        spentDividends: spentDividends
+      };
+    }
+
+    function updateSimulator() {
+      var res = runSimulation();
+      renderSimChart(res.series);
+
+      var endLabel = document.getElementById('sim-stat-end-label');
+      var endVal = document.getElementById('sim-stat-end');
+      var multEl = document.getElementById('sim-stat-mult');
+      var prinEl = document.getElementById('sim-stat-principal');
+      var cashEl = document.getElementById('sim-stat-cash');
+      var idealEl = document.getElementById('sim-stat-ideal');
+      var gapEl = document.getElementById('sim-stat-gap');
+      var diagEl = document.getElementById('sim-diagnostic');
+
+      var mult = res.totalPrincipal > 0 ? (res.endActual / res.totalPrincipal) : 0;
+      var gap = Math.max(0, res.endIdeal - res.endActual);
+
+      if (endLabel) endLabel.textContent = `第 ${Math.round(simState.years)} 年期末總資產`;
+      if (endVal) endVal.textContent = `${Math.round(res.endActual).toLocaleString()} 萬`;
+      if (multEl) multEl.textContent = `累計投入本金翻 ${mult.toFixed(1)}×`;
+      if (prinEl) prinEl.textContent = `${Math.round(res.totalPrincipal).toLocaleString()} 萬`;
+      if (cashEl) cashEl.textContent = `第 11 年後另已花用股利：${Math.round(res.spentDividends).toLocaleString()} 萬`;
+      if (idealEl) idealEl.textContent = `${Math.round(res.endIdeal).toLocaleString()} 萬`;
+      if (gapEl) gapEl.textContent = gap > 1
+        ? `因提領或未全再投資少滾：-${Math.round(gap).toLocaleString()} 萬`
+        : `零提領且 100% 股利再投資`;
+
+      if (diagEl) {
+        var msg = '';
+        if (res.totalPrincipal < 100) {
+          msg = `<strong>本金門檻提醒：</strong>目前累計投入僅 ${Math.round(res.totalPrincipal).toLocaleString()} 萬。即使複利翻了 ${mult.toFixed(1)} 倍，期末資產仍只有 ${Math.round(res.endActual).toLocaleString()} 萬——正如文中所言，投資前必須先靠儲蓄擴大原始本金。`;
+        } else if (simState.shock > 0 && gap > res.endActual * 0.25) {
+          msg = `<strong>中途提領的複利斷層：</strong>第 10 年被迫提領 ${simState.shock} 萬元，不只當下少了這筆錢，更讓它在後續 ${Math.max(0, simState.years - 10)} 年失去複利機會，導致終值與理想路徑拉開高達 ${Math.round(gap).toLocaleString()} 萬元的差距。`;
+        } else if (simState.reinvest < 100) {
+          msg = `<strong>現金流與複利的平衡：</strong>你設定在第 11 年起保留 ${simState.reinvest}% 股利再投資，期間雖因此少滾了 ${Math.round(gap).toLocaleString()} 萬元終值，但已累積領出 ${Math.round(res.spentDividends).toLocaleString()} 萬元股利改善生活品質——這正是退休階段既能領息、資產仍持續成長的理想狀態。`;
+        } else {
+          msg = `<strong>完整複利飛輪運轉中：</strong>累計投入 ${Math.round(res.totalPrincipal).toLocaleString()} 萬元且 ${simState.years} 年未曾中斷，最終累積至 ${Math.round(res.endActual).toLocaleString()} 萬元（${mult.toFixed(1)}×），遠高於同期 6% 無槓桿基準的 ${Math.round(res.endBench).toLocaleString()} 萬元。`;
+        }
+        diagEl.innerHTML = msg;
+      }
+    }
+
+    function renderSimChart(series) {
+      var svg = document.getElementById('sim-chart-svg');
+      if (!svg || !series || series.length === 0) return;
+
+      var W = 680, H = 330;
+      var pad = { top: 24, right: 124, bottom: 38, left: 62 };
+      var pw = W - pad.left - pad.right;
+      var ph = H - pad.top - pad.bottom;
+
+      var maxVal = 100;
+      for (var i = 0; i < series.length; i++) {
+        if (series[i].ideal > maxVal) maxVal = series[i].ideal;
+        if (series[i].actual > maxVal) maxVal = series[i].actual;
+        if (series[i].bench > maxVal) maxVal = series[i].bench;
+      }
+      maxVal = Math.ceil((maxVal * 1.1) / 100) * 100;
+      var maxT = series[series.length - 1].t;
+
+      function xScale(t) {
+        return pad.left + (t / maxT) * pw;
+      }
+      function yScale(v) {
+        return pad.top + ph - (v / maxVal) * ph;
+      }
+
+      var out = [];
+
+      // 4 clean gridlines
+      for (var g = 0; g <= 4; g++) {
+        var gv = (maxVal / 4) * g;
+        var gy = yScale(gv);
+        if (g === 0) {
+          out.push(`<line class="baseline" x1="${pad.left}" y1="${gy}" x2="${W - pad.right}" y2="${gy}" />`);
+        } else {
+          out.push(`<line class="gridline" x1="${pad.left}" y1="${gy}" x2="${W - pad.right}" y2="${gy}" />`);
+        }
+        out.push(`<text class="axis-tick" x="${pad.left - 8}" y="${gy + 4}" text-anchor="end">${Math.round(gv).toLocaleString()}萬</text>`);
+      }
+
+      // X ticks
+      var step = maxT <= 15 ? 3 : 5;
+      for (var t = 0; t <= maxT; t += step) {
+        var tx = xScale(t);
+        out.push(`<text class="axis-tick" x="${tx}" y="${pad.top + ph + 20}" text-anchor="middle">第${t}年</text>`);
+      }
+      if (maxT % step !== 0) {
+        out.push(`<text class="axis-tick" x="${xScale(maxT)}" y="${pad.top + ph + 20}" text-anchor="middle">第${maxT}年</text>`);
+      }
+
+      // 1. Gray 6% benchmark
+      var benchPath = series.map(function (d, idx) {
+        return (idx === 0 ? 'M' : 'L') + xScale(d.t).toFixed(1) + ' ' + yScale(d.bench).toFixed(1);
+      }).join(' ');
+      out.push(`<path class="series-context" d="${benchPath}" />`);
+
+      // 2. Blue ideal path
+      var idealPath = series.map(function (d, idx) {
+        return (idx === 0 ? 'M' : 'L') + xScale(d.t).toFixed(1) + ' ' + yScale(d.ideal).toFixed(1);
+      }).join(' ');
+      out.push(`<path class="series-compare" stroke-dasharray="5 4" d="${idealPath}" />`);
+
+      // 3. Orange actual simulated path
+      var actualPath = series.map(function (d, idx) {
+        return (idx === 0 ? 'M' : 'L') + xScale(d.t).toFixed(1) + ' ' + yScale(d.actual).toFixed(1);
+      }).join(' ');
+      out.push(`<path class="series-story" d="${actualPath}" />`);
+
+      var last = series[series.length - 1];
+      out.push(`<circle class="series-compare-end" cx="${xScale(last.t)}" cy="${yScale(last.ideal)}" r="3.5" />`);
+      out.push(`<circle class="series-story-end" cx="${xScale(last.t)}" cy="${yScale(last.actual)}" r="5" />`);
+
+      // Direct labels with collision avoidance
+      var yActual = yScale(last.actual);
+      var yIdeal = yScale(last.ideal);
+      var yBench = yScale(last.bench);
+
+      if (Math.abs(yActual - yIdeal) < 16) {
+        yIdeal = yActual - 16;
+      }
+      if (Math.abs(yBench - yActual) < 16) {
+        yBench = yActual + 18;
+      }
+
+      out.push(`<text class="label-compare" x="${xScale(last.t) + 8}" y="${yIdeal + 4}">理想：${Math.round(last.ideal).toLocaleString()}萬</text>`);
+      out.push(`<text class="label-story" x="${xScale(last.t) + 8}" y="${yActual + 4}">模擬：${Math.round(last.actual).toLocaleString()}萬</text>`);
+      out.push(`<text class="label-context" x="${xScale(last.t) + 8}" y="${yBench + 4}">6%基準：${Math.round(last.bench).toLocaleString()}萬</text>`);
+
+      // Shock marker at t=10
+      if (simState.shock > 0 && maxT >= 10) {
+        var sx = xScale(10);
+        var sy = yScale(series[10].actual);
+        out.push(`<circle cx="${sx}" cy="${sy}" r="4" fill="var(--error)" />`);
+        out.push(`<text x="${sx}" y="${Math.max(pad.top + 12, sy - 10)}" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--error)">提領 -${simState.shock}萬</text>`);
+      }
+
+      svg.innerHTML = out.join('');
+    }
+
+    // =========================================================================
+    // 4. READINESS CHECKLIST (SECTION 5)
+    // =========================================================================
+    function toggleReadiness(btn) {
+      if (!btn) return;
+      var checked = btn.getAttribute('aria-checked') === 'true';
+      btn.setAttribute('aria-checked', checked ? 'false' : 'true');
+      var box = btn.querySelector('.check-box');
+      if (box) box.textContent = checked ? '' : '✓';
+
+      var all = document.querySelectorAll('#readiness-checklist .check-item');
+      var count = 0;
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].getAttribute('aria-checked') === 'true') count++;
+      }
+      var statusEl = document.getElementById('checklist-status');
+      if (statusEl) {
+        statusEl.textContent = count === 4
+          ? `目前勾選：4 / 4 項先決條件——已具備長期參與台股複利的完整紀律基礎`
+          : `目前勾選：${count} / 4 項先決條件`;
+      }
+    }
+
+    // =========================================================================
+    // 5. SCROLL REVEAL & INIT
+    // =========================================================================
+    function initReveals() {
+      var els = document.querySelectorAll('.reveal-el');
+      if (!('IntersectionObserver' in window)) {
+        for (var i = 0; i < els.length; i++) els[i].classList.add('is-visible');
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            entries[i].target.classList.add('is-visible');
+            observer.unobserve(entries[i].target);
+          }
+        }
+      }, { threshold: 0.1 });
+
+      for (var j = 0; j < els.length; j++) {
+        observer.observe(els[j]);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      renderHsiehChart();
+      updateHsiehStats();
+      renderCompareChart();
+      updateSimulator();
+      initReveals();
+    });
+  </script>
+</body>
+</html>

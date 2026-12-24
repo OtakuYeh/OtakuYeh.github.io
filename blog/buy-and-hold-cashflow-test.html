@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>「長期買進」只是一句口號嗎？——從行為經濟學到現金流現實的兩階段檢驗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: Briefing warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic tokens */
+      --positive: #2b6e52;
+      --positive-bg: #e7f3ed;
+      --warning: #785008;
+      --warning-bg: #f9efd8;
+      --error-bg: #fbeae8;
+      --focus: #1f4e5f;
+
+      /* Fonts (Non-Latin first) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --hairline-rule: 1px solid var(--outline-variant);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: 0em;
+      --label-tracking: 0.04em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.05rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      letter-spacing: var(--heading-tracking);
+    }
+    h1 {
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.22;
+    }
+    h2 {
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    h3 {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.38;
+    }
+    p {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    p:last-child { margin-bottom: 0; }
+    strong { font-weight: 700; color: var(--on-surface); }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      letter-spacing: 0;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--secondary);
+      margin-top: var(--space-md);
+      max-width: 58ch;
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--label-size);
+      padding: 0.18rem 0.55rem;
+      border-radius: var(--rounded);
+    }
+    .tag-chip.petrol {
+      background: var(--surface-container);
+      color: var(--secondary);
+    }
+    .tag-chip.positive {
+      background: var(--positive-bg);
+      color: var(--positive);
+    }
+    .tag-chip.error {
+      background: var(--error-bg);
+      color: var(--error);
+    }
+
+    /* Pull Quote */
+    .pull-quote {
+      border-left: 3px solid var(--secondary);
+      padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+      margin: var(--space-lg) 0;
+      max-width: 60ch;
+    }
+    .pull-quote blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+    .pull-quote figcaption {
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Grids & Layout Rhythm */
+    .takeaway-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+    .takeaway-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .takeaway-card p {
+      font-size: 0.96rem;
+      color: var(--on-surface-variant);
+      line-height: 1.6;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .narrative-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Interactive Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .btn.active, .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.active:hover, .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Section 01: Book Anatomy Interactive Panel */
+    .anatomy-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .anatomy-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-sm);
+    }
+    .anatomy-row {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline-rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .anatomy-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* Section 02: Hidden Capital Matrix */
+    .card-wrapper { container-type: inline-size; }
+    .hypothesis-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .hypothesis-card {
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .hypothesis-card:hover {
+      background: var(--surface-container);
+    }
+    .hypothesis-card.selected {
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 2px var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    /* Section 03: Two-Stage Simulator */
+    .sim-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .sim-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .control-readout {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .range-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 84px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: var(--space-lg);
+    }
+    input[type="number"]:focus, select:focus {
+      border-color: var(--secondary);
+    }
+
+    .sim-outputs {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+      font-weight: 700;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .kpi-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .chart-box {
+      position: relative;
+      min-height: 360px;
+      width: 100%;
+    }
+
+    /* Section 04: Kostolany Matrix */
+    .tier-selector {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .tier-btn {
+      text-align: left;
+      padding: var(--space-md) var(--space-lg);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      background: var(--surface-container-low);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .tier-btn:hover {
+      background: var(--surface-container);
+    }
+    .tier-btn.active {
+      background: var(--surface-container-low);
+      box-shadow: 0 0 0 2px var(--primary);
+      border-color: var(--primary);
+    }
+    .tier-detail-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .tier-detail-actions {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-left: var(--hairline-rule);
+      padding-left: var(--space-lg);
+    }
+
+    /* Section 05: Time vs Money Tradeoff */
+    .tradeoff-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .scale-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Table */
+    .dossier-table-wrap {
+      overflow-x: auto;
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.9375rem;
+    }
+    table.dossier-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      font-weight: 600;
+    }
+    table.dossier-table td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline-rule);
+      vertical-align: top;
+    }
+    table.dossier-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    /* Reveal animation */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .source-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+    }
+
+    /* Container Queries */
+    @container (max-width: 520px) {
+      .tier-detail-panel {
+        grid-template-columns: 1fr;
+      }
+      .tier-detail-actions {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--hairline-rule);
+        padding-top: var(--space-md);
+      }
+    }
+
+    /* Mobile Breakpoint */
+    @media (max-width: 860px) {
+      .narrative-split,
+      .sim-shell,
+      .tier-detail-panel,
+      .tradeoff-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .tier-detail-actions {
+        border-left: 0;
+        padding-left: 0;
+        border-top: var(--hairline-rule);
+        padding-top: var(--space-md);
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-xl);
+      }
+      .figure-card, .aside-box {
+        padding: var(--space-md);
+      }
+      .range-pair {
+        grid-template-columns: minmax(0, 1fr) 74px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-item {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- OPENING DOSSIER HEADER -->
+    <header class="section-block">
+      <div class="dossier-bar">
+        <span class="dossier-pill">投資讀書評析</span>
+        <span class="dossier-meta">原著書評：周冠男《長期買進》 · 評論撰寫：2024 年 9 月 22 日 · 《一個工程師的管理之旅》</span>
+      </div>
+
+      <div>
+        <h1>「長期買進」只是一句口號嗎？</h1>
+        <p class="standfirst">從行為經濟學科普到真實世界的現金流考驗——為什麼「無腦買進大盤 ETF、抱緊 20 年不賣」在理論上無懈可擊，在現實裡卻必須補上一個關鍵前提？</p>
+      </div>
+
+      <div class="takeaway-grid">
+        <article class="figure-card takeaway-card">
+          <div class="btn-row">
+            <span class="index-num">01</span>
+            <span class="tag-chip petrol">書籍定位</span>
+          </div>
+          <h3>是行為經濟學科普，而非純操作手冊</h3>
+          <p>教授本職在研究與理論而非實務操盤。本書前半段把理性與行為經濟學講得比《不當行為》更易入門，後半段則是用學術證據支持個人投資信念。</p>
+        </article>
+
+        <article class="figure-card takeaway-card">
+          <div class="btn-row">
+            <span class="index-num">02</span>
+            <span class="tag-chip">現實斷層</span>
+          </div>
+          <h3>投資高度個人化，不能忽略本金脈絡</h3>
+          <p>不配息、節稅、長期持有 0050 或 SPY，需要每月穩定現金流作後盾。對短期有生存或加薪壓力的人喊長期目標，往往忽略了「生吃都不夠了，還想曬乾」的處境。</p>
+        </article>
+
+        <article class="figure-card takeaway-card">
+          <div class="btn-row">
+            <span class="index-num">03</span>
+            <span class="tag-chip positive">兩階段修正</span>
+          </div>
+          <h3>先求「穩定現金流」，再追求「資產增長」</h3>
+          <p>補上這個必要條件後，一切便說得通：低結餘時期先穩固現金流與本業／副業；當現金流穩定且有餘裕時，再全面切換至無腦長期買進。</p>
+        </article>
+      </div>
+    </header>
+
+    <!-- SECTION 01: BOOK VALUE & PROFESSOR'S HONESTY -->
+    <section class="section-block reveal-item">
+      <div class="dossier-bar">
+        <span class="dossier-pill">01</span>
+        <span class="dossier-meta">購書動機與書籍結構拆解</span>
+      </div>
+      <h2>為什麼平時不買理財書的工程師，會為這本書破戒？</h2>
+
+      <div class="narrative-split">
+        <div>
+          <p>書店架上的投資理財書籍每天推陳出新，但大多數缺乏「重複閱讀」的價值——若看過一次就能抓到重點，從圖書館借閱或在書店現場翻完即可，買回家也只是在書架上終老。</p>
+          <p>這一次作者在誠品破戒買下周冠男教授的《長期買進》，原因不在於「財金系教授一定很會賺錢」。事實上，無論理工科或商管科系，多數教授本來就不擅長該領域的實務操作，因為教授的本職是研究與教學：<strong>「專注力在哪，成就就在哪，覺得這件事奇怪的人才很奇怪。」</strong></p>
+          <p>真正讓人買單的，是周教授的<strong>誠實與切入角度</strong>：他坦承自己擅長研究與理論工具，而非具體交易行為，並巧妙避開弱項，把書寫成一般人都能理解的行為經濟學科普——深入淺出，甚至比自己硬嗑《不當行為》更容易入門。</p>
+        </div>
+
+        <div class="figure-card anatomy-panel">
+          <div class="anatomy-row-head">
+            <h3>書名包裝與實際內容的落差檢視</h3>
+            <div class="btn-row" role="group" aria-label="檢視角度切換">
+              <button type="button" class="btn active" id="btn-anatomy-actual" onclick="setAnatomyMode('actual')">作者拆解的真實結構</button>
+              <button type="button" class="btn" id="btn-anatomy-cover" onclick="setAnatomyMode('cover')">書名與封面的市場包裝</button>
+            </div>
+          </div>
+          <div id="anatomy-content" class="anatomy-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: THE HIDDEN ASSUMPTIONS -->
+    <section class="section-block reveal-item">
+      <div class="dossier-bar">
+        <span class="dossier-pill">02</span>
+        <span class="dossier-meta">理論無懈可擊，為何多數人卻做不到？</span>
+      </div>
+      <h2>「長期買進 0050／SPY 抱緊 20 年」背後的三種隱含條件</h2>
+
+      <p>在書中後半段，周教授主張只投資追蹤大盤指數的原型 ETF（台灣是 0050、美國是 SPY），並指出配發股利會因稅制增加交易與稅負成本，不利資產累積——這點連巴菲特都認同。既然無腦投資大盤這麼好，為什麼大家不照做？書中的回答是：「多數人注重眼前短期的利益，而忽略了長期的利益。」</p>
+      <p>但從工程與管理視角來看，<strong>投資理財是極度個人化的行為</strong>。一位大學教授即使升到特聘教授，年薪未必比科技業工程師高，卻能靠教職養家、同時持續投入幾乎不配息的指數型 ETF 長達二十年不賣股。在這背後，必然存在被書名忽略的「本金與現金流脈絡」。點擊下方卡片，檢視原文提出的兩種關鍵追問：</p>
+
+      <div class="card-wrapper">
+        <div class="hypothesis-grid" role="tablist" aria-label="隱含前提追問切換">
+          <button type="button" class="figure-card hypothesis-card selected" id="hyp-tab-support" onclick="selectHypothesis('support')">
+            <div class="btn-row">
+              <span class="index-num">追問 A</span>
+              <span class="tag-chip petrol">教授背景推論</span>
+            </div>
+            <h3>支撐 20 年不賣股的三種現實可能</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant);">若月薪高且穩定但仍須養家，如何能長期忍受不賣股、不依賴股息？</p>
+          </button>
+
+          <button type="button" class="figure-card hypothesis-card" id="hyp-tab-origin" onclick="selectHypothesis('origin')">
+            <div class="btn-row">
+              <span class="index-num">追問 B</span>
+              <span class="tag-chip">本金脈絡盤點</span>
+            </div>
+            <h3>閱讀理財書前必問：本金從何而來？</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant);">財富累積絕非一步到位，作者是靠什麼走到今天這套策略？</p>
+          </button>
+
+          <button type="button" class="figure-card hypothesis-card" id="hyp-tab-motives" onclick="selectHypothesis('motives')">
+            <div class="btn-row">
+              <span class="index-num">追問 C</span>
+              <span class="tag-chip positive">族群動機分化</span>
+            </div>
+            <h3>為「20 年後退休」還是為「現在加薪」？</h3>
+            <p style="font-size: 0.92rem; color: var(--on-surface-variant);">為何高股息 ETF 總是被罵不理性，卻依然有龐大真實需求？</p>
+          </button>
+        </div>
+
+        <div id="hypothesis-detail" class="aside-box" style="margin-top: var(--space-md);"></div>
+      </div>
+
+      <figure class="pull-quote">
+        <blockquote>「對於短期內有『生存危機』的人，要求他們有『長期目標』是不切實際的，古話說的好：『生吃都不夠了，還想曬乾！』」</blockquote>
+        <figcaption>—— 摘自《一個工程師的管理之旅》評《長期買進》</figcaption>
+      </figure>
+    </section>
+
+    <!-- SECTION 03: INTERACTIVE TWO-STAGE SIMULATOR -->
+    <section class="section-block reveal-item">
+      <div class="dossier-bar">
+        <span class="dossier-pill">03</span>
+        <span class="dossier-meta">互動推演模型 · 先求穩定現金流，再追求資產增長</span>
+      </div>
+      <h2>兩階段投資模擬器：你的現金流，決定你幾歲能開始「長期買進」</h2>
+      <p>作者在書評中提出一個極具實務價值的修正：只要把周教授的建議加上一個<strong>「必要條件」</strong>即可——不管透過本業、副業或投資，<strong>先求得「穩定的現金流」且有餘裕後，再全面切換至追蹤大盤指數的無腦複利</strong>。選擇下方四種典型角色，或微調你的月收與支出結構，觀察「純大盤複利」、「高股息現金流」與「兩階段切換」在 20 年間的資產與現金流消長。</p>
+
+      <div class="btn-row" role="group" aria-label="預設角色情境">
+        <button type="button" class="btn active" id="preset-two-stage" onclick="applyPreset('twoStage')">作者模型：兩階段切換（先穩現金流後轉 0050）</button>
+        <button type="button" class="btn" id="preset-engineer" onclick="applyPreset('engineer')">高結餘族：半導體工程師／醫師</button>
+        <button type="button" class="btn" id="preset-stable" onclick="applyPreset('stable')">穩定薪資族：軍公教（控管支出）</button>
+        <button type="button" class="btn" id="preset-tight" onclick="applyPreset('tight')">低結餘族：本業停滯急需加薪</button>
+      </div>
+
+      <div class="sim-shell">
+        <!-- Inputs Panel -->
+        <aside class="figure-card sim-controls" aria-label="模擬參數控制">
+          <div class="btn-row" style="justify-content: space-between;">
+            <h3>個人現金流參數</h3>
+            <span class="tag-chip">情境試算</span>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="slider-income" class="control-label">每月本業與副業總收入（萬元）</label>
+              <span class="control-readout" id="readout-income">8.5 萬</span>
+            </div>
+            <div class="range-pair">
+              <input type="range" id="slider-income" min="3" max="25" step="0.5" value="8.5" oninput="syncIncomeFromSlider(this.value)">
+              <input type="number" id="input-income" min="3" max="25" step="0.5" value="8.5" aria-label="每月總收入數值（萬元）" oninput="syncIncomeFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="slider-expense" class="control-label">每月生活、養家與體驗支出（萬元）</label>
+              <span class="control-readout" id="readout-expense">5.5 萬</span>
+            </div>
+            <div class="range-pair">
+              <input type="range" id="slider-expense" min="2" max="20" step="0.5" value="5.5" oninput="syncExpenseFromSlider(this.value)">
+              <input type="number" id="input-expense" min="2" max="20" step="0.5" value="5.5" aria-label="每月支出數值（萬元）" oninput="syncExpenseFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label for="select-switch-year" class="control-label">兩階段策略：何時切換至「純資產增長（0050／SPY）」？</label>
+            <select id="select-switch-year" onchange="updateSimulation()">
+              <option value="1">第 1 年立即切換（本業結餘充沛，跳過現金流階段）</option>
+              <option value="6" selected>第 6 年切換（先存 5 年配息現金流安全墊）</option>
+              <option value="10">第 10 年切換（先穩固近十年生活與投資底氣）</option>
+              <option value="21">全程不切換（純以高股息現金流為主）</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="slider-return" class="control-label">大盤原型 ETF 假設年化總報酬（%）</label>
+              <span class="control-readout" id="readout-return">7.5%</span>
+            </div>
+            <div class="range-pair">
+              <input type="range" id="slider-return" min="4" max="11" step="0.5" value="7.5" oninput="syncReturnFromSlider(this.value)">
+              <input type="number" id="input-return" min="4" max="11" step="0.5" value="7.5" aria-label="假設年化總報酬（%）" oninput="syncReturnFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div style="border-top: var(--hairline-rule); padding-top: var(--space-sm); font-size: 0.82rem; color: var(--on-surface-variant); line-height: 1.55;">
+            模型假設註記：此為依原文邏輯建構之概念試算（非歷史績效保證）。原型大盤 ETF 假設幾乎不配息、少稅負磨耗；高股息現金流階段假設每年配息約 5.5%，且受股利稅負與再投入摩擦影響，總複利年化略低於大盤 1.8 個百分點。
+          </div>
+        </aside>
+
+        <!-- Outputs Panel -->
+        <div class="sim-outputs">
+          <div class="kpi-row">
+            <div class="figure-card kpi-tile">
+              <span class="kpi-label">每月本業自由結餘</span>
+              <span class="kpi-value" id="kpi-surplus">3.0 萬</span>
+              <span class="kpi-sub" id="kpi-surplus-badge">結餘率 35.3% · 具投資餘裕</span>
+            </div>
+            <div class="figure-card kpi-tile">
+              <span class="kpi-label">第 5 年兩階段被動年領股息</span>
+              <span class="kpi-value" id="kpi-year5-div">11.4 萬</span>
+              <span class="kpi-sub" id="kpi-year5-sub">本業停滯時的生活緩衝</span>
+            </div>
+            <div class="figure-card kpi-tile">
+              <span class="kpi-label">第 20 年末資產對比（兩階段 vs 純 0050）</span>
+              <span class="kpi-value" id="kpi-year20-asset">1,492 萬</span>
+              <span class="kpi-sub" id="kpi-year20-delta">純大盤 1,620 萬 · 差額為安全墊成本</span>
+            </div>
+          </div>
+
+          <div class="figure-card">
+            <div class="btn-row" style="justify-content: space-between; margin-bottom: var(--space-md);">
+              <div>
+                <h3 id="chart-heading">20 年累積資產軌跡（萬元）</h3>
+                <p style="font-size: 0.85rem; color: var(--on-surface-variant); margin: 0;">比較「純原型 ETF（周教授路線）」、「兩階段切換（作者路線）」與「純高股息現金流」</p>
+              </div>
+              <div class="btn-row" role="group" aria-label="圖表指標切換">
+                <button type="button" class="btn active" id="chart-mode-assets" onclick="setChartMode('assets')">累積總資產</button>
+                <button type="button" class="btn" id="chart-mode-cashflow" onclick="setChartMode('cashflow')">年領現金流</button>
+              </div>
+            </div>
+            <div class="chart-box">
+              <canvas id="simChart"></canvas>
+            </div>
+          </div>
+
+          <div id="sim-diagnosis" class="aside-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: KOSTOLANY TIERS -->
+    <section class="section-block reveal-item">
+      <div class="dossier-bar">
+        <span class="dossier-pill">04</span>
+        <span class="dossier-meta">科斯托蘭尼的資本位階法則</span>
+      </div>
+      <h2>為什麼連「能不能投機」這件事，不同資產族群的答案都完全相反？</h2>
+      <p>許多理財書往往假設所有讀者的起點相同，但科斯托蘭尼（André Kostolany）一句名言精準點破了不同族群的策略鴻溝：<strong>「有錢的人可以投機，錢少的人不可以投機，根本沒錢的人必須投機。」</strong>點選下方三個位階，看這個判斷如何與周教授及工程師作者的觀察互相印證：</p>
+
+      <div class="card-wrapper">
+        <div class="tier-selector" role="tablist" aria-label="科斯托蘭尼三種資本位階">
+          <button type="button" class="tier-btn active" id="tier-btn-none" onclick="selectTier('none')">
+            <span class="index-num">位階 01</span>
+            <h3>根本沒錢的人</h3>
+            <span class="tag-chip error">必須投機 / 尋求破局</span>
+          </button>
+          <button type="button" class="tier-btn" id="tier-btn-little" onclick="selectTier('little')">
+            <span class="index-num">位階 02</span>
+            <h3>錢少的人</h3>
+            <span class="tag-chip">不可以投機 / 先守現金流</span>
+          </button>
+          <button type="button" class="tier-btn" id="tier-btn-rich" onclick="selectTier('rich')">
+            <span class="index-num">位階 03</span>
+            <h3>有錢／高現金流的人</h3>
+            <span class="tag-chip positive">可以投機 / 亦適合無腦長抱</span>
+          </button>
+        </div>
+
+        <div id="tier-detail" class="figure-card tier-detail-panel" style="margin-top: var(--space-md);"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: TIME VS EXPERIENCE & HIDDEN COSTS -->
+    <section class="section-block reveal-item">
+      <div class="dossier-bar">
+        <span class="dossier-pill">05</span>
+        <span class="dossier-meta">跨期權衡與隱藏代價</span>
+      </div>
+      <h2>錢買得回複利，卻買不回二十歲的體驗——但投資自己也有隱藏代價</h2>
+
+      <div class="tradeoff-grid">
+        <div class="figure-card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="btn-row" style="justify-content: space-between;">
+            <h3>當下體驗 vs. 未來保障：跨期平衡模擬</h3>
+            <span class="tag-chip petrol">隨年齡動態調整</span>
+          </div>
+          <p style="font-size: 0.95rem; color: var(--on-surface-variant);">財富的定義可以是「資產價值」，也可以是「無價的體驗」。試著左右滑動你的生命重心分配，觀察作者指出的兩個極端陷阱：</p>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label for="slider-balance" class="control-label">生命資源傾斜度（當下體驗 ⇄ 未來資產）</label>
+              <span class="control-readout" id="readout-balance">均衡協調 50 / 50</span>
+            </div>
+            <input type="range" id="slider-balance" min="10" max="90" step="5" value="50" oninput="updateLifeBalance(this.value)">
+          </div>
+
+          <!-- Bespoke SVG Balance Diagram -->
+          <svg class="scale-svg" viewBox="0 0 460 68" role="img" aria-label="當下體驗與未來資產跨期天平圖">
+            <rect x="20" y="18" width="420" height="8" rx="2" fill="var(--surface-container-high)"/>
+            <rect id="svg-bar-exp" x="20" y="18" width="210" height="8" rx="2" fill="var(--data-2)"/>
+            <rect id="svg-bar-fut" x="230" y="18" width="210" height="8" rx="2" fill="var(--data-1)"/>
+            <circle id="svg-knob" cx="230" cy="22" r="9" fill="var(--on-surface)" stroke="var(--surface-container-low)" stroke-width="2"/>
+            <text x="20" y="52" font-size="12" font-weight="600" fill="var(--tertiary)" font-family="var(--font-body)">當下體驗與回憶（20歲）</text>
+            <text x="440" y="52" text-anchor="end" font-size="12" font-weight="600" fill="var(--secondary)" font-family="var(--font-body)">未來資產與退休安全網</text>
+          </svg>
+
+          <div id="balance-diagnosis" class="aside-box" style="margin-top: auto;">
+            <h4 id="balance-title" style="font-size: 1rem; margin-bottom: var(--space-xs);">動態協調區：先理財摸清支出結構，再配置投資</h4>
+            <p id="balance-desc" style="font-size: 0.92rem; color: var(--on-surface-variant); margin: 0;">保留當下必要體驗與回憶，同時將結餘逐步轉入穩定現金流與複利資產。</p>
+          </div>
+        </div>
+
+        <div class="aside-box" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="btn-row">
+            <span class="index-num">隱藏成本</span>
+            <h3>羨慕高薪穩定族群前，先看他們付出的代價</h3>
+          </div>
+          <p>在台灣的薪資結構下，軍公教等穩定族群除了醫師之外，普遍收入並不算極高，若想同時擁有豐富的人生體驗與足夠的現金流投資，難度並不小。</p>
+          <p>即便是經常被拿來當作「專注本業、無腦買大盤」典範的<strong>醫師與大學教授</strong>，他們也不是憑空獲得這份優勢的：</p>
+          <div class="dossier-table-wrap">
+            <table class="dossier-table">
+              <thead>
+                <tr>
+                  <th>高穩定族群</th>
+                  <th>前期投資自己的代價</th>
+                  <th>對投資節奏的影響</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>醫師</strong></td>
+                  <td>醫學系學程長、比多數人晚出社會，且住院醫師階段薪資偏低。</td>
+                  <td>前期靠極高工時與專業門檻累積實力，後期才進入高現金流結餘期。</td>
+                </tr>
+                <tr>
+                  <td><strong>大學教授</strong></td>
+                  <td>博士訓練與學術發表期漫長，教職初期收入並不高。</td>
+                  <td>須先熬過漫長的學術累積，後續才能享有高穩定度現金流。</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-weight: 600; color: var(--secondary);">總結一句話：要透過「投資自己」換取高收入，背後支付的真正貨幣，就是「時間」與「專注力」。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: CONCLUSION CHECKLIST -->
+    <section class="section-block reveal-item">
+      <div class="dossier-bar">
+        <span class="dossier-pill">06</span>
+        <span class="dossier-meta">行動檢核與結論</span>
+      </div>
+      <h2>「長期買進」不是空洞口號，但請先做完這三步再上車</h2>
+
+      <div class="takeaway-grid" style="margin-top: 0;">
+        <div class="figure-card takeaway-card">
+          <span class="index-num">STEP 01</span>
+          <h3>先理財，再談投資方式</h3>
+          <p>徹底了解自己的費用支出結構與家庭責任，才能判斷現在該優先補齊「現金流」，還是已經有資格追求「資產總值增長」。</p>
+        </div>
+        <div class="figure-card takeaway-card">
+          <span class="index-num">STEP 02</span>
+          <h3>辨識作者與自己的起點差異</h3>
+          <p>高薪穩定者可直接專注本業＋無腦買進 0050／SPY；若本業加薪無望，死守本業無助於現金流，應思考投資自己、轉移產業、副業或現金流策略。</p>
+        </div>
+        <div class="figure-card takeaway-card">
+          <span class="index-num">STEP 03</span>
+          <h3>現金流穩固後，切換至時間複利</h3>
+          <p>當本業或配息建立的現金流已能安穩支撐生活並仍有餘裕時，就大膽套用周教授的長期買進大法，讓資產伴隨時間穩定長大。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER ATTRIBUTION -->
+    <footer class="source-footer">
+      <p><strong>內容出處說明：</strong>本互動專題改編與視覺化自《一個工程師的管理之旅》部落格文章〈我的投資筆記 (十六) 「長期買進」只是一句口號嗎？〉（2024 年 9 月 22 日發表），評論周冠男教授著作《長期買進》，並引述安德烈·科斯托蘭尼（André Kostolany）與理查·塞勒《不當行為》之脈絡。</p>
+      <p>第 03 節之二十年現金流與資產推演為依文章邏輯建構之互動概念模型，旨在呈現不同現金流起點對投資策略選擇的影響，不構成個別投資建議或真實報酬保證。</p>
+    </footer>
+
+  </main>
+
+  <script>
+    // Safe Data Strings using backticks
+    const anatomyData = {
+      actual: [
+        {
+          title: `前半段：理性與行為經濟學科普`,
+          badge: `教授最強項`,
+          badgeClass: `positive`,
+          desc: `深入淺出介紹與投資相關的經濟學理論，比一般讀者自己硬嗑《不當行為》等行為經濟學專書更容易入門，具有重複閱讀的價值。`
+        },
+        {
+          title: `後半段：個人投資策略與學術佐證`,
+          badge: `理論合理但偏主觀`,
+          badgeClass: `petrol`,
+          desc: `主張只買追蹤大盤的原型 ETF（0050／SPY）、反對配息以免稅負侵蝕資產，並引用學術研究支持；但套用到不同所得與家庭背景的個人身上時，存在許多現實問號。`
+        },
+        {
+          title: `作者的自覺與誠實`,
+          badge: `難得一見`,
+          badgeClass: ``,
+          desc: `周教授坦承自己擅長研究與理論工具而非具體「交易行為」，巧妙避開弱項，從科普角度立論——專注力在哪，成就就在哪。`
+        }
+      ],
+      cover: [
+        {
+          title: `書名：《長期買進》的直覺聯想`,
+          badge: `偏實務操作感`,
+          badgeClass: ``,
+          desc: `書名與封面設計容易讓讀者以為這是一本教你具體買賣時機、資金配置的「投資理財工具書」。`
+        },
+        {
+          title: `閱讀預期落差`,
+          badge: `非傳統操盤秘笈`,
+          badgeClass: `petrol`,
+          desc: `若抱著尋找「明牌」或「短線進出場心法」的心態翻開，會發現內容更接近學術研究與經濟學理的梳理。`
+        },
+        {
+          title: `為何依然值得買單收藏？`,
+          badge: `可重複閱讀`,
+          badgeClass: `positive`,
+          desc: `很少有學術表現如此亮眼的現任財金教授出來寫科普理財書；當成建立底層投資邏輯的知識架構書來讀，價值極高。`
+        }
+      ]
+    };
+
+    const hypothesisData = {
+      support: {
+        title: `為什麼一位教授能靠薪水養家，又忍受「不配息大盤 ETF」長抱 20 年不賣？`,
+        points: [
+          { label: `推測 01`, text: `另一半（老婆）的收入非常豐厚，大幅分擔了家庭開銷與現金流壓力。` },
+          { label: `推測 02`, text: `原生家庭本來就具備厚實的資產基礎，無須從零累積第一桶金或擔心緊急預備金。` },
+          { label: `推測 03`, text: `除了大學教職本薪之外，還有其他穩定的業外收入來源（例如演講、顧問、版稅或其他資產現金流）。` }
+        ],
+        note: `作者提醒：教授雖然算月收入高且穩定的族群，但初期收入並不高，即使升上特聘教授，年薪也不比科技業工程師。若沒有上述背景條件支撐，一般人很難單靠單一薪水毫無波動地長抱二十年。`
+      },
+      origin: {
+        title: `看到任何理財書的策略前，先追問作者「本金」是如何一步一步來的`,
+        points: [
+          { label: `疑問 01`, text: `是因為本業非常賺錢，所以每年自然存下大量本金，直接複利滾動嗎？` },
+          { label: `疑問 02`, text: `還是一開始曾靠高風險「投機」賺到第一桶金後，才轉型成穩健的長期投資？` },
+          { label: `疑問 03`, text: `又或是自己存了三十萬，但家裡給了兩千萬？或是中途經歷過多次策略轉變？` }
+        ],
+        note: `人的「財富累積」有其脈絡可循，絕不是一步變成今天的模樣。忽略本金來源與策略轉折，只複製最終結果，很容易在半途陣亡。`
+      },
+      motives: {
+        title: `兩種截然不同的財務處境：為什麼有人想節稅複利，有人卻渴望高股息？`,
+        points: [
+          { label: `高現金流族`, text: `半導體工程師、醫師、包租公等族群，每月現金結餘本來就多，不需靠股利過生活，自然會從「節稅」與「資產最大化」選擇原型指數 ETF。` },
+          { label: `現金吃緊族`, text: `本業薪水不高且長期加薪無望的人，投資並非為了 20 年後的退休金，而是渴望透過配息「幫現在的自己加薪」，優先改善眼前的現金流。` },
+          { label: `現實物理限制`, text: `對短期內有生存壓力的人要求設立 20 年長期目標並不切實際——「生吃都不夠了，還想曬乾！」` }
+        ],
+        note: `理解目標客群的差異後，就知道為什麼對高薪族群該「專注本業＋無腦長抱」，但對低薪停滯族而言，高股息或尋求現金流突破才是迫切解方。`
+      }
+    };
+
+    const tierData = {
+      none: {
+        quote: `「根本沒錢的人必須投機。」`,
+        who: `本業收入低、幾乎無每月結餘，且在原產業長期加薪無望的族群`,
+        diagnosis: `專注本業可能也無助於現金流增長。若只靠微薄結餘去買大盤指數 ETF 等 20 年，往往遠水救不了近火，甚至經不起一次生活意外。`,
+        actions: [
+          `重新檢視「投資自己」的力道是否不足，或是否選錯了產業賽道。`,
+          `思考透過發展副業、轉換跑道，或高風險承擔的投資／投機尋找破局機會（但須清楚代價是時間、專注力與本金波動風險）。`,
+          `現階段的首要任務不是「節稅複利」，而是創造足以維持生活與投資的現金流來源。`
+        ]
+      },
+      little: {
+        quote: `「錢少的人不可以投機。」`,
+        who: `剛起步的中產或穩定上班族，有一點本金但承受不起歸零重來`,
+        diagnosis: `好不容易靠控制消費存下一筆小錢，若拿去盲目投機，一旦虧損便會打回「生存危機」原形；但若現金流還不夠穩，全壓不配息的資產也容易在景氣逆風或本業停滯時被迫賣在低點。`,
+        actions: [
+          `先徹底理財，摸清自己的費用支出結構與家庭固定開銷。`,
+          `可如作者自身的初期做法：先以「穩定的現金流」配置為主，確保本業停滯或不穩定時仍能安穩生活。`,
+          `等現金流安全墊建立完畢且每月仍有餘裕，再切換進入長期買進大盤的軌道。`
+        ]
+      },
+      rich: {
+        quote: `「有錢的人可以投機。」`,
+        who: `半導體工程師、醫師、包租公或現金流高度穩定的族群`,
+        diagnosis: `每月現金結餘充沛，生活安全無虞，不僅具備承擔額外風險的本錢（可以投機），更是最適合直接套用周教授「無腦買進 0050／SPY、長期抱緊不賣」的黃金族群。`,
+        actions: [
+          `因為不缺當下生活費，可以直接跳過用投資建立現金流的階段。`,
+          `將時間與專注力留在高回報的本業上，把多餘資金自動化投入追蹤大盤的原型 ETF。`,
+          `從「節稅」與「減少交易成本」的角度最大化資產長期複利速度。`
+        ]
+      }
+    };
+
+    // State
+    let simChart = null;
+    let currentChartMode = 'assets';
+    let lastSimData = null;
+
+    // 1. Anatomy Mode Switcher
+    function setAnatomyMode(mode) {
+      const container = document.getElementById('anatomy-content');
+      const btnActual = document.getElementById('btn-anatomy-actual');
+      const btnCover = document.getElementById('btn-anatomy-cover');
+      if (!container) return;
+
+      if (btnActual) btnActual.classList.toggle('active', mode === 'actual');
+      if (btnCover) btnCover.classList.toggle('active', mode === 'cover');
+
+      const items = anatomyData[mode] || anatomyData.actual;
+      container.innerHTML = items.map(function(item) {
+        return `
+          <div class="anatomy-row">
+            <div class="anatomy-row-head">
+              <strong>${item.title}</strong>
+              <span class="tag-chip ${item.badgeClass}">${item.badge}</span>
+            </div>
+            <p style="font-size: 0.93rem; color: var(--on-surface-variant); margin: 0;">${item.desc}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // 2. Hypothesis Selector
+    function selectHypothesis(key) {
+      const keys = ['support', 'origin', 'motives'];
+      keys.forEach(function(k) {
+        const tab = document.getElementById('hyp-tab-' + k);
+        if (tab) tab.classList.toggle('selected', k === key);
+      });
+
+      const detailEl = document.getElementById('hypothesis-detail');
+      const data = hypothesisData[key];
+      if (!detailEl || !data) return;
+
+      const listHtml = data.points.map(function(pt) {
+        return `
+          <div style="display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: var(--space-sm); align-items: baseline;">
+            <span class="index-num">${pt.label}</span>
+            <span>${pt.text}</span>
+          </div>
+        `;
+      }).join('');
+
+      detailEl.innerHTML = `
+        <h3 style="margin-bottom: var(--space-md);">${data.title}</h3>
+        <div style="display: flex; flex-direction: column; gap: var(--space-sm); margin-bottom: var(--space-md);">
+          ${listHtml}
+        </div>
+        <p style="font-size: 0.94rem; color: var(--on-surface-variant); border-top: var(--hairline-rule); padding-top: var(--space-sm); margin: 0;">${data.note}</p>
+      `;
+    }
+
+    // 3. Two-Stage Simulator
+    function applyPreset(presetKey) {
+      const presets = {
+        twoStage: { income: 8.5, expense: 5.5, switchYear: '6', ret: 7.5 },
+        engineer: { income: 16.0, expense: 6.5, switchYear: '1', ret: 7.5 },
+        stable: { income: 7.0, expense: 4.5, switchYear: '1', ret: 7.0 },
+        tight: { income: 4.2, expense: 3.8, switchYear: '21', ret: 7.5 }
+      };
+      const p = presets[presetKey];
+      if (!p) return;
+
+      const btnMap = {
+        twoStage: 'preset-two-stage',
+        engineer: 'preset-engineer',
+        stable: 'preset-stable',
+        tight: 'preset-tight'
+      };
+      Object.keys(btnMap).forEach(function(k) {
+        const b = document.getElementById(btnMap[k]);
+        if (b) b.classList.toggle('active', k === presetKey);
+      });
+
+      const sInc = document.getElementById('slider-income');
+      const nInc = document.getElementById('input-income');
+      const sExp = document.getElementById('slider-expense');
+      const nExp = document.getElementById('input-expense');
+      const selSw = document.getElementById('select-switch-year');
+      const sRet = document.getElementById('slider-return');
+      const nRet = document.getElementById('input-return');
+
+      if (sInc) sInc.value = p.income;
+      if (nInc) nInc.value = p.income;
+      if (sExp) sExp.value = p.expense;
+      if (nExp) nExp.value = p.expense;
+      if (selSw) selSw.value = p.switchYear;
+      if (sRet) sRet.value = p.ret;
+      if (nRet) nRet.value = p.ret;
+
+      updateSimulation();
+    }
+
+    function clearPresetActive() {
+      ['preset-two-stage', 'preset-engineer', 'preset-stable', 'preset-tight'].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('active');
+      });
+    }
+
+    // Dedicated dual-input handlers (prevent snap-back)
+    function syncIncomeFromSlider(val) {
+      clearPresetActive();
+      const numEl = document.getElementById('input-income');
+      if (numEl) numEl.value = val;
+      updateSimulation();
+    }
+    function syncIncomeFromNumber(val) {
+      clearPresetActive();
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      const clamped = Math.min(25, Math.max(3, num));
+      const sliderEl = document.getElementById('slider-income');
+      if (sliderEl) sliderEl.value = clamped;
+      updateSimulation();
+    }
+
+    function syncExpenseFromSlider(val) {
+      clearPresetActive();
+      const numEl = document.getElementById('input-expense');
+      if (numEl) numEl.value = val;
+      updateSimulation();
+    }
+    function syncExpenseFromNumber(val) {
+      clearPresetActive();
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      const clamped = Math.min(20, Math.max(2, num));
+      const sliderEl = document.getElementById('slider-expense');
+      if (sliderEl) sliderEl.value = clamped;
+      updateSimulation();
+    }
+
+    function syncReturnFromSlider(val) {
+      const numEl = document.getElementById('input-return');
+      if (numEl) numEl.value = val;
+      updateSimulation();
+    }
+    function syncReturnFromNumber(val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
+      const clamped = Math.min(11, Math.max(4, num));
+      const sliderEl = document.getElementById('slider-return');
+      if (sliderEl) sliderEl.value = clamped;
+      updateSimulation();
+    }
+
+    function setChartMode(mode) {
+      currentChartMode = mode;
+      const btnA = document.getElementById('chart-mode-assets');
+      const btnC = document.getElementById('chart-mode-cashflow');
+      const heading = document.getElementById('chart-heading');
+      if (btnA) btnA.classList.toggle('active', mode === 'assets');
+      if (btnC) btnC.classList.toggle('active', mode === 'cashflow');
+      if (heading) {
+        heading.textContent = mode === 'assets'
+          ? '20 年累積資產軌跡（萬元）'
+          : '每年可支用被動現金流軌跡（萬元／年）';
+      }
+      renderSimChart();
+    }
+
+    function updateSimulation() {
+      const incEl = document.getElementById('input-income');
+      const expEl = document.getElementById('input-expense');
+      const swEl = document.getElementById('select-switch-year');
+      const retEl = document.getElementById('input-return');
+      if (!incEl || !expEl || !swEl || !retEl) return;
+
+      const income = Math.max(1, parseFloat(incEl.value) || 8.5);
+      const expense = Math.max(0.5, parseFloat(expEl.value) || 5.5);
+      const switchYear = parseInt(swEl.value, 10) || 6;
+      const indexReturn = Math.max(0.01, (parseFloat(retEl.value) || 7.5) / 100);
+
+      const rInc = document.getElementById('readout-income');
+      const rExp = document.getElementById('readout-expense');
+      const rRet = document.getElementById('readout-return');
+      if (rInc) rInc.textContent = income.toFixed(1) + ' 萬';
+      if (rExp) rExp.textContent = expense.toFixed(1) + ' 萬';
+      if (rRet) rRet.textContent = (indexReturn * 100).toFixed(1) + '%';
+
+      const monthlySurplus = income - expense;
+      const annualContribution = Math.max(0, monthlySurplus * 12);
+      const surplusRate = (monthlySurplus / income) * 100;
+
+      // Strategy parameters based on source text logic:
+      // 1) Pure Index (0050/SPY): full indexReturn, minimal dividend (~1.5% low yield or mostly retained/reinvested)
+      // 2) Pure High-Dividend Cash Flow: 5.5% cash dividend yield, total compounding drag (-1.8% tax/fee drag) -> net growth if reinvested or used
+      // 3) Two-Stage (Author): Years < switchYear focus on cash-flow assets (5.5% yield, reinvested while stable, available as buffer if job stalls); Years >= switchYear new contributions & switch to Index ETF compounding.
+      const divYield = 0.055;
+      const indexYield = 0.015;
+      const divTotalReturn = Math.max(0.02, indexReturn - 0.018);
+
+      const years = [];
+      const pureIndexAssets = [];
+      const twoStageAssets = [];
+      const pureDivAssets = [];
+      const pureIndexCash = [];
+      const twoStageCash = [];
+      const pureDivCash = [];
+
+      let aIndex = 0;
+      let aTwo = 0;
+      let aDiv = 0;
+      let cashFlowBucket = 0;
+      let growthBucket = 0;
+
+      for (let y = 1; y <= 20; y++) {
+        years.push('第' + y + '年');
+
+        // Pure Index
+        aIndex = (aIndex + annualContribution) * (1 + indexReturn);
+        pureIndexAssets.push(Math.round(aIndex));
+        pureIndexCash.push(Math.round(aIndex * indexYield * 10) / 10);
+
+        // Pure High Dividend
+        aDiv = (aDiv + annualContribution) * (1 + divTotalReturn);
+        pureDivAssets.push(Math.round(aDiv));
+        pureDivCash.push(Math.round(aDiv * divYield * 10) / 10);
+
+        // Two-Stage
+        if (y < switchYear) {
+          cashFlowBucket = (cashFlowBucket + annualContribution) * (1 + divTotalReturn);
+        } else {
+          // Existing cash-flow bucket stays as stabilizer (yielding cash or growing modestly), new contributions go 100% into Index ETF
+          cashFlowBucket = cashFlowBucket * (1 + divTotalReturn * 0.65);
+          growthBucket = (growthBucket + annualContribution + cashFlowBucket * divYield) * (1 + indexReturn);
+        }
+        aTwo = cashFlowBucket + growthBucket;
+        twoStageAssets.push(Math.round(aTwo));
+        const annualTwoCash = y < switchYear
+          ? cashFlowBucket * divYield
+          : (cashFlowBucket * divYield) + (growthBucket * indexYield);
+        twoStageCash.push(Math.round(annualTwoCash * 10) / 10);
+      }
+
+      lastSimData = {
+        years: years,
+        pureIndexAssets: pureIndexAssets,
+        twoStageAssets: twoStageAssets,
+        pureDivAssets: pureDivAssets,
+        pureIndexCash: pureIndexCash,
+        twoStageCash: twoStageCash,
+        pureDivCash: pureDivCash,
+        switchYear: switchYear
+      };
+
+      // Update KPI Cards
+      const kpiSurplus = document.getElementById('kpi-surplus');
+      const kpiSurplusBadge = document.getElementById('kpi-surplus-badge');
+      const kpiYear5Div = document.getElementById('kpi-year5-div');
+      const kpiYear5Sub = document.getElementById('kpi-year5-sub');
+      const kpiYear20Asset = document.getElementById('kpi-year20-asset');
+      const kpiYear20Delta = document.getElementById('kpi-year20-delta');
+
+      if (kpiSurplus) {
+        kpiSurplus.textContent = monthlySurplus.toFixed(1) + ' 萬';
+      }
+      if (kpiSurplusBadge) {
+        if (monthlySurplus <= 0) {
+          kpiSurplusBadge.textContent = '赤字狀態 · 無法進行投資，須先調整收支';
+          kpiSurplusBadge.style.color = 'var(--error)';
+        } else if (surplusRate < 15) {
+          kpiSurplusBadge.textContent = '結餘率 ' + surplusRate.toFixed(1) + '% · 現金流緊繃（生吃都不夠）';
+          kpiSurplusBadge.style.color = 'var(--warning)';
+        } else {
+          kpiSurplusBadge.textContent = '結餘率 ' + surplusRate.toFixed(1) + '% · 具備現金流緩衝空間';
+          kpiSurplusBadge.style.color = 'var(--positive)';
+        }
+      }
+
+      const y5Idx = 4;
+      if (kpiYear5Div) {
+        kpiYear5Div.textContent = twoStageCash[y5Idx].toFixed(1) + ' 萬';
+      }
+      if (kpiYear5Sub) {
+        kpiYear5Sub.textContent = switchYear === 1
+          ? '第1年即轉純大盤 · 現金流主要靠本業'
+          : '相當於每月多加薪 ' + (twoStageCash[y5Idx] / 12).toFixed(2) + ' 萬元';
+      }
+
+      const y20Two = twoStageAssets[19];
+      const y20Idx = pureIndexAssets[19];
+      if (kpiYear20Asset) {
+        kpiYear20Asset.textContent = y20Two.toLocaleString('zh-Hant') + ' 萬';
+      }
+      if (kpiYear20Delta) {
+        const diff = y20Idx - y20Two;
+        kpiYear20Delta.textContent = diff <= 0
+          ? '與純大盤策略一致（資產複利最大化）'
+          : '純大盤 ' + y20Idx.toLocaleString('zh-Hant') + ' 萬 · 少 ' + diff.toLocaleString('zh-Hant') + ' 萬換取前期抗風險底氣';
+      }
+
+      // Diagnosis Box
+      const diagEl = document.getElementById('sim-diagnosis');
+      if (diagEl) {
+        let title = '';
+        let body = '';
+        if (monthlySurplus <= 0.5) {
+          title = '診斷：處於「生吃都不夠了，還想曬乾」的現金流警戒區';
+          body = '當每月自由結餘不到 0.5 萬元時，直接照搬「長期買進 20 年不賣」幾乎不可行——一次突發醫療或失業就會迫使你賣在低點。此時應優先透過投資自己、換產業或發展副業拉高現金流，而非執著於指數複利。';
+        } else if (surplusRate >= 35 && switchYear === 1) {
+          title = '診斷：高結餘族群——最適合直接套用周教授「無腦買進大盤」';
+          body = '你的每月結餘率高達 ' + surplusRate.toFixed(1) + '%，猶如文章提到的半導體工程師或醫師。本業已提供強大現金流，不需靠股息過日子，直接投資低配息大盤 ETF（0050／SPY）可把節稅與資產複利推到最高。';
+        } else if (switchYear < 21 && switchYear > 1) {
+          title = '診斷：工程師作者的「兩階段切換模型」（第 ' + switchYear + ' 年轉攻資產成長）';
+          body = '前 ' + (switchYear - 1) + ' 年先用現金流標的墊高抗風險底氣，確保本業萬一停滯也能安穩過活；第 ' + switchYear + ' 年起將配息與新結餘全面導入大盤指數 ETF，雖然第 20 年終值略低於一開始就 All-in 大盤，但大幅降低了中途被迫斷頭或放棄的心理與生活風險。';
+        } else {
+          title = '診斷：全程現金流優先——為現在的自己加薪，但須留意長期稅負與複利機會成本';
+          body = '全程持有高股息現金流標的，能持續創造每月可用被動現金，適合本業極不穩定或高度依賴即時現金流者；但若幾年後現金流已經穩固且有餘裕卻未切換到大盤成長，第 20 年與大盤的總資產差距會隨時間拉大。';
+        }
+        diagEl.innerHTML = `
+          <div class="btn-row" style="margin-bottom: var(--space-xs);">
+            <span class="index-num">策略解讀</span>
+            <strong>${title}</strong>
+          </div>
+          <p style="font-size: 0.95rem; color: var(--on-surface-variant); margin: 0;">${body}</p>
+        `;
+      }
+
+      renderSimChart();
+    }
+
+    function renderSimChart() {
+      const canvas = document.getElementById('simChart');
+      if (!canvas || !lastSimData || typeof Chart === 'undefined') return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const colorPrimary = styles.getPropertyValue('--data-1').trim();
+      const colorGold = styles.getPropertyValue('--data-2').trim();
+      const colorContext = styles.getPropertyValue('--data-context').trim();
+      const colorGrid = styles.getPropertyValue('--outline-variant').trim();
+      const colorTick = styles.getPropertyValue('--on-surface-variant').trim();
+      const fontLabel = styles.getPropertyValue('--font-label').trim();
+
+      const isAssets = currentChartMode === 'assets';
+      const seriesIndex = isAssets ? lastSimData.pureIndexAssets : lastSimData.pureIndexCash;
+      const seriesTwo = isAssets ? lastSimData.twoStageAssets : lastSimData.twoStageCash;
+      const seriesDiv = isAssets ? lastSimData.pureDivAssets : lastSimData.pureDivCash;
+      const unit = isAssets ? ' 萬元' : ' 萬元/年';
+
+      if (simChart) {
+        simChart.destroy();
+      }
+
+      simChart = new Chart(canvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels: lastSimData.years,
+          datasets: [
+            {
+              label: '兩階段切換（作者模型）',
+              data: seriesTwo,
+              borderColor: colorPrimary,
+              backgroundColor: colorPrimary,
+              borderWidth: 3,
+              tension: 0.2,
+              pointRadius: 2.5,
+              pointHoverRadius: 5
+            },
+            {
+              label: '純大盤 ETF（周教授模型）',
+              data: seriesIndex,
+              borderColor: colorGold,
+              backgroundColor: colorGold,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              tension: 0.2,
+              pointRadius: 2,
+              pointHoverRadius: 5
+            },
+            {
+              label: '全程高股息現金流',
+              data: seriesDiv,
+              borderColor: colorContext,
+              backgroundColor: colorContext,
+              borderWidth: 2,
+              tension: 0.2,
+              pointRadius: 1.5,
+              pointHoverRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: {
+                color: colorTick,
+                font: { family: fontLabel, size: 12 },
+                usePointStyle: true,
+                boxWidth: 10
+              }
+            },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  const val = ctx.parsed.y;
+                  return ctx.dataset.label + ': ' + val.toLocaleString('zh-Hant') + unit;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: {
+                color: colorTick,
+                font: { family: fontLabel, size: 11 },
+                maxTicksLimit: 10
+              }
+            },
+            y: {
+              beginAtZero: true,
+              grid: { color: colorGrid },
+              ticks: {
+                color: colorTick,
+                font: { family: fontLabel, size: 11 },
+                callback: function(value) {
+                  return value.toLocaleString('zh-Hant') + (isAssets ? '萬' : '萬/年');
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // 4. Kostolany Tier Selector
+    function selectTier(tierKey) {
+      ['none', 'little', 'rich'].forEach(function(k) {
+        const b = document.getElementById('tier-btn-' + k);
+        if (b) b.classList.toggle('active', k === tierKey);
+      });
+
+      const panel = document.getElementById('tier-detail');
+      const data = tierData[tierKey];
+      if (!panel || !data) return;
+
+      const actionsHtml = data.actions.map(function(act, idx) {
+        return `
+          <div style="display: flex; gap: var(--space-sm); align-items: baseline;">
+            <span class="index-num">0${idx + 1}</span>
+            <span>${act}</span>
+          </div>
+        `;
+      }).join('');
+
+      panel.innerHTML = `
+        <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+          <span class="dossier-meta">安德烈·科斯托蘭尼原句</span>
+          <h3 style="font-size: 1.45rem; color: var(--secondary);">${data.quote}</h3>
+          <p style="font-size: 0.94rem;"><strong>適用畫像：</strong>${data.who}</p>
+          <p style="font-size: 0.94rem; color: var(--on-surface-variant); margin: 0;">${data.diagnosis}</p>
+        </div>
+        <div class="tier-detail-actions">
+          <span class="dossier-meta">工程師作者的實務對應策略</span>
+          ${actionsHtml}
+        </div>
+      `;
+    }
+
+    // 5. Life Experience vs Future Balance Scale
+    function updateLifeBalance(val) {
+      const v = parseInt(val, 10) || 50;
+      const readout = document.getElementById('readout-balance');
+      const barExp = document.getElementById('svg-bar-exp');
+      const barFut = document.getElementById('svg-bar-fut');
+      const knob = document.getElementById('svg-knob');
+      const titleEl = document.getElementById('balance-title');
+      const descEl = document.getElementById('balance-desc');
+
+      const expPct = 100 - v;
+      const futPct = v;
+
+      if (readout) readout.textContent = '當下體驗 ' + expPct + '% / 未來資產 ' + futPct + '%';
+
+      const totalW = 420;
+      const expW = (expPct / 100) * totalW;
+      const futW = totalW - expW;
+      const knobX = 20 + expW;
+
+      if (barExp) barExp.setAttribute('width', String(expW));
+      if (barFut) {
+        barFut.setAttribute('x', String(knobX));
+        barFut.setAttribute('width', String(futW));
+      }
+      if (knob) knob.setAttribute('cx', String(knobX));
+
+      if (titleEl && descEl) {
+        if (v >= 75) {
+          titleEl.textContent = '過度延遲享受風險：省下了金錢，卻買不回失去的時間';
+          descEl.textContent = '二十歲做一件事的體驗與回憶，跟三十歲、四十歲去做完全不同；別讓自己有錢後只剩遺憾。';
+        } else if (v <= 25) {
+          titleEl.textContent = '透支未來風險：追求當下體驗，未來可能只剩「悲哀」';
+          descEl.textContent = '提早透支未來的可能性換取眼前享樂，一旦本業停滯或年紀漸長，將缺乏任何財務緩衝。';
+        } else {
+          titleEl.textContent = '動態協調區：依年齡與支出結構，平衡體驗與現金流';
+          descEl.textContent = '先理財摸清支出結構，在保留合理生命體驗的同時，穩步建立現金流再進入長期買進。';
+        }
+      }
+    }
+
+    // Scroll Reveal Observer
+    function initRevealObserver() {
+      const items = document.querySelectorAll('.reveal-item');
+      if (!('IntersectionObserver' in window)) {
+        items.forEach(function(el) { el.classList.add('visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      items.forEach(function(el) { observer.observe(el); });
+    }
+
+    // Initialize Page
+    document.addEventListener('DOMContentLoaded', function() {
+      setAnatomyMode('actual');
+      selectHypothesis('support');
+      applyPreset('twoStage');
+      selectTier('none');
+      updateLifeBalance(50);
+      initRevealObserver();
+    });
+  </script>
+</body>
+</html>
