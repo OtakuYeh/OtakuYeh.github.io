@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>台灣的「坎蒂隆效應」：當 AI 資本浪潮撞上央行被動緊縮</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Subtle tinted badge surfaces */
+      --tag-bg: #f5e6c4;
+      --ring-inner-tint: #eef4f6;
+      --ring-mid-tint: #fbf3db;
+      --ring-outer-tint: #f9ece9;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.06em;
+
+      /* Shared semantic & focus tokens */
+      --positive: #2b6e52;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.125rem, 1.35rem + 3.2vw, 3.5rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.25rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Layout shell */
+    .dossier-shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+    }
+    .dossier-shell * { min-width: 0; }
+
+    /* Briefing Treatment 1: Dossier section bar with signal-gold pill */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .dossier-pill {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+      padding: 0.2rem 0.625rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0.02em;
+    }
+    .dossier-meta-latin {
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    /* Briefing Treatment 2: Editorial serif headline with petrol-slate standfirst */
+    .hero-header {
+      margin-bottom: var(--space-2xl);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 24ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.55;
+      color: var(--secondary);
+      margin: 0 0 var(--space-xl) 0;
+      max-width: 58ch;
+    }
+
+    /* Key Takeaways Strip */
+    .takeaway-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: inline-block;
+      background-color: var(--surface-container);
+      padding: 0.125rem 0.45rem;
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-sm);
+    }
+    .takeaway-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      line-height: 1.35;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .takeaway-copy {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--on-surface-variant);
+    }
+
+    /* Narrative sections */
+    .narrative-section {
+      margin-top: var(--space-3xl);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 30ch;
+    }
+    .prose-col {
+      max-width: 65ch;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md) 0;
+      color: var(--on-surface);
+    }
+    .prose-col strong {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Pull quote / warm stone aside box */
+    .aside-box {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      margin: var(--space-xl) 0;
+      max-width: 65ch;
+    }
+    .aside-label {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .aside-box p {
+      margin: 0;
+      font-size: 0.975rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Figure Containers */
+    .interactive-module {
+      margin: var(--space-xl) 0;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+    .module-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      line-height: 1.3;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .module-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Segmented buttons / pills */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .control-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-right: var(--space-xs);
+    }
+    .btn {
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn:hover {
+      background-color: var(--surface-container);
+    }
+    .btn:active {
+      transform: translateY(1px);
+    }
+    .btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-accent {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary-container);
+    }
+    .btn-accent:hover {
+      background-color: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    /* Module 1: Concentric Ripple Grid */
+    .ripple-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .ripple-stage {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .svg-frame {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ripple-svg {
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      display: block;
+    }
+    .ring-hit {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out),
+                  stroke-width var(--dur-short) var(--ease-out);
+    }
+    .ring-hit:hover {
+      opacity: 0.92;
+    }
+    .wave-pulse {
+      fill: none;
+      stroke: var(--data-2);
+      stroke-width: 2;
+      pointer-events: none;
+      transition: r var(--dur-long) var(--ease-out),
+                  opacity var(--dur-long) var(--ease-out);
+    }
+
+    /* Slider bar */
+    .scrubber-box {
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .scrubber-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .scrubber-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .scrubber-step-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      background-color: var(--surface-container-low);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      border: 1px solid var(--outline-variant);
+    }
+    .range-input {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      height: 28px;
+    }
+    .tick-labels {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      color: var(--on-surface-variant);
+      margin-top: var(--space-xs);
+    }
+    .tick-labels span:nth-child(2) { text-align: center; }
+    .tick-labels span:nth-child(3) { text-align: center; }
+    .tick-labels span:nth-child(4) { text-align: center; }
+    .tick-labels span:last-child { text-align: right; }
+
+    /* Ring Detail & Chart Column */
+    .ring-detail-card {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background-color: var(--background);
+      margin-bottom: var(--space-md);
+    }
+    .ring-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+    .ring-name {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .state-tag {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--badge-radius);
+      background-color: var(--tag-bg);
+      color: var(--tertiary);
+    }
+    .ring-facts {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0;
+    }
+    .ring-fact-row {
+      display: grid;
+      grid-template-columns: 5.5rem minmax(0, 1fr);
+      gap: var(--space-sm);
+      font-size: 0.9rem;
+      line-height: 1.55;
+      border-top: 1px solid var(--outline-variant);
+      padding-top: var(--space-xs);
+    }
+    .ring-fact-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+    .ring-fact-val {
+      color: var(--on-surface);
+    }
+
+    .chart-panel {
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      min-height: 230px;
+    }
+    .chart-caption {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm) 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .traj-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Module 2: Taiwan Transmission Mechanism */
+    .flow-diagram-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .flow-nodes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+      position: relative;
+    }
+    .flow-node {
+      text-align: left;
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+      min-height: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .flow-node:hover {
+      background-color: var(--surface-container);
+    }
+    .flow-node.is-selected {
+      background-color: var(--surface-container-low);
+      box-shadow: inset 4px 0 0 var(--primary-container), 0 0 0 1.5px var(--outline);
+    }
+    .flow-node.span-2 {
+      grid-column: 1 / -1;
+    }
+    .node-kicker {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .node-kicker.is-warn {
+      color: var(--error);
+    }
+    .node-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+    }
+    .node-brief {
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+    }
+    .flow-inspector {
+      background-color: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .inspector-metric {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .inspector-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-md);
+    }
+    .inspector-tag.immune {
+      background-color: var(--ring-inner-tint);
+      color: var(--secondary);
+    }
+    .inspector-tag.squeezed {
+      background-color: var(--ring-outer-tint);
+      color: var(--error);
+    }
+    .inspector-tag.dilemma {
+      background-color: var(--tag-bg);
+      color: var(--tertiary);
+    }
+    .inspector-list {
+      margin: var(--space-sm) 0 0 0;
+      padding-left: 1.15rem;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+    .inspector-list li + li {
+      margin-top: var(--space-xs);
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-xl) 0;
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .briefing-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface);
+    }
+    .briefing-table td {
+      padding: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    .briefing-table tr:last-child td {
+      border-bottom: none;
+    }
+    .col-dim {
+      font-weight: 600;
+      color: var(--secondary);
+      white-space: nowrap;
+    }
+
+    /* Section 3: Asymmetric Policy Impact Bars */
+    .impact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin: var(--space-xl) 0;
+    }
+    .impact-card {
+      background-color: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .impact-bar-group {
+      margin-top: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.875rem;
+      margin-bottom: var(--space-xs);
+    }
+    .bar-track {
+      height: 10px;
+      background-color: var(--surface-container);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 2px;
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .bar-fill.inner { background-color: var(--data-1); }
+    .bar-fill.outer { background-color: var(--data-4); }
+
+    /* Module 3: Adam Smith 5 Factors & Ring Positioning */
+    .career-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .slider-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .factor-control {
+      display: grid;
+      gap: 0.25rem;
+    }
+    .factor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .factor-name {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+    }
+    .factor-val {
+      font-family: var(--font-label);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .factor-hint {
+      font-size: 0.8rem;
+      color: var(--on-surface-variant);
+    }
+    .career-result {
+      background-color: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+    }
+    .score-display {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .score-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 2.5rem;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .ring-pill-lg {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.65rem;
+      border-radius: var(--badge-radius);
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .ring-pill-lg.tier-inner {
+      background-color: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .ring-pill-lg.tier-mid {
+      background-color: var(--ring-inner-tint);
+      color: var(--secondary);
+    }
+    .ring-pill-lg.tier-outer {
+      background-color: var(--ring-outer-tint);
+      color: var(--error);
+    }
+    .profile-bars {
+      display: grid;
+      gap: var(--space-sm);
+      margin: var(--space-md) 0;
+    }
+    .mini-bar-row {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr) 2.2rem;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 0.82rem;
+    }
+    .mini-bar-track {
+      height: 8px;
+      background-color: var(--surface-container);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+    .mini-bar-fill {
+      height: 100%;
+      background-color: var(--data-1);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Footer */
+    .dossier-footer {
+      margin-top: var(--space-3xl);
+      padding-top: var(--space-lg);
+      border-top: var(--section-rule);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    /* Container queries for adaptive cards */
+    .card-container { container-type: inline-size; }
+    @container (max-width: 520px) {
+      .ring-fact-row { grid-template-columns: 1fr; gap: 0.15rem; }
+      .mini-bar-row { grid-template-columns: 6rem minmax(0, 1fr) 2rem; }
+    }
+
+    /* Responsive page-level breakpoints */
+    @media (max-width: 900px) {
+      .ripple-layout,
+      .flow-diagram-wrap,
+      .career-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .dossier-shell {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+      }
+      .takeaway-grid,
+      .impact-grid,
+      .flow-nodes-grid {
+        grid-template-columns: 1fr;
+      }
+      .svg-frame {
+        min-height: 280px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="dossier-shell">
+    <!-- Opening Dossier Header -->
+    <header class="hero-header">
+      <div class="dossier-bar">
+        <span class="dossier-pill">經濟深度簡報</span>
+        <span class="dossier-meta">2026.08 <span class="dossier-meta-latin">| TAIWAN CANTILLON EFFECT DOSSIER</span></span>
+        <span class="dossier-meta">主題：貨幣傳導 × AI 資本支出 × K型經濟</span>
+      </div>
+
+      <h1 class="title">台灣的「坎蒂隆效應」：為何美國緊縮，台灣卻更加分化？</h1>
+      <p class="standfirst">
+        當美國聯準會（Fed）正在執行量化緊縮（QT）回收流動性，台灣社會的貧富體感落差卻不減反增。關鍵在於美系科技巨頭的 AI 資本支出繞過央行閘門直灌台灣供應鏈，疊加台灣央行的「被動型緊縮」，正造就一個台灣、兩個世界的結構性分化。
+      </p>
+
+      <section class="takeaway-grid" aria-label="核心摘要">
+        <article class="figure-card">
+          <span class="index-num">01</span>
+          <h2 class="takeaway-title">貨幣從來不是中性的</h2>
+          <p class="takeaway-copy">新資金如同「投石入水」由內圈向外擴散。距離貨幣源頭越近，越能以舊物價搶購資產；身處外圈的大眾，只能承擔新物價與微薄滯後的調薪。</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">02</span>
+          <h2 class="takeaway-title">AI 資本繞過 Fed 緊縮</h2>
+          <p class="takeaway-copy">Microsoft、Meta、Google、Amazon 發債將上千億美元 AI 算力資本支出精準注入台積電等台廠，使台灣科技與金融雙巨頭成為全球最先接水的「內圈」。</p>
+        </article>
+        <article class="figure-card">
+          <span class="index-num">03</span>
+          <h2 class="takeaway-title">被動緊縮反而誤傷外圈</h2>
+          <p class="takeaway-copy">台灣央行不敢大幅升息以免重創傳產，轉而透過發行 NCD 與第七波限貸令抽離信用。內圈靠美元與自有資本免疫，反而是傳產與首購族首當其衝。</p>
+        </article>
+      </section>
+    </header>
+
+    <!-- Section 01 -->
+    <section class="narrative-section" id="sec-theory">
+      <div class="dossier-bar">
+        <span class="dossier-pill">01 / 核心理論</span>
+        <span class="dossier-meta dossier-meta-latin">RICHARD CANTILLON · CONCENTRIC DIFFUSION MODEL</span>
+      </div>
+      <h2 class="section-title">通膨不是所有商品等比例漲價，而是「擴散時間差」造成的財富重分配</h2>
+      <div class="prose-col">
+        <p>
+          許多人直覺認為，只要經濟成長或市場資金變多，所有人就會同步變有錢；但現實卻是少數人財富暴增，多數受薪階級對成長毫無感覺。18 世紀愛爾蘭法籍經濟學家<strong>理查·坎蒂隆（Richard Cantillon）</strong>提出的「坎蒂隆效應」，精準拆解了這個落差。
+        </p>
+        <p>
+          坎蒂隆指出，當央行或政府將新資金注入市場時，貨幣並不會同時、均勻地流向社會每個角落，而是透過特定管道依先後順序傳導。如果把資金注入比作<strong>「投石入水」</strong>，水波紋會由內向外呈同心圓（內圈、中圈、外圈）逐層擴散——而這段時間差，正是財富重分配的關鍵機制。
+        </p>
+      </div>
+
+      <!-- Interactive Module 1 -->
+      <div class="interactive-module card-container" id="ripple-module">
+        <div class="module-header">
+          <div>
+            <h3 class="module-title">互動模型：投石入水與三圈擴散時間差模擬器</h3>
+            <p class="module-sub">切換貨幣注入模式並拖動擴散波段（T0–T4），點選左側同心圓檢視各圈層的資金狀態與購買力變化（概念模型）</p>
+          </div>
+          <div class="control-row" style="margin-bottom: 0;">
+            <button type="button" class="btn btn-accent" id="btn-play-ripple">自動播放波段</button>
+            <button type="button" class="btn" id="btn-reset-ripple">重設 T0</button>
+          </div>
+        </div>
+
+        <div class="control-row" role="group" aria-label="貨幣傳導情境切換">
+          <span class="control-label">傳導環境：</span>
+          <button type="button" class="btn" data-regime="18c">18 世紀實體金銀</button>
+          <button type="button" class="btn" data-regime="qe">當代數位 QE 普發</button>
+          <button type="button" class="btn is-active" data-regime="taiwan2026">2026 台灣 AI 定向擴張</button>
+        </div>
+
+        <div class="ripple-layout">
+          <div class="ripple-stage">
+            <div class="svg-frame">
+              <svg class="ripple-svg" viewBox="0 0 360 360" role="img" aria-label="坎蒂隆效應三層同心圓互動圖">
+                <!-- Outer ring -->
+                <circle id="ring-outer" class="ring-hit" cx="180" cy="180" r="158" fill="var(--ring-outer-tint)" stroke="var(--data-4)" stroke-width="2" data-ring="outer" role="button" tabindex="0" aria-label="檢視第三層：外圈（基層大眾與傳產）"></circle>
+                <!-- Middle ring -->
+                <circle id="ring-mid" class="ring-hit" cx="180" cy="180" r="108" fill="var(--ring-mid-tint)" stroke="var(--data-2)" stroke-width="2" data-ring="mid" role="button" tabindex="0" aria-label="檢視第二層：中圈（資本與資產持有人）"></circle>
+                <!-- Inner ring -->
+                <circle id="ring-inner" class="ring-hit" cx="180" cy="180" r="58" fill="var(--ring-inner-tint)" stroke="var(--data-1)" stroke-width="2.5" data-ring="inner" role="button" tabindex="0" aria-label="檢視第一層：內圈（源頭與 AI 核心）"></circle>
+
+                <!-- Animated ripple wave ring -->
+                <circle id="wave-indicator" class="wave-pulse" cx="180" cy="180" r="22" opacity="0.9"></circle>
+
+                <!-- Ring labels -->
+                <text x="180" y="176" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-weight="700" font-size="14" pointer-events="none">第一層：內圈</text>
+                <text id="svg-inner-sub" x="180" y="196" text-anchor="middle" fill="var(--secondary)" font-family="var(--font-label)" font-size="11" pointer-events="none">源頭與 AI 核心</text>
+
+                <text x="180" y="92" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-weight="700" font-size="13" pointer-events="none">第二層：中圈</text>
+                <text id="svg-mid-sub" x="180" y="110" text-anchor="middle" fill="var(--tertiary)" font-family="var(--font-label)" font-size="11" pointer-events="none">資本與資產持有人</text>
+
+                <text x="180" y="42" text-anchor="middle" fill="var(--on-surface)" font-family="var(--font-headline)" font-weight="700" font-size="13" pointer-events="none">第三層：外圈</text>
+                <text id="svg-outer-sub" x="180" y="59" text-anchor="middle" fill="var(--error)" font-family="var(--font-label)" font-size="11" pointer-events="none">基層大眾與傳產</text>
+
+                <!-- Center source dot -->
+                <circle cx="180" cy="180" r="6" fill="var(--primary-container)" stroke="var(--outline)" stroke-width="1.5" pointer-events="none"></circle>
+              </svg>
+            </div>
+
+            <div class="scrubber-box">
+              <div class="scrubber-head">
+                <label for="wave-slider" class="scrubber-label">貨幣擴散波段（時間差）</label>
+                <span class="scrubber-step-tag" id="wave-step-label">T2 資產外溢期</span>
+              </div>
+              <input type="range" id="wave-slider" class="range-input" min="0" max="4" step="1" value="2">
+              <div class="tick-labels" aria-hidden="true">
+                <span>T0 注入</span>
+                <span>T1 內圈</span>
+                <span>T2 中圈</span>
+                <span>T3 漲價</span>
+                <span>T4 外圈</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="ring-detail-card" id="ring-detail-panel">
+              <div class="ring-badge-row">
+                <h4 class="ring-name" id="detail-ring-name">第一層：內圈（貨幣／資本源頭與第一手接收者）</h4>
+                <span class="state-tag" id="detail-ring-state">舊物價，新資金</span>
+              </div>
+              <dl class="ring-facts">
+                <div class="ring-fact-row">
+                  <dt class="ring-fact-key">代表對象</dt>
+                  <dd class="ring-fact-val" id="detail-ring-who" style="margin:0;"></dd>
+                </div>
+                <div class="ring-fact-row">
+                  <dt class="ring-fact-key">擴散行為</dt>
+                  <dd class="ring-fact-val" id="detail-ring-action" style="margin:0;"></dd>
+                </div>
+                <div class="ring-fact-row">
+                  <dt class="ring-fact-key">財富結果</dt>
+                  <dd class="ring-fact-val" id="detail-ring-outcome" style="margin:0;"></dd>
+                </div>
+              </dl>
+            </div>
+
+            <div class="chart-panel">
+              <div class="chart-caption">
+                <span>各圈實質購買力與物價壓力軌跡（基期 T0 = 100）</span>
+                <span id="regime-note-label" style="color: var(--secondary); font-weight: 600;">2026 台灣 AI 定向擴張</span>
+              </div>
+              <svg id="trajectory-svg" class="traj-svg" viewBox="0 0 460 190" role="img" aria-label="實質購買力分化折線圖"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          雖然坎蒂隆早在 18 世紀便提出此理論，但在現代社會中，這項效應非但沒有消失，反而愈演愈烈。原因在於傳導媒介的劇變：18 世紀的貨幣主要依靠黃金、白銀或金屬硬幣實體運輸，擴散速度緩慢；但現代貨幣早已是<strong>「數位化信用」</strong>。
+        </p>
+        <p>
+          當現代央行或大型金融機構釋出信用，資金是以千分之一秒的電子傳輸速度直奔資本市場。這導致「金融與資產體系（內圈）」與「實體薪資階層（外圈）」之間的時間差被無限拉大，讓勞動的實質價值在同心圓擴散的過程中被悄悄轉移。
+        </p>
+      </div>
+
+      <aside class="aside-box">
+        <span class="aside-label">核心洞察｜貨幣非中性</span>
+        <p>
+          越靠近資金源頭的人，擁有越強大的「資本轉化與抗通膨能力」；越處於外圈的純存款族與基層勞工，等到微幅調薪終於落地時，房價、房租與外食價格早已由內中圈推上高位，等同被迫繳交一筆「無形通膨稅」。
+        </p>
+      </aside>
+    </section>
+
+    <!-- Section 02 -->
+    <section class="narrative-section" id="sec-taiwan-paradox">
+      <div class="dossier-bar">
+        <span class="dossier-pill">02 / 台灣悖論</span>
+        <span class="dossier-meta dossier-meta-latin">FED QT VS. US CSP AI CAPEX · TWD LIQUIDITY</span>
+      </div>
+      <h2 class="section-title">美國聯準會明明在緊縮（QT），為何台灣的坎蒂隆效應反而更劇烈？</h2>
+      <div class="prose-col">
+        <p>
+          照理說，美國聯準會（Fed）執行量化緊縮（QT）時，抽離宏觀美元流動性應該能替資產泡沫降溫。但台灣近年的體感卻完全相反——關鍵在於本輪擴張不是來自 Fed 的普發性量化寬鬆（QE），而是<strong>「美系科技巨頭定向的資本擴張」</strong>，同時疊加了<strong>AI 資本支出暴增</strong>與<strong>台灣央行貨幣政策的非對稱性</strong>兩大催化劑。
+        </p>
+        <p>
+          Microsoft、Meta、Google、Amazon 等美國科技巨頭本身擁有龐大營運現金流，即便在高利率與 QT 期間，依然能憑藉極高信用評級發行巨額公司債籌資，並將上千億美元直接轉化為 AI 算力基礎設施的<strong>資本支出（CapEx）</strong>，精準下單給<strong>台積電、廣達、緯穎、鴻海</strong>等台灣半導體與 AI 供應鏈。這筆錢沒有在金融圈空轉，而是直接繞過 Fed 緊縮閘門，灌入台灣。
+        </p>
+      </div>
+
+      <!-- Interactive Module 2 -->
+      <div class="interactive-module card-container" id="flow-module">
+        <div class="module-header">
+          <div>
+            <h3 class="module-title">台灣雙重夾擊：AI 美元洪流與央行「被動型 QT」傳導機制</h3>
+            <p class="module-sub">切換情境視角，並點選任意節點檢視資金來源、銀行槓桿效應與央行政策限制</p>
+          </div>
+          <div class="control-row" style="margin-bottom: 0;">
+            <button type="button" class="btn" data-flow-mode="textbook">對照組：教科書 Fed QT</button>
+            <button type="button" class="btn is-active" data-flow-mode="reality">台灣實況：AI CapEx ＋ 被動緊縮</button>
+          </div>
+        </div>
+
+        <div class="flow-diagram-wrap">
+          <div class="flow-nodes-grid" id="flow-nodes-container">
+            <button type="button" class="flow-node is-selected" data-node="csp">
+              <span class="node-kicker" id="kicker-csp">01｜全球源頭（繞過 Fed QT）</span>
+              <span class="node-title">美系 CSP 科技巨頭</span>
+              <span class="node-brief" id="brief-csp">Microsoft、Meta、Google、Amazon 發債與現金流直投 AI 算力 CapEx</span>
+            </button>
+
+            <button type="button" class="flow-node" data-node="tech">
+              <span class="node-kicker" id="kicker-tech">02｜台灣內圈（全球第一站）</span>
+              <span class="node-title">台灣半導體與 AI 供應鏈</span>
+              <span class="node-brief" id="brief-tech">台積電、廣達、緯穎、鴻海收取巨額美元訂單並結匯為新台幣</span>
+            </button>
+
+            <button type="button" class="flow-node" data-node="finance">
+              <span class="node-kicker" id="kicker-finance">03｜傳導槓桿（資本中介）</span>
+              <span class="node-title">台灣金融與銀行體系</span>
+              <span class="node-brief" id="brief-finance">聯貸、企業結匯、高薪財管與低利房貸／質押再放大，獲利創高</span>
+            </button>
+
+            <button type="button" class="flow-node" data-node="cbc">
+              <span class="node-kicker is-warn" id="kicker-cbc">04｜政策夾縫（被動防禦）</span>
+              <span class="node-title">台灣中央銀行</span>
+              <span class="node-brief" id="brief-cbc">發行 NCD 回收結匯游資，祭出第七波限貸令與調升存準率</span>
+            </button>
+
+            <button type="button" class="flow-node span-2" data-node="outer">
+              <span class="node-kicker is-warn" id="kicker-outer">05｜承受代價（外圈雙重打擊）</span>
+              <span class="node-title">傳統產業、中小企業與一般受薪／首購族</span>
+              <span class="node-brief" id="brief-outer">石化、鋼鐵、紡織遭逢需求疲弱與中國產能過剩；沒吃到 AI 紅利，卻先承受高物價與限貸緊縮</span>
+            </button>
+          </div>
+
+          <div class="flow-inspector" id="flow-inspector-panel" aria-live="polite">
+            <span class="inspector-tag immune" id="inspector-badge">資本免疫狀態：極高</span>
+            <h4 class="inspector-metric" id="inspector-title">美系 CSP 科技巨頭</h4>
+            <p id="inspector-summary" style="margin:0 0 var(--space-sm) 0; font-size:0.95rem;"></p>
+            <ul class="inspector-list" id="inspector-bullets"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          當台灣出口商賺取龐大美元並匯回國內結匯成新台幣，用以發放薪資、建廠與配發股利時，相當於在台灣本地「印出」巨額新台幣流動性。為了維持出口競爭力，台灣央行長期利率偏低且不敢大幅跟進 Fed 升息，這形成了一種詭異的落差：<strong>美國在緊縮（QT），台灣本地的實質信貸環境卻相對寬鬆。</strong>
+        </p>
+        <p>
+          結果就是台灣今年看似亮眼的 GDP 成長，本質上成為<strong>「極少數產業的獨舞」</strong>：科技業負責向全球搶錢，金融業負責把錢放大並在國內傳導（承接擴廠聯貸、結匯、財富管理與台股高成交量手續費）。兩者獲利與調薪能力遠遠甩開其他產業，形成嚴重的<strong>「K 型經濟」</strong>。
+        </p>
+      </div>
+
+      <!-- Structured Comparison Table -->
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>觀察維度</th>
+              <th>內圈與中圈（科技鏈 × 金融業 × 資產持有人）</th>
+              <th>外圈（傳統產業 × 中小企業 × 一般受薪與首購族）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-dim">資金來源</td>
+              <td>對接美國 CSP 巨頭千億美元 AI 資本支出，以及既有股票／房產增值與銀行高授信。</td>
+              <td>依賴國內基礎消費支出與滯後調薪；傳產（石化、鋼鐵、紡織）面臨全球需求疲弱與中國產能過剩。</td>
+            </tr>
+            <tr>
+              <td class="col-dim">本地傳導效果</td>
+              <td>企業巨額結匯與員工高額分紅，搭配銀行低利房貸與質押借款進行槓桿化，推升園區周邊房價與台股買盤。</td>
+              <td>資金傳導至末端時，房價、租金、外食與日常物價已被推高，薪資卻停滯或僅微幅調整。</td>
+            </tr>
+            <tr>
+              <td class="col-dim">央行緊縮影響</td>
+              <td>資金來自美元 CapEx 與既有雄厚資產，對國內信用緊縮幾乎完全免疫。</td>
+              <td>受限貸令與銀行信用緊縮首當其衝：中小企業營運貸款困難、首購族申辦房貸受阻。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 03 -->
+    <section class="narrative-section" id="sec-policy-dilemma">
+      <div class="dossier-bar">
+        <span class="dossier-pill">03 / 政策兩難</span>
+        <span class="dossier-meta dossier-meta-latin">PASSIVE QT · NCD STERILIZATION · BANK ACT 72-2</span>
+      </div>
+      <h2 class="section-title">不敢升息、只好抽水：央行的「被動型 QT」為何精準打傷外圈？</h2>
+      <div class="prose-col">
+        <p>
+          面對 AI 美元熱錢湧入導致的新台幣供給量（M2）暴增壓力，以及房市資金過熱逼近<strong>《銀行法》第 72-2 條</strong>法定不動產放款天花板，台灣央行陷入了極為艱難的「兩難夾縫」：如果跟隨 Fed 大幅升息，會立刻重創早已陷入衰退的傳統產業與中小企業；但如果完全不緊縮，內圈帶動的房價與物價通膨又會吞噬全台灣。
+        </p>
+        <p>
+          最終，央行只能採取折衷卻充滿矛盾的路線——<strong>「不大幅升息，但嚴厲抽離信用流動性（被動型 QT）」</strong>。一方面發行大量「可轉讓定期存單（NCD）」向商業銀行回收結匯產生的游資；另一方面連續祭出第七波（甚至更嚴格）選擇性信用管制（不動產限貸令）並調升存款準備率。
+        </p>
+      </div>
+
+      <!-- Visual Anchor: Policy Asymmetry -->
+      <div class="impact-grid">
+        <article class="impact-card">
+          <span class="index-num">內圈／科技與金融</span>
+          <h3 class="takeaway-title">對國內信用緊縮的高度免疫力</h3>
+          <p class="takeaway-copy">
+            台積電建廠與科技新貴購屋，仰賴的是美元資本支出與極高個人信用評級，國內銀行限貸與存準率調升難以阻斷其資金管道。
+          </p>
+          <div class="impact-bar-group">
+            <div>
+              <div class="bar-row-head">
+                <span>美元 CapEx 與自有資本護城河</span>
+                <span class="dossier-meta" style="color: var(--secondary); font-weight: 600;">高度免疫</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill inner" style="width: 88%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-row-head">
+                <span>資產槓桿與抗通膨轉嫁能力</span>
+                <span class="dossier-meta" style="color: var(--secondary); font-weight: 600;">持續套利</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill inner" style="width: 82%;"></div></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="impact-card">
+          <span class="index-num" style="color: var(--error);">外圈／傳產與首購族</span>
+          <h3 class="takeaway-title">「沒吃到紅利，卻先挨緊縮一記」</h3>
+          <p class="takeaway-copy">
+            央行防堵通膨的被動型 QT 與限貸令，第一時間切斷的卻是外圈的正常借貸需求——營運資金與剛性首購需求同步受阻。
+          </p>
+          <div class="impact-bar-group">
+            <div>
+              <div class="bar-row-head">
+                <span>限貸令與銀行水位緊縮衝擊</span>
+                <span class="dossier-meta" style="color: var(--error); font-weight: 600;">首當其衝</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill outer" style="width: 90%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-row-head">
+                <span>高房價、房租與民生通膨稀釋</span>
+                <span class="dossier-meta" style="color: var(--error); font-weight: 600;">實質購買力受損</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill outer" style="width: 84%;"></div></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 04 -->
+    <section class="narrative-section" id="sec-career-strategy">
+      <div class="dossier-bar">
+        <span class="dossier-pill">04 / 個體策略</span>
+        <span class="dossier-meta dossier-meta-latin">HIGH-PAY TRACK · ADAM SMITH'S FIVE FACTORS</span>
+      </div>
+      <h2 class="section-title">《高薪賽道》與《國富論》五因子：個人如何強行擠進內圈與中圈？</h2>
+      <div class="prose-col">
+        <p>
+          回到文章最初的起點——《高薪賽道》（「科技工作講」抹布著）為何一再強調要透過求職策略與個人差異化，想盡辦法進入 Google、NVIDIA 這類頂級外商或高溢價賽道？因為只有少數具備<strong>「稀缺性人力資本」</strong>的人能走進高薪賽道；從經濟學的視角來看，這其實就是在教導個體如何<strong>「將自己強行塞入坎蒂隆同心圓的內圈與中圈」</strong>。
+        </p>
+        <p>
+          既然個人無法阻止貨幣擴張與資本集中造成的財富重分配，唯一能主動掌握的，就是審視亞當·斯密在<strong>《國富論》</strong>中提出決定工資差異的五大原因，並結合與資本源頭的距離，重新定位自己的職涯與資產結構。
+        </p>
+      </div>
+
+      <!-- Interactive Module 3 -->
+      <div class="interactive-module card-container" id="career-module">
+        <div class="module-header">
+          <div>
+            <h3 class="module-title">《國富論》工資差異五因子 × 坎蒂隆圈層站位檢視器</h3>
+            <p class="module-sub">選擇典型職涯原型或調整滑桿，觀察各項稀缺門檻如何影響與資本源頭的距離（結構自評模型）</p>
+          </div>
+        </div>
+
+        <div class="control-row" role="group" aria-label="職涯原型快速套用">
+          <span class="control-label">載入原型：</span>
+          <button type="button" class="btn is-active" data-preset="ai-core">頂級外商 / AI 核心鏈</button>
+          <button type="button" class="btn" data-preset="finance-mid">金融與資本中介從業</button>
+          <button type="button" class="btn" data-preset="trad-mfg">傳統產業資深人員</button>
+          <button type="button" class="btn" data-preset="service-base">基層服務／純薪資族</button>
+        </div>
+
+        <div class="career-grid">
+          <div class="slider-stack">
+            <div class="factor-control">
+              <div class="factor-head">
+                <label for="f-env" class="factor-name">1. 工作環境與名聲</label>
+                <span class="factor-val" id="val-env">4 / 5</span>
+              </div>
+              <input type="range" id="f-env" class="range-input" min="1" max="5" step="1" value="4">
+              <span class="factor-hint">產業品牌溢價與市場聲譽帶來的議價優勢</span>
+            </div>
+
+            <div class="factor-control">
+              <div class="factor-head">
+                <label for="f-learn" class="factor-name">2. 學習成本（技術與認證壁壘）</label>
+                <span class="factor-val" id="val-learn">5 / 5</span>
+              </div>
+              <input type="range" id="f-learn" class="range-input" min="1" max="5" step="1" value="5">
+              <span class="factor-hint">培養稀缺專業人力資本所需的時間、學歷與試錯成本</span>
+            </div>
+
+            <div class="factor-control">
+              <div class="factor-head">
+                <label for="f-stab" class="factor-name">3. 工作穩定度／波動補償</label>
+                <span class="factor-val" id="val-stab">4 / 5</span>
+              </div>
+              <input type="range" id="f-stab" class="range-input" min="1" max="5" step="1" value="4">
+              <span class="factor-hint">產能週期、專案制或高強度變動下的薪資風險貼水</span>
+            </div>
+
+            <div class="factor-control">
+              <div class="factor-head">
+                <label for="f-trust" class="factor-name">4. 責任與信任</label>
+                <span class="factor-val" id="val-trust">5 / 5</span>
+              </div>
+              <input type="range" id="f-trust" class="range-input" min="1" max="5" step="1" value="5">
+              <span class="factor-hint">掌握核心研發、高金額決策或客戶資產的信任槓桿</span>
+            </div>
+
+            <div class="factor-control">
+              <div class="factor-head">
+                <label for="f-risk" class="factor-name">5. 成功機率與風險承擔</label>
+                <span class="factor-val" id="val-risk">4 / 5</span>
+              </div>
+              <input type="range" id="f-risk" class="range-input" min="1" max="5" step="1" value="4">
+              <span class="factor-hint">競爭淘汰率高、分紅／股權佔比高的高報酬賽道結構</span>
+            </div>
+
+            <div class="factor-control" style="border-top: 1px solid var(--outline-variant); padding-top: var(--space-sm);">
+              <div class="factor-head">
+                <label for="f-capital" class="factor-name" style="color: var(--secondary);">+ 資本源頭／AI 美元 CapEx 連結度</label>
+                <span class="factor-val" id="val-capital">5 / 5</span>
+              </div>
+              <input type="range" id="f-capital" class="range-input" min="1" max="5" step="1" value="5">
+              <span class="factor-hint">所在產業與全球資本支出、高階供應鏈或金融中介的鄰近程度</span>
+            </div>
+          </div>
+
+          <div class="career-result" aria-live="polite">
+            <div class="score-display">
+              <div>
+                <div class="dossier-meta" style="margin-bottom: 0.25rem;">坎蒂隆站位綜合評估指數</div>
+                <div class="score-num" id="career-score-num">90</div>
+              </div>
+              <span class="ring-pill-lg tier-inner" id="career-tier-badge">第一層：內圈接水口</span>
+            </div>
+
+            <div class="profile-bars" id="career-bars">
+              <div class="mini-bar-row">
+                <span>環境與名聲</span>
+                <div class="mini-bar-track"><div class="mini-bar-fill" id="bar-env" style="width:80%;"></div></div>
+                <span class="factor-val" id="txt-env">4</span>
+              </div>
+              <div class="mini-bar-row">
+                <span>學習成本</span>
+                <div class="mini-bar-track"><div class="mini-bar-fill" id="bar-learn" style="width:100%;"></div></div>
+                <span class="factor-val" id="txt-learn">5</span>
+              </div>
+              <div class="mini-bar-row">
+                <span>波動補償</span>
+                <div class="mini-bar-track"><div class="mini-bar-fill" id="bar-stab" style="width:80%;"></div></div>
+                <span class="factor-val" id="txt-stab">4</span>
+              </div>
+              <div class="mini-bar-row">
+                <span>責任與信任</span>
+                <div class="mini-bar-track"><div class="mini-bar-fill" id="bar-trust" style="width:100%;"></div></div>
+                <span class="factor-val" id="txt-trust">5</span>
+              </div>
+              <div class="mini-bar-row">
+                <span>成功風險</span>
+                <div class="mini-bar-track"><div class="mini-bar-fill" id="bar-risk" style="width:80%;"></div></div>
+                <span class="factor-val" id="txt-risk">4</span>
+              </div>
+              <div class="mini-bar-row">
+                <span>資本連結度</span>
+                <div class="mini-bar-track"><div class="mini-bar-fill" id="bar-capital" style="width:100%; background-color: var(--data-2);"></div></div>
+                <span class="factor-val" id="txt-capital">5</span>
+              </div>
+            </div>
+
+            <div class="aside-box" style="margin: var(--space-md) 0 0 0; padding: var(--space-md);">
+              <span class="aside-label">位置解讀與抗通膨處方</span>
+              <p id="career-interpretation"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="aside-box">
+        <span class="aside-label">總結｜看懂結構，才能選擇位置</span>
+        <p>
+          台灣高速成長的榮景，是由科技與金融雙巨頭撐起來的結構性分化。理解「坎蒂隆效應」，不是為了陷入無力感，而是看清貨幣流向與政策緊縮的不對稱性——唯有累積稀缺的人力資本、並將勞動所得轉化為貼近內中圈的抗通膨資產，才能避免在「一個台灣，兩個世界」的浪潮中被悄悄稀釋。
+        </p>
+      </aside>
+    </section>
+
+    <footer class="dossier-footer">
+      資料與觀點來源：整理自《一個工程師的管理之旅》網誌文章〈台灣的「坎蒂隆效應」〉（2026年8月），並涵蓋文中討論之《高薪賽道》（科技工作講／抹布著）與亞當·斯密《國富論》工資差異五大原因。文中互動模擬器之數值軌跡與站位指數皆為依據原文邏輯所建構之概念教學模型，非官方統計數據。
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================================================================
+         1. Cantillon Concentric Ripple Simulator Data & State
+         ================================================================ */
+      const RING_DATA = {
+        inner: {
+          name: `第一層：內圈（貨幣／資本源頭與第一手接收者）`,
+          state: `舊物價，新資金`,
+          who: `中央銀行、大型商業銀行、頂尖投資銀行、華爾街私募基金、政府巨額標案廠商；在 2026 台灣 AI 浪潮下，則包含直接承接美系巨頭 CapEx 的台灣半導體與 AI 核心供應鏈。`,
+          action: `在全社會物價與資產價格尚未反應新增資金時，率先取得低成本新資金或美元資本訂單，搶先購買高價值資產（收購企業、買進股票、囤積土地與核心房產）。`,
+          outcome: `用「還沒貶值的貨幣」換取「未來快速增值的實體資產」，成為貨幣或定向資本擴張中最大的贏家。`
+        },
+        mid: {
+          name: `第二層：中圈（資本市場參與者與次級傳導者）`,
+          state: `物價開始上漲，資金開始流入`,
+          who: `科技巨頭企業、高資產投資人、金融從業人員、上市櫃企業員工、資產持有者（手握多套房產或高股票庫存者）。`,
+          action: `接收從內圈傳導出來的資金溢出（企業獲利後發放大額年終／分紅、資產價格變現、銀行低利房貸與質押放大），進而增加消費與二次投資（買車、買房、高消費）。`,
+          outcome: `雖然日常消費品價格已逐漸上升，但因為收入與資產增幅「高於」通膨速度，依然能享受到顯著的財富增值。`
+        },
+        outer: {
+          name: `第三層：外圈（末端經濟體與基層大眾）`,
+          state: `新物價，舊資金`,
+          who: `普通薪資階層、基層服務業員工、依靠固定退休金者、遠離資本市場的中小企業（如面臨產能過剩的傳統產業）、純存款族。`,
+          action: `新增資金歷經數個月甚至數年層層轉手，才以「微幅調薪」或「基層消費支出」流到此層；此時內圈與中圈早已把房價、房租、外食與民生用品價格推向高位。`,
+          outcome: `沒在第一時間享受低息貸款與資產暴漲，卻得第一時間承擔萬物皆漲（甚至外加央行限貸緊縮）的代價，實質購買力被嚴重稀釋。`
+        }
+      };
+
+      const REGIME_DATA = {
+        '18c': {
+          label: `18 世紀實體金銀貨幣（擴散較緩、時間差有限）`,
+          innerSub: `王室與金銀礦商`,
+          midSub: `貿易商與地主`,
+          outerSub: `農民與手工業者`,
+          stepLabels: [
+            `T0 金銀實體鑄幣注入`,
+            `T1 源頭率先採購土地物資`,
+            `T2 商幫與行會次級傳導`,
+            `T3 城鎮物價緩步上行`,
+            `T4 外圈工資微幅反應`
+          ],
+          innerCurve: [100, 112, 116, 114, 112],
+          priceCurve: [100, 102, 106, 111, 115],
+          outerCurve: [100, 99, 96, 94, 95]
+        },
+        'qe': {
+          label: `當代數位 QE 普發（毫秒級電子傳導、資產泡沫擴大）`,
+          innerSub: `央行與投行私募`,
+          midSub: `上市櫃與資產族`,
+          outerSub: `受薪與純存款族`,
+          stepLabels: [
+            `T0 數位信用開關啟動`,
+            `T1 金融體系秒級掃入股房`,
+            `T2 分紅變現與二次槓桿`,
+            `T3 房租與民生通膨顯現`,
+            `T4 滯後調薪遭通膨稀釋`
+          ],
+          innerCurve: [100, 128, 138, 142, 140],
+          priceCurve: [100, 104, 114, 126, 132],
+          outerCurve: [100, 97, 90, 84, 83]
+        },
+        'taiwan2026': {
+          label: `2026 台灣 AI 定向擴張（繞過 Fed QT ＋ 央行被動緊縮）`,
+          innerSub: `AI 供應鏈與金融`,
+          midSub: `科技分紅與資產族`,
+          outerSub: `傳產、首購與外圈`,
+          stepLabels: [
+            `T0 美系 CSP 發債投 AI CapEx`,
+            `T1 台廠美元結匯・熱錢本土化`,
+            `T2 分紅湧入園區房市與台股`,
+            `T3 央行 NCD 回收與第七波限貸`,
+            `T4 雙重打擊：高物價＋貸不到款`
+          ],
+          innerCurve: [100, 130, 145, 149, 152],
+          priceCurve: [100, 106, 118, 129, 136],
+          outerCurve: [100, 96, 88, 79, 75]
+        }
+      };
+
+      let currentRegime = 'taiwan2026';
+      let currentRing = 'inner';
+      let currentStep = 2;
+      let playTimer = null;
+
+      function updateRingDetail() {
+        const info = RING_DATA[currentRing];
+        if (!info) return;
+        const nameEl = document.getElementById('detail-ring-name');
+        const stateEl = document.getElementById('detail-ring-state');
+        const whoEl = document.getElementById('detail-ring-who');
+        const actEl = document.getElementById('detail-ring-action');
+        const outEl = document.getElementById('detail-ring-outcome');
+
+        if (nameEl) nameEl.textContent = info.name;
+        if (stateEl) stateEl.textContent = info.state;
+        if (whoEl) whoEl.textContent = info.who;
+        if (actEl) actEl.textContent = info.action;
+        if (outEl) outEl.textContent = info.outcome;
+
+        // Highlight selected SVG ring stroke width
+        const rings = ['inner', 'mid', 'outer'];
+        rings.forEach(function (r) {
+          const el = document.getElementById('ring-' + r);
+          if (!el) return;
+          el.setAttribute('stroke-width', r === currentRing ? '4' : '1.5');
+          el.setAttribute('opacity', r === currentRing ? '1' : '0.78');
+        });
+      }
+
+      function renderTrajectoryChart() {
+        const svg = document.getElementById('trajectory-svg');
+        const reg = REGIME_DATA[currentRegime];
+        if (!svg || !reg) return;
+
+        const w = 460;
+        const h = 190;
+        const padL = 38;
+        const padR = 78;
+        const padT = 22;
+        const padB = 28;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+        const minY = 65;
+        const maxY = 160;
+
+        function xPos(idx) {
+          return padL + (idx / 4) * plotW;
+        }
+        function yPos(val) {
+          return padT + plotH - ((val - minY) / (maxY - minY)) * plotH;
+        }
+        function buildPath(arr, upto) {
+          const pts = [];
+          for (let i = 0; i <= upto; i++) {
+            pts.push((i === 0 ? 'M ' : 'L ') + xPos(i).toFixed(1) + ' ' + yPos(arr[i]).toFixed(1));
+          }
+          return pts.join(' ');
+        }
+
+        const gridVals = [80, 100, 120, 140];
+        let gridHtml = '';
+        gridVals.forEach(function (v) {
+          const y = yPos(v).toFixed(1);
+          const isBase = v === 100;
+          gridHtml += `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="${isBase ? 'var(--on-surface)' : 'var(--outline-variant)'}" stroke-width="${isBase ? '1.2' : '1'}" ${isBase ? '' : 'stroke-dasharray="3 3"'}></line>`;
+          gridHtml += `<text x="${padL - 6}" y="${Number(y) + 4}" text-anchor="end" fill="var(--on-surface-variant)" font-family="var(--font-label)" font-size="10">${v}</text>`;
+        });
+
+        let xLabels = '';
+        for (let i = 0; i <= 4; i++) {
+          const x = xPos(i).toFixed(1);
+          xLabels += `<text x="${x}" y="${h - 8}" text-anchor="middle" fill="${i === currentStep ? 'var(--on-surface)' : 'var(--on-surface-variant)'}" font-family="var(--font-label)" font-weight="${i === currentStep ? '600' : '400'}" font-size="10">T${i}</text>`;
+        }
+
+        const curX = xPos(currentStep).toFixed(1);
+        const guideLine = `<line x1="${curX}" y1="${padT}" x2="${curX}" y2="${padT + plotH}" stroke="var(--outline-variant)" stroke-width="1.5"></line>`;
+
+        // Context full-length faint lines
+        const ctxInner = `<path d="${buildPath(reg.innerCurve, 4)}" fill="none" stroke="var(--data-context)" stroke-width="1.4" stroke-dasharray="2 3"></path>`;
+        const ctxPrice = `<path d="${buildPath(reg.priceCurve, 4)}" fill="none" stroke="var(--data-context)" stroke-width="1.4" stroke-dasharray="2 3"></path>`;
+        const ctxOuter = `<path d="${buildPath(reg.outerCurve, 4)}" fill="none" stroke="var(--data-context)" stroke-width="1.4" stroke-dasharray="2 3"></path>`;
+
+        // Active lines up to currentStep
+        const actInner = `<path d="${buildPath(reg.innerCurve, currentStep)}" fill="none" stroke="var(--data-1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>`;
+        const actPrice = `<path d="${buildPath(reg.priceCurve, currentStep)}" fill="none" stroke="var(--data-2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>`;
+        const actOuter = `<path d="${buildPath(reg.outerCurve, currentStep)}" fill="none" stroke="var(--data-4)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>`;
+
+        const iy = yPos(reg.innerCurve[currentStep]).toFixed(1);
+        const py = yPos(reg.priceCurve[currentStep]).toFixed(1);
+        const oy = yPos(reg.outerCurve[currentStep]).toFixed(1);
+
+        const dotsAndLabels = `
+          <circle cx="${curX}" cy="${iy}" r="4.5" fill="var(--data-1)"></circle>
+          <text x="${Number(curX) + 8}" y="${Number(iy) + 3}" fill="var(--secondary)" font-family="var(--font-label)" font-size="10.5" font-weight="600">內圈 ${reg.innerCurve[currentStep]}</text>
+
+          <circle cx="${curX}" cy="${py}" r="4" fill="var(--data-2)"></circle>
+          <text x="${Number(curX) + 8}" y="${Number(py) + 3}" fill="var(--tertiary)" font-family="var(--font-label)" font-size="10.5" font-weight="600">物價 ${reg.priceCurve[currentStep]}</text>
+
+          <circle cx="${curX}" cy="${oy}" r="4.5" fill="var(--data-4)"></circle>
+          <text x="${Number(curX) + 8}" y="${Number(oy) + 4}" fill="var(--error)" font-family="var(--font-label)" font-size="10.5" font-weight="600">外圈 ${reg.outerCurve[currentStep]}</text>
+        `;
+
+        svg.innerHTML = gridHtml + guideLine + xLabels + ctxInner + ctxPrice + ctxOuter + actInner + actPrice + actOuter + dotsAndLabels;
+      }
+
+      function updateRippleUI() {
+        const reg = REGIME_DATA[currentRegime];
+        if (!reg) return;
+
+        const stepLabel = document.getElementById('wave-step-label');
+        const noteLabel = document.getElementById('regime-note-label');
+        const slider = document.getElementById('wave-slider');
+        const waveCircle = document.getElementById('wave-indicator');
+        const innerSub = document.getElementById('svg-inner-sub');
+        const midSub = document.getElementById('svg-mid-sub');
+        const outerSub = document.getElementById('svg-outer-sub');
+
+        if (stepLabel) stepLabel.textContent = reg.stepLabels[currentStep];
+        if (noteLabel) noteLabel.textContent = reg.label;
+        if (slider) slider.value = String(currentStep);
+        if (innerSub) innerSub.textContent = reg.innerSub;
+        if (midSub) midSub.textContent = reg.midSub;
+        if (outerSub) outerSub.textContent = reg.outerSub;
+
+        // Radius maps T0..T4 across the concentric rings
+        const radii = [20, 56, 106, 134, 158];
+        if (waveCircle) {
+          waveCircle.setAttribute('r', String(radii[currentStep]));
+          waveCircle.setAttribute('stroke', currentStep >= 3 ? 'var(--data-4)' : 'var(--data-2)');
+        }
+
+        updateRingDetail();
+        renderTrajectoryChart();
+      }
+
+      function stopAutoPlay() {
+        if (playTimer) {
+          clearInterval(playTimer);
+          playTimer = null;
+        }
+        const playBtn = document.getElementById('btn-play-ripple');
+        if (playBtn) playBtn.textContent = `自動播放波段`;
+      }
+
+      /* ================================================================
+         2. Taiwan Flow & Central Bank Dilemma Inspector
+         ================================================================ */
+      const FLOW_MODES = {
+        textbook: {
+          nodes: {
+            csp: {
+              kicker: `01｜常規緊縮假設`,
+              brief: `高利率環境下，企業通常減少舉債與資本支出`,
+              badge: `常規狀況：流動性受限`,
+              badgeClass: `dilemma`,
+              title: `教科書假設：高利率壓抑企業投資`,
+              summary: `在一般宏觀緊縮週期中，Fed 執行 QT 與升息會提高發債成本，迫使科技與大型企業縮減資本支出，全球需求同步降溫。`,
+              bullets: [
+                `央行回收市場美元流動性，風險資產估值回調。`,
+                `企業縮手投資，新訂單與外匯流入同步放緩。`
+              ]
+            },
+            tech: {
+              kicker: `02｜正常出口降溫`,
+              brief: `美系下單放緩，出口商美元結匯壓力減輕`,
+              badge: `常規狀況：溫和降溫`,
+              badgeClass: `dilemma`,
+              title: `出口製造業同步放緩`,
+              summary: `若沒有 AI 軍備競賽的剛性資本支出，台灣出口導向製造業通常會隨美國緊縮週期同步進入庫存調整。`,
+              bullets: [
+                `美元結匯量下降，國內新台幣 M2 不會異常暴增。`,
+                `園區房價與科技分紅熱度相對溫和。`
+              ]
+            },
+            finance: {
+              kicker: `03｜正常利差環境`,
+              brief: `放款擴張趨緩，無過度槓桿壓力`,
+              badge: `常規狀況：中性運作`,
+              badgeClass: `dilemma`,
+              title: `金融體系信用擴張受控`,
+              summary: `沒有巨額科技分紅與結匯潮推波助瀾，銀行無須在房貸逼近法定天花板的情況下急踩煞車。`,
+              bullets: [
+                `企業聯貸與一般房貸維持常態審核節奏。`,
+                `股市成交量與財富管理手續費不致出現極端分化。`
+              ]
+            },
+            cbc: {
+              kicker: `04｜傳統利率工具`,
+              brief: `無須在大量吸收熱錢的同時祭出極端限貸令`,
+              badge: `常規狀況：政策空間較大`,
+              badgeClass: `dilemma`,
+              title: `貨幣政策無須被迫「被動型 QT」`,
+              summary: `當美元沒有透過科技供應鏈大量灌入時，台灣央行不必先被動承接巨額結匯，再發行大量 NCD 抽回市場游資。`,
+              bullets: [
+                `《銀行法》第 72-2 條水位較不易快速觸頂。`,
+                `政策重心可放在均衡支持內需與出口。`
+              ]
+            },
+            outer: {
+              kicker: `05｜週期同步調整`,
+              brief: `景氣降溫雖有壓力，但不致於承受資產泡沫帶來的物價暴衝`,
+              badge: `常規狀況：雙重夾擊較輕`,
+              badgeClass: `dilemma`,
+              title: `一般產業與受薪階級壓力較為對稱`,
+              summary: `當資產市場沒有局部過熱，基層大眾雖然同樣面對景氣平緩，但不會同時遭到高房價、高租金與最嚴限貸令的雙重夾殺。`,
+              bullets: [
+                `首購族仍保有正常申貸空間。`,
+                `內圈與外圈的體感差距不致過度極端。`
+              ]
+            }
+          }
+        },
+        reality: {
+          nodes: {
+            csp: {
+              kicker: `01｜全球源頭（繞過 Fed QT）`,
+              brief: `Microsoft、Meta、Google、Amazon 發債與現金流直投 AI 算力 CapEx`,
+              badge: `資本免疫狀態：極高`,
+              badgeClass: `immune`,
+              title: `美系 CSP 科技巨頭：繞過 Fed 緊縮的資本引擎`,
+              summary: `儘管 Fed 正在執行 QT 抽離宏觀流動性，但 Microsoft、Meta、Google、Amazon 擁有龐大營運現金流與極高信用評級，仍能在資本市場發行巨額公司債。`,
+              bullets: [
+                `資金沒有留在華爾街金融圈空轉，而是直接化為 AI 算力「資本支出（CapEx）」。`,
+                `上千億美元精準下單給台灣半導體與 AI 供應鏈，直接繞開 Fed 的緊縮閘門。`
+              ]
+            },
+            tech: {
+              kicker: `02｜台灣內圈（全球第一站）`,
+              brief: `台積電、廣達、緯穎、鴻海收取巨額美元訂單並結匯為新台幣`,
+              badge: `資本免疫狀態：極高`,
+              badgeClass: `immune`,
+              title: `台灣科技供應鏈：全世界最先接水的第一圈`,
+              summary: `台積電、廣達、緯穎、鴻海成為這股 AI 資本巨浪中最先拿到錢的核心受惠者，大量美元出口收入匯回台灣並結匯成新台幣。`,
+              bullets: [
+                `發薪、建廠與發放股利都需要結匯，相當於在台灣本地「被動印出」巨額新台幣流動性。`,
+                `成為推升台灣今年 GDP 成長的主要引擎，與其他產業拉開極端落差。`
+              ]
+            },
+            finance: {
+              kicker: `03｜傳導槓桿（資本中介）`,
+              brief: `聯貸、企業結匯、高薪財管與低利房貸／質押再放大，獲利創高`,
+              badge: `資本免疫狀態：高（K型贏家）`,
+              badgeClass: `immune`,
+              title: `台灣金融業：把錢放大並在國內傳導的雙巨頭之一`,
+              summary: `科技業負責「向全球搶錢」，金融業則負責「把錢放大並在國內傳導」，承接擴廠巨額聯貸、企業結匯、高薪員工財富管理與台股高成交量手續費。`,
+              bullets: [
+                `銀行樂於對科技高薪員工提供極高額度、極低利率的房貸與股票質押信貸。`,
+                `槓桿資金率先掃買台灣核心房產與股票，推動科技園區周邊房價急升。`
+              ]
+            },
+            cbc: {
+              kicker: `04｜政策夾縫（被動防禦）`,
+              brief: `發行 NCD 回收結匯游資，祭出第七波限貸令與調升存準率`,
+              badge: `政策兩難：不升息但抽離信用`,
+              badgeClass: `dilemma`,
+              title: `台灣央行：被迫採取「被動型 QT」收拾殘局`,
+              summary: `為保護出口，台灣利率長期偏低，美國緊縮而台灣信貸一度寬鬆；面對 M2 暴增與銀行房貸逼近《銀行法》72-2 條天花板，央行陷入升息傷傳產、不緊縮傷全民的兩難。`,
+              bullets: [
+                `先被動接手美元結匯印鈔，再發行大量「可轉讓定期存單（NCD）」向銀行回收游資。`,
+                `連續祭出第七波（甚至更嚴格）選擇性信用管制（不動產限貸令）並調升存款準備率。`
+              ]
+            },
+            outer: {
+              kicker: `05｜承受代價（外圈雙重打擊）`,
+              brief: `石化、鋼鐵、紡織遭逢需求疲弱與中國產能過剩；沒吃到 AI 紅利，卻先承受高物價與限貸緊縮`,
+              badge: `政策衝擊：首當其衝（雙重打擊）`,
+              badgeClass: `squeezed`,
+              title: `傳產、中小企業與首購族：被「被動型 QT」第一時間槍斃`,
+              summary: `央行的國內信貸緊縮根本傷不到擁有美元 CapEx 與雄厚資產的科技與金融內圈；反而是外圈借貸需求第一時間遭到壓縮。`,
+              bullets: [
+                `傳統產業（石化、鋼鐵、紡織）面對全球需求疲弱與中國產能過剩，薪資停滯且營運貸款受阻。`,
+                `一般民眾買首購房申辦不到房貸，同時必須承擔科技資金浪潮推高的房價、房租與外食通膨。`
+              ]
+            }
+          }
+        }
+      };
+
+      let currentFlowMode = 'reality';
+      let currentFlowNode = 'csp';
+
+      function updateFlowUI() {
+        const modeObj = FLOW_MODES[currentFlowMode];
+        if (!modeObj) return;
+
+        const nodeIds = ['csp', 'tech', 'finance', 'cbc', 'outer'];
+        nodeIds.forEach(function (id) {
+          const nd = modeObj.nodes[id];
+          const kEl = document.getElementById('kicker-' + id);
+          const bEl = document.getElementById('brief-' + id);
+          const btnEl = document.querySelector('.flow-node[data-node="' + id + '"]');
+          if (kEl && nd) kEl.textContent = nd.kicker;
+          if (bEl && nd) bEl.textContent = nd.brief;
+          if (btnEl) {
+            if (id === currentFlowNode) {
+              btnEl.classList.add('is-selected');
+            } else {
+              btnEl.classList.remove('is-selected');
+            }
+          }
+        });
+
+        const activeData = modeObj.nodes[currentFlowNode];
+        if (!activeData) return;
+
+        const badgeEl = document.getElementById('inspector-badge');
+        const titleEl = document.getElementById('inspector-title');
+        const sumEl = document.getElementById('inspector-summary');
+        const listEl = document.getElementById('inspector-bullets');
+
+        if (badgeEl) {
+          badgeEl.textContent = activeData.badge;
+          badgeEl.className = 'inspector-tag ' + activeData.badgeClass;
+        }
+        if (titleEl) titleEl.textContent = activeData.title;
+        if (sumEl) sumEl.textContent = activeData.summary;
+        if (listEl) {
+          listEl.innerHTML = '';
+          activeData.bullets.forEach(function (b) {
+            const li = document.createElement('li');
+            li.textContent = b;
+            listEl.appendChild(li);
+          });
+        }
+      }
+
+      /* ================================================================
+         3. Adam Smith 5 Factors & Cantillon Ring Positioning
+         ================================================================ */
+      const CAREER_PRESETS = {
+        'ai-core': { env: 4, learn: 5, stab: 4, trust: 5, risk: 4, capital: 5 },
+        'finance-mid': { env: 4, learn: 4, stab: 3, trust: 5, risk: 4, capital: 5 },
+        'trad-mfg': { env: 2, learn: 3, stab: 2, trust: 3, risk: 2, capital: 1 },
+        'service-base': { env: 2, learn: 1, stab: 2, trust: 2, risk: 1, capital: 1 }
+      };
+
+      const FACTOR_IDS = ['env', 'learn', 'stab', 'trust', 'risk', 'capital'];
+
+      function updateCareerCalculator() {
+        const vals = {};
+        FACTOR_IDS.forEach(function (id) {
+          const inp = document.getElementById('f-' + id);
+          const v = inp ? Number(inp.value) : 3;
+          vals[id] = v;
+
+          const valEl = document.getElementById('val-' + id);
+          const txtEl = document.getElementById('txt-' + id);
+          const barEl = document.getElementById('bar-' + id);
+          if (valEl) valEl.textContent = v + ' / 5';
+          if (txtEl) txtEl.textContent = String(v);
+          if (barEl) barEl.style.width = String((v / 5) * 100) + '%';
+        });
+
+        // Weighted index: Smith's 5 factors (55%) + proximity to global capital/AI source (45%)
+        const smithAvg = (vals.env + vals.learn + vals.stab + vals.trust + vals.risk) / 25;
+        const capRatio = vals.capital / 5;
+        const score = Math.round((smithAvg * 0.55 + capRatio * 0.45) * 100);
+
+        const scoreEl = document.getElementById('career-score-num');
+        const badgeEl = document.getElementById('career-tier-badge');
+        const interpEl = document.getElementById('career-interpretation');
+
+        if (scoreEl) scoreEl.textContent = String(score);
+
+        if (score >= 76) {
+          if (badgeEl) {
+            badgeEl.textContent = `第一層：內圈接水口`;
+            badgeEl.className = `ring-pill-lg tier-inner`;
+          }
+          if (interpEl) {
+            interpEl.textContent = `你的稀缺人力資本（高學習門檻與高度信任責任）與全球資本源頭高度對齊。如同《高薪賽道》所指出的頂級外商或台灣 AI 核心供應鏈，你在擴張期能第一時間接到高溢價報酬，且能透過銀行低利授信將薪資轉化為抗通膨資產。`;
+          }
+        } else if (score >= 50) {
+          if (badgeEl) {
+            badgeEl.textContent = `第二層：中圈資本溢流層`;
+            badgeEl.className = `ring-pill-lg tier-mid`;
+          }
+          if (interpEl) {
+            interpEl.textContent = `你處於能接收內圈資金外溢的中圈位置（或擁有部分專業門檻與資產部位）。雖然日常物價上漲有感，但只要持續提升不可替代的學習成本壁壘，並把現金流轉化為生產性資產，收入增速仍有機會跑贏通膨。`;
+          }
+        } else {
+          if (badgeEl) {
+            badgeEl.textContent = `第三層：外圈通膨承壓層`;
+            badgeEl.className = `ring-pill-lg tier-outer`;
+          }
+          if (interpEl) {
+            interpEl.textContent = `目前站位距離美系 AI 資本支出與金融傳導源頭較遠，容易處於「新物價、舊資金」的處境，且在央行限貸與緊縮下更易受創。策略上需刻意提高《國富論》中的「學習成本」或「責任信任」門檻，往稀缺性賽道移動，並避免將所有儲蓄停留在純現金存款。`;
+          }
+        }
+      }
+
+      /* ================================================================
+         4. Bind All Event Listeners on DOMContentLoaded
+         ================================================================ */
+      document.addEventListener('DOMContentLoaded', function () {
+        // Module 1: Regime buttons
+        const regimeBtns = document.querySelectorAll('[data-regime]');
+        regimeBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const regKey = btn.getAttribute('data-regime');
+            if (!regKey || !REGIME_DATA[regKey]) return;
+            currentRegime = regKey;
+            regimeBtns.forEach(function (b) {
+              b.classList.toggle('is-active', b === btn);
+            });
+            updateRippleUI();
+          });
+        });
+
+        // Module 1: Ring clicks & keyboard activation
+        const ringEls = document.querySelectorAll('[data-ring]');
+        ringEls.forEach(function (el) {
+          function selectRing() {
+            const rKey = el.getAttribute('data-ring');
+            if (!rKey || !RING_DATA[rKey]) return;
+            currentRing = rKey;
+            updateRingDetail();
+          }
+          el.addEventListener('click', selectRing);
+          el.addEventListener('keydown', function (evt) {
+            if (evt.key === 'Enter' || evt.key === ' ') {
+              evt.preventDefault();
+              selectRing();
+            }
+          });
+        });
+
+        // Module 1: Slider
+        const waveSlider = document.getElementById('wave-slider');
+        if (waveSlider) {
+          waveSlider.addEventListener('input', function () {
+            stopAutoPlay();
+            currentStep = Number(waveSlider.value);
+            updateRippleUI();
+          });
+        }
+
+        // Module 1: Play / Reset
+        const playBtn = document.getElementById('btn-play-ripple');
+        if (playBtn) {
+          playBtn.addEventListener('click', function () {
+            if (playTimer) {
+              stopAutoPlay();
+              return;
+            }
+            playBtn.textContent = `暫停播放`;
+            playTimer = setInterval(function () {
+              currentStep = (currentStep + 1) % 5;
+              updateRippleUI();
+            }, 1300);
+          });
+        }
+
+        const resetBtn = document.getElementById('btn-reset-ripple');
+        if (resetBtn) {
+          resetBtn.addEventListener('click', function () {
+            stopAutoPlay();
+            currentStep = 0;
+            updateRippleUI();
+          });
+        }
+
+        // Module 2: Flow mode toggle
+        const flowModeBtns = document.querySelectorAll('[data-flow-mode]');
+        flowModeBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const mode = btn.getAttribute('data-flow-mode');
+            if (!mode || !FLOW_MODES[mode]) return;
+            currentFlowMode = mode;
+            flowModeBtns.forEach(function (b) {
+              b.classList.toggle('is-active', b === btn);
+            });
+            updateFlowUI();
+          });
+        });
+
+        // Module 2: Flow node selection
+        const flowNodes = document.querySelectorAll('[data-node]');
+        flowNodes.forEach(function (node) {
+          node.addEventListener('click', function () {
+            const nodeId = node.getAttribute('data-node');
+            if (!nodeId) return;
+            currentFlowNode = nodeId;
+            updateFlowUI();
+          });
+        });
+
+        // Module 3: Career presets
+        const presetBtns = document.querySelectorAll('[data-preset]');
+        presetBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const pKey = btn.getAttribute('data-preset');
+            const preset = CAREER_PRESETS[pKey];
+            if (!preset) return;
+            presetBtns.forEach(function (b) {
+              b.classList.toggle('is-active', b === btn);
+            });
+            FACTOR_IDS.forEach(function (id) {
+              const inp = document.getElementById('f-' + id);
+              if (inp) inp.value = String(preset[id]);
+            });
+            updateCareerCalculator();
+          });
+        });
+
+        // Module 3: Career sliders
+        FACTOR_IDS.forEach(function (id) {
+          const inp = document.getElementById('f-' + id);
+          if (inp) {
+            inp.addEventListener('input', function () {
+              presetBtns.forEach(function (b) { b.classList.remove('is-active'); });
+              updateCareerCalculator();
+            });
+          }
+        });
+
+        // Initial render
+        updateRippleUI();
+        updateFlowUI();
+        updateCareerCalculator();
+      });
+    })();
+  </script>
+</body>
+</html>
