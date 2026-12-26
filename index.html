@@ -457,6 +457,78 @@
       background: var(--surface-subtle);
     }
 
+    /* 經歷與演講清單 */
+    .cv-group {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-subtle);
+      padding: 10px 14px;
+      margin-bottom: 10px;
+    }
+
+    .cv-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .cv-group summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--accent);
+      user-select: none;
+      line-height: 1.5;
+    }
+
+    .cv-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 2px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cv-item {
+      display: grid;
+      grid-template-columns: 215px minmax(0, 1fr);
+      column-gap: 18px;
+      row-gap: 4px;
+      align-items: baseline;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .cv-item:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .cv-date {
+      color: var(--accent);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .cv-text {
+      color: var(--text);
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 640px) {
+      .cv-item {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 2px;
+      }
+
+      .cv-date {
+        white-space: normal;
+      }
+    }
+
     /* 頁尾 */
     footer {
       text-align: center;
@@ -619,7 +691,6 @@
       <div class="nav-links">
         <a href="#sec-blog">文章</a>
         <a href="#sec-edu">學經歷</a>
-        <a href="#sec-skills">專長</a>
         <a href="#sec-talks">演講與論文</a>
       </div>
     </nav>
@@ -669,7 +740,7 @@
         <li class="post-item">
           <div class="post-row">
             <a class="post-link" href="https://otakuyeh.github.io/blog/taiwan-cantillon-effect.html">
-              台灣的「坎蒂隆效應」：當 AI 資本浪潮撞上央行被動緊縮
+              台灣的〈坎蒂隆效應〉：當 AI 資本浪潮撞上央行被動緊縮
             </a>
             <a
               class="post-thumb-link"
@@ -681,18 +752,18 @@
               <img
                 class="post-thumb"
                 src="blog/comics/taiwan-cantillon-effect/01.jpg"
-                alt="台灣的「坎蒂隆效應」漫畫縮圖"
+                alt="台灣的〈坎蒂隆效應〉漫畫縮圖"
                 loading="lazy"
               />
               <span class="comic-badge">漫畫版</span>
             </a>
           </div>
           <details class="shorts-embed">
-            <summary>▶ 內嵌影片：台灣的「坎蒂隆效應」：為何經濟高速成長，你卻感覺越來越窮？（14:04）</summary>
+            <summary>▶ 內嵌影片：台灣的〈坎蒂隆效應〉：為何經濟高速成長，你卻感覺越來越窮？（14:04）</summary>
             <div class="video-frame">
               <iframe
                 src="https://www.youtube.com/embed/-59sdTR_K3Q?si=9B83TA1enjhSAT9w"
-                title="台灣的「坎蒂隆效應」：為何經濟高速成長，你卻感覺越來越窮？"
+                title="台灣的〈坎蒂隆效應〉：為何經濟高速成長，你卻感覺越來越窮？"
                 loading="lazy"
                 referrerpolicy="strict-origin-when-cross-origin"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -729,11 +800,11 @@
             </a>
           </div>
           <details class="shorts-embed">
-            <summary>▶ 內嵌影片：《我的投資筆記》「長期買進」是倖存者的特權？還是可複製的系統？（14:58）</summary>
+            <summary>▶ 內嵌影片：《我的投資筆記》〈長期買進〉是倖存者的特權？還是可複製的系統？（14:58）</summary>
             <div class="video-frame">
               <iframe
                 src="https://www.youtube.com/embed/i3PvHqmJSBw?si=omQjzUg1BzLV29GM"
-                title="《我的投資筆記》「長期買進」是倖存者的特權？還是可複製的系統？"
+                title="《我的投資筆記》〈長期買進〉是倖存者的特權？還是可複製的系統？"
                 loading="lazy"
                 referrerpolicy="strict-origin-when-cross-origin"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -751,7 +822,7 @@
         <li class="post-item">
           <div class="post-row">
             <a class="post-link" href="https://otakuyeh.github.io/blog/buy-and-hold-cashflow-test.html">
-              《我的投資筆記》「長期買進」只是一句口號嗎？ 從行為經濟學到現金流現實的兩階段檢驗
+              《我的投資筆記》〈長期買進〉只是一句口號嗎？ 從行為經濟學到現金流現實的兩階段檢驗
             </a>
             <a
               class="post-thumb-link"
@@ -763,18 +834,18 @@
               <img
                 class="post-thumb"
                 src="blog/comics/buy-and-hold-cashflow-test/01.jpg"
-                alt="《我的投資筆記》「長期買進」只是一句口號嗎？漫畫縮圖"
+                alt="《我的投資筆記》〈長期買進〉只是一句口號嗎？漫畫縮圖"
                 loading="lazy"
               />
               <span class="comic-badge">漫畫版</span>
             </a>
           </div>
           <details class="shorts-embed">
-            <summary>▶ 內嵌影片：《我的投資筆記》「長期買進」：是致富真理，還是倖存者的特權？（17:16）</summary>
+            <summary>▶ 內嵌影片：《我的投資筆記》〈長期買進〉：是致富真理，還是倖存者的特權？（17:16）</summary>
             <div class="video-frame">
               <iframe
                 src="https://www.youtube.com/embed/NHzfneKWCD4?si=NNvV8FZfgG1IxCoY"
-                title="《我的投資筆記》「長期買進」：是致富真理，還是倖存者的特權？"
+                title="《我的投資筆記》〈長期買進〉：是致富真理，還是倖存者的特權？"
                 loading="lazy"
                 referrerpolicy="strict-origin-when-cross-origin"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -874,7 +945,7 @@
         <li class="post-item">
           <div class="post-row">
             <a class="post-link" href="https://otakuyeh.github.io/blog/bettingthinking-and-accountability.html">
-              《高勝算決策》「下注思維」與「當責」：別讓不用負責的人替你做決定
+              《高勝算決策》〈下注思維〉與〈當責〉：別讓不用負責的人替你做決定
             </a>
             <a
               class="post-thumb-link"
@@ -886,7 +957,7 @@
               <img
                 class="post-thumb"
                 src="blog/comics/bettingthinking-and-accountability/01.jpg"
-                alt="《高勝算決策》「下注思維」與「當責」漫畫縮圖"
+                alt="《高勝算決策》〈下注思維〉與〈當責〉漫畫縮圖"
                 loading="lazy"
               />
               <span class="comic-badge">漫畫版</span>
@@ -991,23 +1062,85 @@
 
       <section class="profile-card" aria-labelledby="sec-exp">
         <div class="section-header">
-          <h2 class="section-title" id="sec-exp">經歷</h2>
+          <h2 class="section-title" id="sec-exp">經歷與評審／認證</h2>
+          <span class="section-count">8 筆</span>
         </div>
-        <p class="placeholder">內容整理中，敬請期待。</p>
+        <details class="cv-group">
+          <summary>展開查看經歷與評審／認證（8 筆）</summary>
+          <ul class="cv-list">
+            <li class="cv-item"><span class="cv-date">2026/12/31</span><span class="cv-text">國立臺北科技大學自動化所 工程與科技教育認證諮詢委員</span></li>
+            <li class="cv-item"><span class="cv-date">2025/12/08</span><span class="cv-text">國立臺北科技大學自動化科技研究所 IEET 工程教育認證業界代表</span></li>
+            <li class="cv-item"><span class="cv-date">2025/01/08</span><span class="cv-text">國立臺北科技大學自動化所 碩士學位考試委員</span></li>
+            <li class="cv-item"><span class="cv-date">2024/12/17</span><span class="cv-text">國立臺北科技大學自動化所 工程與科技教育認證諮詢委員</span></li>
+            <li class="cv-item"><span class="cv-date">2021/03/16</span><span class="cv-text">工研院量測中心 分包研究計畫書面評審委員</span></li>
+            <li class="cv-item"><span class="cv-date">2018/09/28</span><span class="cv-text">志聖工業 PCB 研討會 評審</span></li>
+            <li class="cv-item"><span class="cv-date">2018/06/02–06/03</span><span class="cv-text">未來學 × 設計思考工作坊</span></li>
+            <li class="cv-item"><span class="cv-date">2017/09/15</span><span class="cv-text">志聖工業 PCB 研討會 評審</span></li>
+          </ul>
+        </details>
       </section>
 
-      <section class="profile-card" aria-labelledby="sec-skills">
-        <div class="section-header">
-          <h2 class="section-title" id="sec-skills">專長</h2>
-        </div>
-        <p class="placeholder">內容整理中，敬請期待。</p>
-      </section>
-
-      <section class="profile-card" aria-labelledby="sec-talks">
+      <section class="profile-card profile-card--wide" aria-labelledby="sec-talks">
         <div class="section-header">
           <h2 class="section-title" id="sec-talks">演講與教學</h2>
+          <span class="section-count">41 筆</span>
         </div>
-        <p class="placeholder">內容整理中，敬請期待。</p>
+        <details class="cv-group" open>
+          <summary>大專院校授課、業師與業界講師（20 筆）</summary>
+          <ul class="cv-list">
+            <li class="cv-item"><span class="cv-date">2026/06/02</span><span class="cv-text">中原機械 〈智慧製造學程〉 業界講師</span></li>
+            <li class="cv-item"><span class="cv-date">2025/05/27</span><span class="cv-text">中原機械 〈智慧製造學程〉 業界講師</span></li>
+            <li class="cv-item"><span class="cv-date">2025/03/15–2025/05/17</span><span class="cv-text">國立臺灣大學國際企業學系〈創業家思維與創業實務管理〉業師</span></li>
+            <li class="cv-item"><span class="cv-date">2024/09/11–2025/01/08</span><span class="cv-text">北科授課 — 碩專班 〈嵌入式工業機器視覺〉</span></li>
+            <li class="cv-item"><span class="cv-date">2024/05/30</span><span class="cv-text">中原機械 〈智慧製造學程〉 業界講師</span></li>
+            <li class="cv-item"><span class="cv-date">2024/05/13</span><span class="cv-text">國立中山大學人文暨科技跨領域學士學位學程〈精實創業〉業師</span></li>
+            <li class="cv-item"><span class="cv-date">2024/03/16–2024/05/04</span><span class="cv-text">國立臺灣大學國際企業學系〈創業家思維與創業實務管理〉業師</span></li>
+            <li class="cv-item"><span class="cv-date">2023/09/13–2024/01/09</span><span class="cv-text">北科授課 — 碩專班 〈嵌入式工業機器視覺〉</span></li>
+            <li class="cv-item"><span class="cv-date">2023/04/27、05/04</span><span class="cv-text">中原機械 〈智慧製造學程〉 業界講師</span></li>
+            <li class="cv-item"><span class="cv-date">2022/09/14–2023/01/11</span><span class="cv-text">北科授課 — 碩專班 〈嵌入式工業機器視覺〉</span></li>
+            <li class="cv-item"><span class="cv-date">2022/05/05、05/12</span><span class="cv-text">中原機械 〈智慧製造學程〉 業界講師</span></li>
+            <li class="cv-item"><span class="cv-date">2021/05/06、05/13</span><span class="cv-text">中原機械 〈智慧製造學程〉 業界講師</span></li>
+            <li class="cv-item"><span class="cv-date">2020/05/28</span><span class="cv-text">中原機械 〈工業 4.0〉 業界講師</span></li>
+            <li class="cv-item"><span class="cv-date">2020/05/21、05/28</span><span class="cv-text">中原機械 〈智慧製造學程〉 業界講師</span></li>
+            <li class="cv-item"><span class="cv-date">2019/09/09–2020/01/10</span><span class="cv-text">北科授課 — 〈人機介面〉</span></li>
+            <li class="cv-item"><span class="cv-date">2019/02/18–2019/06/21</span><span class="cv-text">北科授課 — 〈嵌入式工業機器視覺〉</span></li>
+            <li class="cv-item"><span class="cv-date">2018/12/13、12/20</span><span class="cv-text">中原機械 〈智慧製造學程〉 業界講師</span></li>
+            <li class="cv-item"><span class="cv-date">2017/09/27</span><span class="cv-text">臺科機械 業界講師</span></li>
+            <li class="cv-item"><span class="cv-date">2017/09/11</span><span class="cv-text">北科授課 — 〈高等精密量測〉</span></li>
+            <li class="cv-item"><span class="cv-date">2017/05/06、06/08</span><span class="cv-text">屏科機械 業界講師</span></li>
+          </ul>
+        </details>
+        <details class="cv-group">
+          <summary>專題演講（12 筆）</summary>
+          <ul class="cv-list">
+            <li class="cv-item"><span class="cv-date">2026/04/14</span><span class="cv-text">國立臺北科技大學自動化科技研究所 碩專班專題演講 〈從微縮革命到空間運算 —— 突破極限的工業機器視覺架構演進〉</span></li>
+            <li class="cv-item"><span class="cv-date">2025/04/22</span><span class="cv-text">國立臺北科技大學自動化科技研究所 碩專班專題演講 〈Edge AI for Machine Vision〉</span></li>
+            <li class="cv-item"><span class="cv-date">2024/04/09</span><span class="cv-text">國立臺北科技大學自動化科技研究所 碩專班專題演講〈基於軟硬體共同設計之機器視覺技術〉</span></li>
+            <li class="cv-item"><span class="cv-date">2023/11/30</span><span class="cv-text">國立臺北科技大學自動化科技研究所 碩士班課程演講〈機器視覺技術從零學起〉</span></li>
+            <li class="cv-item"><span class="cv-date">2023/11/15</span><span class="cv-text">國立臺北科技大學自動化科技研究所 碩士班專題演講〈資料科學於不同領域之應用〉</span></li>
+            <li class="cv-item"><span class="cv-date">2023/05/09</span><span class="cv-text">國立臺北科技大學自動化科技研究所 碩專班專題演講〈機器視覺技術之即時性應用〉</span></li>
+            <li class="cv-item"><span class="cv-date">2020/11/03</span><span class="cv-text">國立臺北科技大學自動化科技研究所 碩專班專題演講〈台灣學術創業之發展與挑戰 — 以智慧型工業相機設計公司為例〉</span></li>
+            <li class="cv-item"><span class="cv-date">2019/11/12</span><span class="cv-text">北科自動化所碩專班專題演講〈學術創業之路 — 工業用機器視覺〉</span></li>
+            <li class="cv-item"><span class="cv-date">2018/10/30</span><span class="cv-text">北科自動化所碩專班專題演講〈從 0 到 1 學術創業之路 — 工業用機器視覺〉</span></li>
+            <li class="cv-item"><span class="cv-date">2018/09/20</span><span class="cv-text">社團法人台灣智慧自動化與機器人協會 演講</span></li>
+            <li class="cv-item"><span class="cv-date">2018/09/13</span><span class="cv-text">勞動部勞動力發展署高屏澎東分署 演講</span></li>
+            <li class="cv-item"><span class="cv-date">2018/03/28</span><span class="cv-text">臺科自控所 書報討論演講</span></li>
+          </ul>
+        </details>
+        <details class="cv-group">
+          <summary>產業公協會與培訓課程（9 筆）</summary>
+          <ul class="cv-list">
+            <li class="cv-item"><span class="cv-date">2020/07/23–2020/07/24</span><span class="cv-text">培訓課程：〈使用 FPGA 實現工業自動化控制晶片設計〉</span></li>
+            <li class="cv-item"><span class="cv-date">2020/06/04</span><span class="cv-text">TEEIA 授課：〈自動化光學檢測與嵌入式機器視覺〉</span></li>
+            <li class="cv-item"><span class="cv-date">2019/10/30</span><span class="cv-text">TAIROA 授課：〈視覺感測技術與 AI 影像處理應用實務〉</span></li>
+            <li class="cv-item"><span class="cv-date">2019/08/29</span><span class="cv-text">TAIROA 授課：〈視覺感測技術與 AI 影像處理應用實務〉</span></li>
+            <li class="cv-item"><span class="cv-date">2018/10/24</span><span class="cv-text">TEEIA 〈機器視覺課程〉</span></li>
+            <li class="cv-item"><span class="cv-date">2018/05/31</span><span class="cv-text">TEEIA 〈機器視覺課程〉</span></li>
+            <li class="cv-item"><span class="cv-date">2017/09/04</span><span class="cv-text">臺中工業區 〈機器視覺課程〉</span></li>
+            <li class="cv-item"><span class="cv-date">2017/09/01</span><span class="cv-text">新北產業園區 〈機器視覺課程〉</span></li>
+            <li class="cv-item"><span class="cv-date">2017/05/11</span><span class="cv-text">TEEIA 〈機器視覺課程〉</span></li>
+          </ul>
+        </details>
       </section>
 
       <section class="profile-card profile-card--wide" aria-labelledby="sec-papers">
