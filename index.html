@@ -284,6 +284,7 @@
       font-weight: 600;
       font-size: 1.02rem;
       line-height: 1.55;
+      writing-mode: horizontal-tb;
       overflow-wrap: anywhere;
       transition: color 0.16s ease;
     }
@@ -573,25 +574,40 @@
         padding: 14px;
       }
 
+      /* 手機版：標題獨佔第一列，縮圖與漫畫版改排在下方 */
       .post-row {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 76px;
-        align-items: start;
-        gap: 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
       }
 
       .post-link {
-        font-size: 0.96rem;
-        line-height: 1.5;
+        width: 100%;
+        font-size: 0.98rem;
+        line-height: 1.55;
+        writing-mode: horizontal-tb;
       }
 
       .post-link::after {
         display: none;
       }
 
+      .post-thumb-link {
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 10px;
+        align-self: flex-start;
+        padding: 6px 10px 6px 6px;
+        border-radius: 10px;
+        background: #ffffff;
+        border: 1px solid var(--border);
+      }
+
       .post-thumb {
-        width: 76px;
-        height: 57px;
+        width: 64px;
+        height: 48px;
       }
     }
   </style>
