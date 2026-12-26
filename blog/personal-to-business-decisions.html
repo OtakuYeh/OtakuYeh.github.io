@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>從專才到創業家：由個人決策進入企業決策的認知躍遷</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e7eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Semantic & Focus */
+      --positive: #2b6e52;
+      --positive-soft: #e6f0ec;
+      --warning: #785008;
+      --focus: #1f4e5f;
+
+      /* Fonts (Traditional Chinese primary + Briefing editorial voices) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --button-border: 1px solid var(--data-context);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Briefing Dossier Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+    .dossier-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.18;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 58ch;
+    }
+
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-top: var(--space-md);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-deck {
+      font-weight: 600;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0;
+      max-width: 65ch;
+    }
+
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose strong {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .prose-highlight {
+      background-color: var(--tertiary-soft);
+      color: var(--tertiary);
+      padding: 0 var(--space-xs);
+      border-radius: var(--badge-radius);
+      font-weight: 600;
+    }
+
+    /* Quick Jump Index Bar */
+    .briefing-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-top: var(--card-border);
+      border-bottom: var(--card-border);
+    }
+    .nav-anchor {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-decoration: none;
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-anchor:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+    }
+
+    /* Crisp White Figure Cards */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .figure-card .card-kicker {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+    }
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.625rem);
+      line-height: 1.3;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      margin: 0;
+    }
+    .figure-card .caption {
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Warm Stone Sidebar / Callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-box blockquote {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+    .aside-caption {
+      margin-top: var(--space-sm);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    /* Split Narrative + Interactive Layout */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .split-layout-reverse {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: var(--button-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .btn-active:hover:not(:disabled) {
+      background: var(--secondary);
+    }
+    .btn-warn-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .tag-chip-slate {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-chip-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    /* Interactive Paradox Module */
+    .paradox-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    .svg-frame {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+    }
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Role Table & Cards */
+    .data-table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    .briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9375rem;
+    }
+    .briefing-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      padding: var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container-low);
+    }
+    .briefing-table td {
+      padding: var(--space-md);
+      border-bottom: var(--card-border);
+      vertical-align: top;
+    }
+    .briefing-table tr:last-child td {
+      border-bottom: none;
+    }
+    .briefing-table tr.row-highlight {
+      background: var(--secondary-soft);
+    }
+
+    /* Range Controls */
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .control-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+    .control-val {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Radar SVG Interactive */
+    .radar-container {
+      min-height: 320px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .radar-polygon {
+      transition: points var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .axis-btn-node {
+      cursor: pointer;
+      transition: transform var(--dur-micro) var(--ease-out);
+    }
+
+    /* Neurochemicals Strip */
+    .neuro-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(155px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .neuro-chip {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .neuro-chip:hover {
+      background: var(--surface-container);
+    }
+    .neuro-chip[aria-pressed="true"] {
+      background: var(--secondary-soft);
+      box-shadow: inset 3px 0 0 var(--secondary);
+    }
+    .neuro-name {
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .neuro-en {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* 14 Takeaways Checklist */
+    .tally-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .tally-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+    .tally-num {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.75rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .takeaway-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .takeaway-row {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .takeaway-idx {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .takeaway-text {
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .tier-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .tier-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: var(--card-border);
+      background: var(--background);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .tier-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .tier-btn[data-active="true"][data-tier="insight"] {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .tier-btn[data-active="true"][data-tier="tacit"] {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .tier-btn[data-active="true"][data-tier="owned"] {
+      background: var(--positive-soft);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    /* Scroll reveal */
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+
+    /* Footer */
+    .colophon {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    .status-note {
+      font-size: 0.875rem;
+      color: var(--positive);
+      font-weight: 600;
+      min-height: 1.4em;
+    }
+
+    /* Container queries & mobile breakpoints */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 560px) {
+      .paradox-panel { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .split-layout,
+      .split-layout-reverse {
+        grid-template-columns: 1fr;
+      }
+      .takeaway-row {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      .tier-group {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .paradox-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- OPENING DOSSIER HEADER -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="dossier-pill">商管筆記 BRIEFING</span>
+          <span class="dossier-meta">《一個工程師的管理之旅》· 商管課程（十二）模組三 · 2024 年 4 月 16 日</span>
+        </div>
+        <span class="dossier-code">MODULE 03 // PART 02</span>
+      </div>
+
+      <h1 class="title">從專才到創業家：由個人決策進入企業決策的認知躍遷</h1>
+      <p class="standfirst">
+        假日早晨一個半小時的高密度課堂裡，記錄了一位工程背景創業者走向 MBA 的關鍵提問：當個人專業進入組織與市場，什麼決定了「沒有退路」的企業決策？而大腦的創造力又是如何被刻意訓練出來的？
+      </p>
+
+      <nav class="briefing-nav" aria-label="章節快速導覽">
+        <a class="nav-anchor" href="#sec-paradox"><span class="index-num">00</span>決策悖論</a>
+        <a class="nav-anchor" href="#sec-roles"><span class="index-num">01</span>角色與退路</a>
+        <a class="nav-anchor" href="#sec-perspectives"><span class="index-num">02</span>三大視角互補</a>
+        <a class="nav-anchor" href="#sec-neuro"><span class="index-num">03</span>ACC 腦科學與心流</a>
+        <a class="nav-anchor" href="#sec-knowledge"><span class="index-num">04</span>十四點知識盤點</a>
+      </nav>
+    </header>
+
+    <!-- KEY METRICS / FORMULAS -->
+    <section class="card-grid" aria-label="核心公式與觀點摘要">
+      <article class="figure-card">
+        <div class="card-kicker">
+          <span class="index-num">01 / VALUE EQUATION</span>
+          <span class="tag-chip tag-chip-slate">職涯複利</span>
+        </div>
+        <p class="value">職涯發展思維 × 時間 = 價值</p>
+        <p class="caption">每個人的價值同時是「硬實力」與「軟實力」的總和；思維高度決定長期累積斜率。</p>
+      </article>
+
+      <article class="figure-card">
+        <div class="card-kicker">
+          <span class="index-num">02 / COLLECTIVE WISDOM</span>
+          <span class="tag-chip">組織躍遷</span>
+        </div>
+        <p class="value">協作是通才的專業</p>
+        <p class="caption">個人決策與企業決策最大的差異，在於能否運用「集體智慧」創造競爭優勢。</p>
+      </article>
+
+      <article class="figure-card">
+        <div class="card-kicker">
+          <span class="index-num">03 / BRAIN ENGINE</span>
+          <span class="tag-chip tag-chip-positive">可訓練機制</span>
+        </div>
+        <p class="value">前扣帶皮層 (ACC)</p>
+        <p class="caption">透過突顯網絡在「想像力網絡」與「注意力網絡」之間切換，啟動創造力與心流。</p>
+      </article>
+    </section>
+
+    <!-- SECTION 00: PARADOX & RISK HOOK -->
+    <section id="sec-paradox" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">00</span>
+          <span class="dossier-meta">課堂起點 · FUNDAMENTAL PARADOXES</span>
+        </div>
+        <span class="dossier-code">CAUSALITY &amp; RISK</span>
+      </div>
+
+      <div>
+        <h2 class="section-heading">雞生蛋需要時間，蛋生雞卻需要理解</h2>
+        <p class="section-deck">進入企業決策前，必須先看清「因果、風險與工具依賴」三個底層悖論。</p>
+      </div>
+
+      <div class="figure-card card-wrapper">
+        <div class="btn-row" role="tablist" aria-label="切換底層決策悖論">
+          <button type="button" class="btn btn-active" id="tab-paradox-egg" onclick="selectParadox('egg')">01 雞生蛋 vs. 蛋生雞</button>
+          <button type="button" class="btn" id="tab-paradox-risk" onclick="selectParadox('risk')">02 機會與風險一體兩面</button>
+          <button type="button" class="btn" id="tab-paradox-net" onclick="selectParadox('net')">03 工具依賴與認知制約</button>
+        </div>
+
+        <div class="paradox-panel" style="margin-top: var(--space-md);">
+          <div class="svg-frame" id="paradox-svg-box" aria-live="polite">
+            <!-- Rendered by JS -->
+          </div>
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <h3 id="paradox-title" style="font-family: var(--font-headline); margin: 0; font-size: 1.35rem;"></h3>
+            <p id="paradox-body" class="prose"></p>
+            <div class="aside-box" style="padding: var(--space-md);">
+              <strong style="display: block; font-size: 0.875rem; color: var(--secondary); margin-bottom: var(--space-xs);">決策啟示</strong>
+              <span id="paradox-takeaway" style="font-size: 0.9375rem;"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: ENTREPRENEUR VS PROFESSIONAL MANAGER -->
+    <section id="sec-roles" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">角色與責任 · ROLE &amp; COMMITMENT</span>
+        </div>
+        <span class="dossier-code">NO RETREAT</span>
+      </div>
+
+      <div>
+        <h2 class="section-heading">有退路的「職業家」，與沒有退路的「創業家」</h2>
+        <p class="section-deck">持續成功的創業者才是創業家；當專才走向通才，能協作才是真正的價值所在。</p>
+      </div>
+
+      <div class="split-layout">
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <p class="prose">
+            走純技術「專才」路線出身的人，早年聽到「協作是通才的專業」時，往往會嗤之以鼻。然而進修商管後才看清：個人單打獨鬥只能累積個人產出，企業決策仰賴的卻是跨領域的<strong>集體智慧</strong>。
+          </p>
+          <p class="prose">
+            作者公司過去被上市公司投資時，由母公司總經理來擔任董事長，對方一句直白的話，道破了「專業經理人」與「創業者」最本質的鴻溝：
+          </p>
+          <aside class="aside-box" aria-label="董事長原話引述">
+            <blockquote>
+              「我是專業經理人，今天這間公司待不下去、我最多就換一間公司蹲；但你們創業的人不一樣，你們沒有退路，這間公司代表的就是你們自己，我只是暫時來當董事長而已，以後還是要看你們自己表演。」
+            </blockquote>
+            <p class="aside-caption">—— 上市公司總經理兼任新創董事長對創辦團隊的提醒</p>
+          </aside>
+        </div>
+
+        <div class="figure-card">
+          <div class="card-kicker">
+            <span class="index-num">ROLE SPECTRUM</span>
+            <span class="tag-chip tag-chip-slate">點擊切換比較維度</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-active" id="role-btn-all" onclick="highlightRole('all')">全部角色對照</button>
+            <button type="button" class="btn" id="role-btn-pro" onclick="highlightRole('pro')">職業經理人</button>
+            <button type="button" class="btn" id="role-btn-founder" onclick="highlightRole('founder')">創業者／創業家</button>
+          </div>
+          <div class="data-table-wrap">
+            <table class="briefing-table">
+              <thead>
+                <tr>
+                  <th>比較維度</th>
+                  <th>職業經理人（職業家）</th>
+                  <th>創業者 → 創業家</th>
+                </tr>
+              </thead>
+              <tbody id="role-table-body">
+                <tr data-role="pro">
+                  <td><strong>退路機制</strong></td>
+                  <td>有退路：待不下去可換一間公司任職</td>
+                  <td>沒有退路：公司本身即代表創辦人自己</td>
+                </tr>
+                <tr data-role="founder">
+                  <td><strong>成功門檻</strong></td>
+                  <td>在既有組織框架內達成階段績效</td>
+                  <td>「持續成功」的創業者，才足以稱為創業家</td>
+                </tr>
+                <tr data-role="founder">
+                  <td><strong>決策性質</strong></td>
+                  <td>局部功能或事業部優化決策</td>
+                  <td>仰賴集體智慧與全盤視角的企業生存決策</td>
+                </tr>
+                <tr data-role="pro">
+                  <td><strong>能力重心</strong></td>
+                  <td>高度專業分工與管理執行力</td>
+                  <td>由專才走向通才，以「協作」串連軟硬實力</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Value Compounding Interactive Sandbox -->
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <div class="dossier-left">
+            <span class="index-num">INTERACTIVE MODEL</span>
+            <span class="dossier-meta">個人價值與職涯複利模型（概念權重推演）</span>
+          </div>
+        </div>
+        <div class="split-layout">
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="slider-hard">硬實力（工程技術／專業基礎）</label>
+                <span class="control-val" id="val-hard">7 / 10</span>
+              </div>
+              <input type="range" id="slider-hard" min="1" max="10" value="7" oninput="updateValueModel()">
+            </div>
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="slider-soft">軟實力（通才協作／溝通統合）</label>
+                <span class="control-val" id="val-soft">5 / 10</span>
+              </div>
+              <input type="range" id="slider-soft" min="1" max="10" value="5" oninput="updateValueModel()">
+            </div>
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="slider-mindset">職涯發展思維（企業全局視角）</label>
+                <span class="control-val" id="val-mindset">6 / 10</span>
+              </div>
+              <input type="range" id="slider-mindset" min="1" max="10" value="6" oninput="updateValueModel()">
+            </div>
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="slider-time">時間投入與持續複利（年數）</label>
+                <span class="control-val" id="val-time">8 年</span>
+              </div>
+              <input type="range" id="slider-time" min="1" max="15" value="8" oninput="updateValueModel()">
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="svg-frame" style="min-height: 220px;" id="value-chart-box">
+              <!-- Rendered by JS -->
+            </div>
+            <p class="caption" id="value-diagnosis" style="margin: 0; font-weight: 600; color: var(--secondary);"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: THREE PERSPECTIVES & COMPLEMENTARITY -->
+    <section id="sec-perspectives" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">資訊拼圖 · THREE PERSPECTIVES</span>
+        </div>
+        <span class="dossier-code">COMPLEMENTARITY</span>
+      </div>
+
+      <div>
+        <h2 class="section-heading">創業者需要三大視角，而投資人剛好補上缺失的一角</h2>
+        <p class="section-deck">把「第一手資訊、宏觀視角、客戶與競爭對手視角」攤在同一個平面上，才會看見為什麼創業者與投資人天生互補。</p>
+      </div>
+
+      <div class="split-layout-reverse">
+        <div class="figure-card">
+          <div class="card-kicker">
+            <span class="index-num">PERSPECTIVE RADAR</span>
+            <span class="tag-chip">切換視角配置</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn-active" id="persp-btn-founder" onclick="setPerspectiveMode('founder')">產業背景創業者</button>
+            <button type="button" class="btn" id="persp-btn-investor" onclick="setPerspectiveMode('investor')">專業投資人</button>
+            <button type="button" class="btn" id="persp-btn-overlay" onclick="setPerspectiveMode('overlay')">雙軌互補疊圖</button>
+            <button type="button" class="btn" id="persp-btn-shared" onclick="setPerspectiveMode('shared')">資訊共享後</button>
+          </div>
+
+          <div class="radar-container" id="radar-svg-wrap">
+            <!-- Interactive SVG Radar rendered by JS -->
+          </div>
+          <p class="caption" style="margin: 0;">點擊圖上四個端點或上方按鈕，檢視各類角色在四大決策維度的資訊掌握差異。</p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div class="figure-card" style="background: var(--surface-container);">
+            <div class="card-kicker">
+              <span class="index-num" id="persp-detail-code">PROFILE // FOUNDER</span>
+              <span class="tag-chip tag-chip-slate" id="persp-detail-tag">實務視角優勢</span>
+            </div>
+            <h3 id="persp-detail-title" style="font-family: var(--font-headline); margin: 0; font-size: 1.35rem;"></h3>
+            <p id="persp-detail-desc" class="prose"></p>
+          </div>
+
+          <p class="prose">
+            作者反思自身經驗時坦言：只要是產業內的從業人士、常跟不同客戶溝通，要收集<strong>「第一手資訊」</strong>與<strong>「客戶視角」</strong>並不困難；但<strong>「宏觀視角」</strong>一直是自己最欠缺的部分，更別提<strong>「競爭對手的視角」</strong>。
+          </p>
+          <p class="prose">
+            有趣的是，他近年為了做小額投資而補強經濟學、國家發展、產業分析與財報分析時，才猛然意識到：<strong>原來創業者同樣需要宏觀視角。</strong>反過來看，投資人每天都在研究宏觀趨勢與競爭對手，卻極難探訪到產業內的第一手資訊與客戶真實聲音——兩者資訊共享，恰恰構成互補的集體智慧。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: NEUROSCIENCE OF CREATIVITY (ACC & FLOW) -->
+    <section id="sec-neuro" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">腦科學與心流 · NEUROSCIENCE OF CREATIVITY</span>
+        </div>
+        <span class="dossier-code">ACC SWITCHING</span>
+      </div>
+
+      <div>
+        <h2 class="section-heading">創造力可以被訓練：前扣帶皮層 (ACC) 與「餘裕／匱乏」的雙網絡切換</h2>
+        <p class="section-deck">想像力需要足夠的知識儲備——你沒辦法創認知以外的業，也無法賺認知以外的錢。</p>
+      </div>
+
+      <p class="prose">
+        近年無論健身訓練、學習效率或習慣養成，常以腦科學角度切入；但課堂上 William 分享的觀點讓作者大開眼界：<strong>創造力不是玄學，而是可以被訓練的生理機制。</strong>學術界已經證實，大腦的<strong>「突顯網絡」</strong>透過<strong>前扣帶皮層 (ACC)</strong>，讓人類在<strong>「想像力網絡」</strong>與<strong>「注意力網絡」</strong>之間相互切換。
+      </p>
+
+      <div class="figure-card">
+        <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+          <div class="dossier-left">
+            <span class="index-num">ACC SIMULATOR</span>
+            <span class="dossier-meta">前扣帶皮層網絡切換模擬器</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="applyAccPreset('slack')">情境：適度餘裕</button>
+            <button type="button" class="btn" onclick="applyAccPreset('scarcity')">情境：適度匱乏</button>
+            <button type="button" class="btn btn-primary" onclick="applyAccPreset('flow')">情境：心流最佳切換</button>
+            <button type="button" class="btn" onclick="applyAccPreset('low_know')">情境：認知儲備不足</button>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div class="svg-frame" style="min-height: 290px;" id="acc-svg-box">
+            <!-- Interactive Brain Network SVG -->
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="acc-motivation">1. 動機引擎強度（內在驅動力）</label>
+                <span class="control-val" id="acc-mot-val">8 / 10</span>
+              </div>
+              <input type="range" id="acc-motivation" min="1" max="10" value="8" oninput="updateAccModel()">
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="acc-knowledge">2. 知識儲備厚度（認知邊界）</label>
+                <span class="control-val" id="acc-know-val">8 / 10</span>
+              </div>
+              <input type="range" id="acc-knowledge" min="1" max="10" value="8" oninput="updateAccModel()">
+            </div>
+
+            <div class="control-group">
+              <div class="control-header">
+                <label class="control-label" for="acc-tension">3. 心理資源光譜（匱乏聚焦 ↔ 餘裕發散）</label>
+                <span class="control-val" id="acc-ten-val">平衡切換 (0)</span>
+              </div>
+              <input type="range" id="acc-tension" min="-5" max="5" value="0" oninput="updateAccModel()">
+            </div>
+
+            <div class="aside-box" style="padding: var(--space-md);">
+              <div class="card-kicker" style="margin-bottom: var(--space-xs);">
+                <span class="index-num" id="acc-state-badge">STATE // FLOW</span>
+                <span class="tag-chip tag-chip-positive" id="acc-state-tag">最佳狀態</span>
+              </div>
+              <strong id="acc-state-title" style="display: block; font-size: 1.0625rem; margin-bottom: var(--space-xs);"></strong>
+              <p id="acc-state-desc" style="margin: 0; font-size: 0.9375rem; color: var(--on-surface);"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 Neurochemicals Reference -->
+      <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+        <div class="card-kicker">
+          <span class="index-num">NEUROCHEMICALS CONTEXT</span>
+          <span class="dossier-meta">原文提及討論情緒、學習效率與習慣養成的六種腦內化學物質（點擊展開筆記）</span>
+        </div>
+        <div class="neuro-grid" id="neuro-grid">
+          <button type="button" class="neuro-chip" aria-pressed="true" onclick="selectNeuro('dopamine', this)">
+            <span class="neuro-name">多巴胺</span>
+            <span class="neuro-en">Dopamine</span>
+          </button>
+          <button type="button" class="neuro-chip" aria-pressed="false" onclick="selectNeuro('endorphin', this)">
+            <span class="neuro-name">腦內啡</span>
+            <span class="neuro-en">Endorphin</span>
+          </button>
+          <button type="button" class="neuro-chip" aria-pressed="false" onclick="selectNeuro('serotonin', this)">
+            <span class="neuro-name">血清素</span>
+            <span class="neuro-en">Serotonin</span>
+          </button>
+          <button type="button" class="neuro-chip" aria-pressed="false" onclick="selectNeuro('oxytocin', this)">
+            <span class="neuro-name">催產素</span>
+            <span class="neuro-en">Oxytocin</span>
+          </button>
+          <button type="button" class="neuro-chip" aria-pressed="false" onclick="selectNeuro('cortisol', this)">
+            <span class="neuro-name">皮質醇</span>
+            <span class="neuro-en">Cortisol</span>
+          </button>
+          <button type="button" class="neuro-chip" aria-pressed="false" onclick="selectNeuro('norepinephrine', this)">
+            <span class="neuro-name">正腎上腺素</span>
+            <span class="neuro-en">Norepinephrine</span>
+          </button>
+        </div>
+        <div class="figure-card" id="neuro-detail-box" style="padding: var(--space-md) var(--space-lg);">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: THREE KNOWLEDGE TIERS & 14 CLASSROOM TAKEAWAYS -->
+    <section id="sec-knowledge" class="section-block reveal-section">
+      <div class="dossier-bar">
+        <div class="dossier-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">知識結構盤點 · THREE TIERS OF KNOWLEDGE</span>
+        </div>
+        <span class="dossier-code">14 KEY NOTES</span>
+      </div>
+
+      <div>
+        <h2 class="section-heading">把課堂的「見識」，沉澱為「你自己的知識」</h2>
+        <p class="section-deck">假日早晨灌進腦袋的十四個重點，唯有透過當晚復盤與自身經驗重構，才不會只是聽過就忘的見識。</p>
+      </div>
+
+      <div class="card-grid">
+        <article class="figure-card">
+          <div class="card-kicker">
+            <span class="index-num">TIER 01</span>
+            <span class="tag-chip">見識類知識</span>
+          </div>
+          <p class="value">打開視野邊界</p>
+          <p class="caption">例如第一次聽聞「創造力可透過 ACC 訓練」、或是知道《深度工作力》與宏觀視角的存在。</p>
+        </article>
+        <article class="figure-card">
+          <div class="card-kicker">
+            <span class="index-num">TIER 02</span>
+            <span class="tag-chip tag-chip-slate">隱藏性知識</span>
+          </div>
+          <p class="value">實作與默會體感</p>
+          <p class="caption">難以純靠投影片傳授的知識，例如與客戶對話的臨場直覺、跨部門通才協作的火候。</p>
+        </article>
+        <article class="figure-card">
+          <div class="card-kicker">
+            <span class="index-num">TIER 03</span>
+            <span class="tag-chip tag-chip-positive">你自己的知識</span>
+          </div>
+          <p class="value">內化後的決策結構</p>
+          <p class="caption">如同作者課後當晚立刻撰寫「創業家與職業家的異同」心得，將外來資訊接回自己的經驗網絡。</p>
+        </article>
+      </div>
+
+      <!-- Interactive 14-Point Tracker -->
+      <div class="figure-card">
+        <div class="dossier-bar">
+          <div class="dossier-left">
+            <span class="index-num">SELF-AUDIT // 14 POINTS</span>
+            <span class="dossier-meta">標記每項課堂重點目前屬於你的哪一層知識（狀態會自動儲存）</span>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="exportAuditNotes()">匯出盤點摘要</button>
+            <button type="button" class="btn" id="btn-reset-audit" onclick="resetAudit(this)">重置盤點</button>
+          </div>
+        </div>
+
+        <div class="tally-bar" style="margin-bottom: var(--space-md);">
+          <div class="tally-item">
+            <div class="dossier-meta">見識類知識</div>
+            <div class="tally-num" id="count-insight">0</div>
+          </div>
+          <div class="tally-item">
+            <div class="dossier-meta">隱藏性知識</div>
+            <div class="tally-num" id="count-tacit">0</div>
+          </div>
+          <div class="tally-item">
+            <div class="dossier-meta">你自己的知識</div>
+            <div class="tally-num" style="color: var(--positive);" id="count-owned">0</div>
+          </div>
+          <div class="tally-item">
+            <div class="dossier-meta">尚未分類</div>
+            <div class="tally-num" style="color: var(--on-surface-variant);" id="count-unassigned">14</div>
+          </div>
+        </div>
+
+        <div class="btn-row" style="margin-bottom: var(--space-md);">
+          <button type="button" class="btn btn-active" id="filter-all" onclick="filterTakeaways('all')">全部 14 點</button>
+          <button type="button" class="btn" id="filter-decision" onclick="filterTakeaways('decision')">決策與風險</button>
+          <button type="button" class="btn" id="filter-role" onclick="filterTakeaways('role')">角色與視野</button>
+          <button type="button" class="btn" id="filter-brain" onclick="filterTakeaways('brain')">學習與創造力</button>
+        </div>
+
+        <p id="audit-status-msg" class="status-note" aria-live="polite"></p>
+
+        <div class="takeaway-list" id="takeaway-list">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <aside class="aside-box">
+        <strong>作者的課後體悟：進修的三個前提</strong>
+        <p style="margin: var(--space-xs) 0 0;">
+          在假日早晨一個半小時內吸收這十四項高密度觀點相當吃力，甚至像《深度工作力》這類書翻過後也還啃不下去；但作者也因此更加確信：有心進修除了要有<strong>時間</strong>，還要有<strong>健康的身體</strong>以及<strong>清楚的腦袋</strong>，才能在當晚把課堂刺激轉化為屬於自己的思考資產。
+        </p>
+      </aside>
+    </section>
+
+    <footer class="colophon">
+      <strong>資料來源與編製說明</strong>
+      <span>原文出處：《一個工程師的管理之旅》網誌〈商管課程（十二）模組三「由個人決策進入企業決策 2」〉（2024 年 4 月 16 日）。</span>
+      <span>本互動簡報依據原文十四點課堂紀錄、課後反思與董事長對話實錄編排，僅以概念權重與模型結構輔助理解，未虛構任何財務或個人歷史數據。</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // =========================================================================
+    // DATA (Using backtick template literals for all strings)
+    // =========================================================================
+    const PARADOX_DATA = {
+      egg: {
+        title: `雞生蛋需要「時間」、蛋生雞需要「理解」`,
+        body: `課堂提問「雞生蛋、蛋生雞該如何詮釋？」本質在於區分「已知母體的產出」與「未知本體的辨識」：雞生出來的蛋，基本上應該就是雞蛋，從雞到蛋的演化只需要時間；可是蛋孵化出來的不見得是雞，因為在缺乏理解的前提下，我們根本不知道手上的這顆蛋究竟是不是雞蛋。`,
+        takeaway: `做企業決策時，不能把眼前的「蛋」（新機會或現成資源）理所當然當成雞蛋；缺乏深層理解就投入時間，孵出來的往往是意料之外的結果。`
+      },
+      risk: {
+        title: `機會跟風險是一體兩面`,
+        body: `許多工程師習慣追求確定性與零錯誤，然而在商業與創業決策中，完全沒有風險的領域通常早已被充分競爭、無利可圖。「有風險的地方才會有機會」，關鍵不在於消滅所有風險，而是辨識哪些風險能被自身理解與集體智慧所承擔。`,
+        takeaway: `從個人決策跨入企業決策，必須從「規避風險」轉向「定價與駕馭風險」。`
+      },
+      net: {
+        title: `沒網路就不會做事，等於被網路所制約`,
+        body: `當工作者或團隊過度依賴單一外部工具或既有環境（例如沒有網路連線就無法思考與推進工作），表面上是效率提升，實質上卻是行為與思考主體被工具所制約。面對變動環境，必須保留獨立推演與回歸本質的能力。`,
+        takeaway: `檢視日常工作流：工具是為了放大人的判斷，而不是取代大腦的基礎運作。`
+      }
+    };
+
+    const PERSPECTIVE_MODES = {
+      founder: {
+        code: `PROFILE // FOUNDER`,
+        tag: `產業實務優勢`,
+        title: `產業出身創業者：掌握第一線，卻容易缺宏觀`,
+        desc: `常在產業內打滾、頻繁與客戶溝通的工程師或從業者，不難取得「第一手資訊」與「客戶視角」。但相對容易忽略總體經濟、國家政策、產業鏈結構與競爭對手的全盤動態。`,
+        scoresA: [88, 85, 35, 40],
+        scoresB: null
+      },
+      investor: {
+        code: `PROFILE // INVESTOR`,
+        tag: `外部全局優勢`,
+        title: `專業投資人：擅長宏觀與競品，難窺第一線細節`,
+        desc: `投資人日常訓練就是分析國家發展、產業報告、財報結構與競爭對手消長，因此「宏觀視角」與「競爭對手視角」極強；然而沒有實際營運與跑客戶，極難探訪到真實的「第一手資訊」與「客戶視角」。`,
+        scoresA: null,
+        scoresB: [32, 35, 90, 86]
+      },
+      overlay: {
+        code: `PROFILE // COMPARE`,
+        tag: `對角線互補`,
+        title: `創業者 × 投資人：剛好補齊彼此看不見的盲區`,
+        desc: `將兩者的資訊輪廓疊加，會發現「第一手＋客戶」與「宏觀＋競爭對手」正好形成對角互補。這也是為什麼創業者與投資人之間可以是高度互補的合作關係，透過資訊共享大幅降低盲區。`,
+        scoresA: [88, 85, 35, 40],
+        scoresB: [32, 35, 90, 86]
+      },
+      shared: {
+        code: `PROFILE // COLLECTIVE`,
+        tag: `集體智慧成型`,
+        title: `資訊共享後的企業決策邊界`,
+        desc: `當創業者主動補齊經濟學、財報與競品分析（如作者透過小額投資培養宏觀基礎），並與外部投資人交換第一線產業洞察，組織就能建立完整的四維決策護城河，發揮集體智慧的競爭優勢。`,
+        scoresA: [90, 88, 84, 82],
+        scoresB: [88, 86, 88, 86]
+      }
+    };
+
+    const AXIS_DETAILS = [
+      { name: `第一手資訊`, note: `來自產線、研發與市場現場的即時真實訊號，產業從業人員最容易直接取得。` },
+      { name: `客戶視角`, note: `透過持續與不同客戶溝通所理解的痛點、採購邏輯與真實使用情境。` },
+      { name: `宏觀視角`, note: `包含經濟學基礎、國家發展狀況、產業週期分析與財務報表解讀能力。` },
+      { name: `競爭對手視角`, note: `跳脫自家產品本位，客觀評估同業與潛在對手的定價、佈局與替代威脅。` }
+    ];
+
+    const NEURO_INFO = {
+      dopamine: {
+        name: `多巴胺 (Dopamine)`,
+        desc: `在作者關注的習慣養成、學習效率與動力機制中，多巴胺扮演「期待獎賞與推進目標」的關鍵驅動角色，是啟動動機引擎的重要訊號。`
+      },
+      endorphin: {
+        name: `腦內啡 (Endorphin)`,
+        desc: `常見於健身訓練與高強度挑戰後的身心調節，能緩解壓力與不適感，幫助進修者維持良好的身體狀態與持續力。`
+      },
+      serotonin: {
+        name: `血清素 (Serotonin)`,
+        desc: `與穩定情緒與好心情密切相關；課堂最後特別提醒「讓自己有個好心情、要有餘裕」，正是穩定大腦創造環境的基礎。`
+      },
+      oxytocin: {
+        name: `催產素 (Oxytocin)`,
+        desc: `與人際連結、信任感及團隊協作息息相關，呼應企業決策中「通才協作」與「集體智慧」的軟實力維度。`
+      },
+      cortisol: {
+        name: `皮質醇 (Cortisol)`,
+        desc: `壓力反應相關荷爾蒙。適度壓力與「匱乏感」能拉高警覺與專注力，但長期過高則會壓縮思考「餘裕 (slack)」，阻礙想像力網絡運作。`
+      },
+      norepinephrine: {
+        name: `正腎上腺素 (Norepinephrine)`,
+        desc: `調節警覺度與專注力，協助注意力網絡快速聚焦於當下任務，與「適度匱乏提升專注」及進入心流節奏有關。`
+      }
+    };
+
+    const TAKEAWAYS = [
+      { id: 1, cat: `decision`, text: `雞生蛋需要「時間」、蛋生雞需要「理解」——不知道這顆蛋是不是雞蛋，孵出來的不見得是雞。` },
+      { id: 2, cat: `decision`, text: `機會跟風險是一體兩面，有風險的地方才會有機會。` },
+      { id: 3, cat: `role`, text: `「持續成功」的創業者才是創業家；不能停留在單次創業嘗試。` },
+      { id: 4, cat: `decision`, text: `沒網路就不會做事，就等於被網路所制約。` },
+      { id: 5, cat: `brain`, text: `課堂提及《深度工作力》，即使暫時翻不下去，仍列為後續深度閱讀追蹤項目。` },
+      { id: 6, cat: `role`, text: `重視「集體智慧」的競爭優勢——這是個人決策跟企業決策最大的差異。` },
+      { id: 7, cat: `role`, text: `創業者必備三視角：(1) 第一手資訊；(2) 宏觀視角；(3) 客戶與競爭對手的視角。` },
+      { id: 8, cat: `role`, text: `職涯發展思維 × 時間 = 價值（且個人價值是硬實力與軟實力的總和）。` },
+      { id: 9, cat: `brain`, text: `心流 (Flow) 是一種意識的最佳狀態。` },
+      { id: 10, cat: `brain`, text: `找到自己的動機引擎，堅持終身學習，並了解「創造力」是如何形成的。` },
+      { id: 11, cat: `brain`, text: `知識分為三種：(1) 見識類知識；(2) 隱藏性知識；(3) 你自己的知識。` },
+      { id: 12, cat: `brain`, text: `創造力可被訓練：由前扣帶皮層 (ACC) 透過突顯網絡，在「想像力網絡」與「注意力網絡」間切換。` },
+      { id: 13, cat: `brain`, text: `讓前扣帶皮層活躍的三要素：強烈的動機、適度的休息，以及足夠多的知識儲備。` },
+      { id: 14, cat: `brain`, text: `讓自己有個好心情、擴大自己的視野、保有「餘裕 (slack)」與孤獨感。` }
+    ];
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let appState = {
+      paradox: 'egg',
+      perspective: 'founder',
+      selectedAxis: 0,
+      roleFilter: 'all',
+      filterCat: 'all',
+      audit: {},
+      acc: { motivation: 8, knowledge: 8, tension: 0 },
+      valueModel: { hard: 7, soft: 5, mindset: 6, time: 8 }
+    };
+
+    // =========================================================================
+    // PERSISTENCE HELPERS
+    // =========================================================================
+    async function saveAppState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback in non-host previews
+        }
+      }
+    }
+
+    // =========================================================================
+    // SECTION 00: PARADOX MODULE
+    // =========================================================================
+    function selectParadox(key) {
+      if (!PARADOX_DATA[key]) return;
+      appState.paradox = key;
+
+      ['egg', 'risk', 'net'].forEach(function (k) {
+        const btn = document.getElementById('tab-paradox-' + k);
+        if (btn) {
+          if (k === key) btn.classList.add('btn-active');
+          else btn.classList.remove('btn-active');
+        }
+      });
+
+      const titleEl = document.getElementById('paradox-title');
+      const bodyEl = document.getElementById('paradox-body');
+      const takeEl = document.getElementById('paradox-takeaway');
+      const svgBox = document.getElementById('paradox-svg-box');
+
+      if (titleEl) titleEl.textContent = PARADOX_DATA[key].title;
+      if (bodyEl) bodyEl.textContent = PARADOX_DATA[key].body;
+      if (takeEl) takeEl.textContent = PARADOX_DATA[key].takeaway;
+
+      if (svgBox) {
+        if (key === 'egg') {
+          svgBox.innerHTML = `
+            <svg viewBox="0 0 360 190" role="img" aria-label="雞生蛋與蛋生雞的因果示意圖">
+              <rect x="14" y="24" width="110" height="58" rx="4" style="fill: var(--secondary-soft); stroke: var(--data-1); stroke-width: 1.5;"/>
+              <text x="69" y="48" text-anchor="middle" style="fill: var(--on-surface); font-size: 13px; font-weight: 700;">已知：雞</text>
+              <text x="69" y="68" text-anchor="middle" style="fill: var(--secondary); font-size: 11px;">確定本質</text>
+
+              <line x1="124" y1="53" x2="218" y2="53" style="stroke: var(--data-1); stroke-width: 2;"/>
+              <polygon points="218,48 228,53 218,58" style="fill: var(--data-1);"/>
+              <text x="176" y="44" text-anchor="middle" style="fill: var(--data-1); font-size: 11px; font-weight: 600;">需要「時間」</text>
+
+              <rect x="232" y="24" width="114" height="58" rx="4" style="fill: var(--surface-container-low); stroke: var(--outline); stroke-width: 1.5;"/>
+              <text x="289" y="48" text-anchor="middle" style="fill: var(--on-surface); font-size: 13px; font-weight: 700;">產出：雞蛋</text>
+              <text x="289" y="68" text-anchor="middle" style="fill: var(--on-surface-variant); font-size: 11px;">推論幾乎成立</text>
+
+              <rect x="14" y="110" width="110" height="58" rx="4" style="fill: var(--tertiary-soft); stroke: var(--data-2); stroke-width: 1.5;"/>
+              <text x="69" y="134" text-anchor="middle" style="fill: var(--on-surface); font-size: 13px; font-weight: 700;">未知：一顆蛋</text>
+              <text x="69" y="154" text-anchor="middle" style="fill: var(--tertiary); font-size: 11px;">尚未驗證本質</text>
+
+              <line x1="124" y1="139" x2="218" y2="139" style="stroke: var(--data-2); stroke-width: 2; stroke-dasharray: 4 3;"/>
+              <polygon points="218,134 228,139 218,144" style="fill: var(--data-2);"/>
+              <text x="176" y="130" text-anchor="middle" style="fill: var(--tertiary); font-size: 11px; font-weight: 600;">需要「理解」</text>
+
+              <rect x="232" y="110" width="114" height="58" rx="4" style="fill: var(--surface-container-low); stroke: var(--data-4); stroke-width: 1.5;"/>
+              <text x="289" y="134" text-anchor="middle" style="fill: var(--data-4); font-size: 13px; font-weight: 700;">未必是雞</text>
+              <text x="289" y="154" text-anchor="middle" style="fill: var(--on-surface-variant); font-size: 11px;">視蛋的本質而定</text>
+            </svg>`;
+        } else if (key === 'risk') {
+          svgBox.innerHTML = `
+            <svg viewBox="0 0 360 190" role="img" aria-label="風險與機會一體兩面座標圖">
+              <line x1="44" y1="155" x2="332" y2="155" style="stroke: var(--outline); stroke-width: 1.5;"/>
+              <line x1="44" y1="22" x2="44" y2="155" style="stroke: var(--outline); stroke-width: 1.5;"/>
+              <text x="330" y="176" text-anchor="end" style="fill: var(--on-surface-variant); font-size: 11px;">不確定性與風險承擔 →</text>
+              <text x="48" y="30" style="fill: var(--on-surface-variant); font-size: 11px;">潛在機會空間 ↑</text>
+
+              <rect x="52" y="118" width="84" height="32" rx="3" style="fill: var(--surface-container); stroke: var(--data-context); stroke-width: 1;"/>
+              <text x="94" y="138" text-anchor="middle" style="fill: var(--on-surface-variant); font-size: 11px;">零風險舒適區</text>
+
+              <path d="M 55 142 Q 170 118 310 38" fill="none" style="stroke: var(--data-1); stroke-width: 2.5;"/>
+              <circle cx="265" cy="64" r="6" style="fill: var(--primary-container); stroke: var(--outline); stroke-width: 1.5;"/>
+              <text x="255" y="50" text-anchor="end" style="fill: var(--on-surface); font-size: 12px; font-weight: 700;">有風險處才有機會</text>
+            </svg>`;
+        } else {
+          svgBox.innerHTML = `
+            <svg viewBox="0 0 360 190" role="img" aria-label="工具賦能與制約邊界圖">
+              <circle cx="135" cy="95" r="58" style="fill: var(--secondary-soft); stroke: var(--data-1); stroke-width: 1.5;"/>
+              <text x="135" y="88" text-anchor="middle" style="fill: var(--secondary); font-size: 13px; font-weight: 700;">個人獨立思考</text>
+              <text x="135" y="108" text-anchor="middle" style="fill: var(--on-surface-variant); font-size: 11px;">基礎推演與問題定義</text>
+
+              <circle cx="225" cy="95" r="58" style="fill: var(--tertiary-soft); fill-opacity: 0.75; stroke: var(--data-2); stroke-width: 1.5;"/>
+              <text x="235" y="88" text-anchor="middle" style="fill: var(--tertiary); font-size: 13px; font-weight: 700;">網路與外部工具</text>
+              <text x="235" y="108" text-anchor="middle" style="fill: var(--on-surface-variant); font-size: 11px;">斷線即停擺＝被制約</text>
+
+              <text x="180" y="175" text-anchor="middle" style="fill: var(--on-surface); font-size: 11px; font-weight: 600;">警訊：工具應放大判斷力，而非替代思考主體</text>
+            </svg>`;
+        }
+      }
+      saveAppState();
+    }
+
+    // =========================================================================
+    // SECTION 01: ROLE SPECTRUM & VALUE COMPOUNDING MODEL
+    // =========================================================================
+    function highlightRole(filter) {
+      appState.roleFilter = filter;
+      ['all', 'pro', 'founder'].forEach(function (k) {
+        const b = document.getElementById('role-btn-' + k);
+        if (b) {
+          if (k === filter) b.classList.add('btn-active');
+          else b.classList.remove('btn-active');
+        }
+      });
+
+      const tbody = document.getElementById('role-table-body');
+      if (!tbody) return;
+      const rows = tbody.querySelectorAll('tr');
+      rows.forEach(function (row) {
+        const role = row.getAttribute('data-role');
+        if (filter !== 'all' && role === filter) {
+          row.classList.add('row-highlight');
+        } else {
+          row.classList.remove('row-highlight');
+        }
+      });
+    }
+
+    function updateValueModel() {
+      const hEl = document.getElementById('slider-hard');
+      const sEl = document.getElementById('slider-soft');
+      const mEl = document.getElementById('slider-mindset');
+      const tEl = document.getElementById('slider-time');
+      if (!hEl || !sEl || !mEl || !tEl) return;
+
+      const hard = Number(hEl.value);
+      const soft = Number(sEl.value);
+      const mindset = Number(mEl.value);
+      const time = Number(tEl.value);
+
+      appState.valueModel = { hard, soft, mindset, time };
+
+      const vh = document.getElementById('val-hard');
+      const vs = document.getElementById('val-soft');
+      const vm = document.getElementById('val-mindset');
+      const vt = document.getElementById('val-time');
+      if (vh) vh.textContent = hard + ' / 10';
+      if (vs) vs.textContent = soft + ' / 10';
+      if (vm) vm.textContent = mindset + ' / 10';
+      if (vt) vt.textContent = time + ' 年';
+
+      const personalBase = hard + soft; // 硬實力 + 軟實力
+      const careerValue = mindset * time; // 職涯發展思維 * 時間
+      const box = document.getElementById('value-chart-box');
+      const diag = document.getElementById('value-diagnosis');
+
+      if (box) {
+        const hardW = (hard / 20) * 260;
+        const softW = (soft / 20) * 260;
+        const maxCurve = 150;
+        const barW = Math.min(260, (careerValue / maxCurve) * 260);
+        const collabRatio = soft / Math.max(1, hard);
+
+        box.innerHTML = `
+          <svg viewBox="0 0 360 190" role="img" aria-label="個人價值結構與職涯複利示意圖">
+            <text x="16" y="24" style="fill: var(--on-surface); font-size: 12px; font-weight: 700;">1. 個人能力總和：硬實力 (${hard}) + 軟實力 (${soft}) = ${personalBase}</text>
+            <rect x="16" y="34" width="260" height="24" rx="3" style="fill: var(--surface-container);"/>
+            <rect x="16" y="34" width="${hardW.toFixed(1)}" height="24" rx="2" style="fill: var(--data-1);"/>
+            <rect x="${(16 + hardW).toFixed(1)}" y="34" width="${softW.toFixed(1)}" height="24" rx="2" style="fill: var(--data-2);"/>
+            <text x="286" y="50" style="fill: var(--on-surface); font-size: 12px; font-weight: 700;">${personalBase} / 20</text>
+
+            <rect x="16" y="66" width="10" height="10" style="fill: var(--data-1);"/>
+            <text x="31" y="75" style="fill: var(--on-surface-variant); font-size: 11px;">硬實力</text>
+            <rect x="92" y="66" width="10" height="10" style="fill: var(--data-2);"/>
+            <text x="107" y="75" style="fill: var(--on-surface-variant); font-size: 11px;">軟實力（通才協作）</text>
+
+            <text x="16" y="108" style="fill: var(--on-surface); font-size: 12px; font-weight: 700;">2. 價值乘積：職涯發展思維 (${mindset}) × 時間 (${time}年) = ${careerValue}</text>
+            <rect x="16" y="118" width="260" height="24" rx="3" style="fill: var(--surface-container);"/>
+            <rect x="16" y="118" width="${barW.toFixed(1)}" height="24" rx="2" style="fill: var(--data-3);"/>
+            <text x="286" y="134" style="fill: var(--positive); font-size: 12px; font-weight: 700;">${careerValue} pt</text>
+
+            <text x="16" y="168" style="fill: var(--secondary); font-size: 11px; font-weight: 600;">
+              ${collabRatio < 0.6 ? '提示：硬實力突出但軟實力偏低，跨入企業決策時協作槓桿受限。' : '提示：軟硬實力協同放大，加上職涯思維與時間複利形成長尾價值。'}
+            </text>
+          </svg>`;
+      }
+
+      if (diag) {
+        if (soft < 4 && hard >= 7) {
+          diag.textContent = `目前處於「純專才模式」：硬實力紮實，但若無法走向通才協作，個人價值難以突破組織邊界。`;
+        } else if (mindset <= 3 && time >= 8) {
+          diag.textContent = `警訊：時間雖長，但職涯發展思維（公式中的乘數）過低，時間拉長反而放大機會成本。`;
+        } else {
+          diag.textContent = `結構均衡：當「硬實力＋軟實力」支撐個人產出，再由「職涯發展思維 × 時間」將決策影響力逐年複利放大。`;
+        }
+      }
+      saveAppState();
+    }
+
+    // =========================================================================
+    // SECTION 02: PERSPECTIVES RADAR
+    // =========================================================================
+    function setPerspectiveMode(mode) {
+      if (!PERSPECTIVE_MODES[mode]) return;
+      appState.perspective = mode;
+      ['founder', 'investor', 'overlay', 'shared'].forEach(function (m) {
+        const btn = document.getElementById('persp-btn-' + m);
+        if (btn) {
+          if (m === mode) btn.classList.add('btn-active');
+          else btn.classList.remove('btn-active');
+        }
+      });
+      renderRadar();
+      saveAppState();
+    }
+
+    function selectAxis(idx) {
+      appState.selectedAxis = idx;
+      renderRadar();
+      saveAppState();
+    }
+
+    function renderRadar() {
+      const modeObj = PERSPECTIVE_MODES[appState.perspective];
+      const wrap = document.getElementById('radar-svg-wrap');
+      const codeEl = document.getElementById('persp-detail-code');
+      const tagEl = document.getElementById('persp-detail-tag');
+      const titleEl = document.getElementById('persp-detail-title');
+      const descEl = document.getElementById('persp-detail-desc');
+
+      if (codeEl) codeEl.textContent = modeObj.code;
+      if (tagEl) tagEl.textContent = modeObj.tag;
+      if (titleEl) titleEl.textContent = modeObj.title;
+      if (descEl) {
+        const axisInfo = AXIS_DETAILS[appState.selectedAxis];
+        descEl.innerHTML = `${modeObj.desc}<br><br><strong>聚焦維度「${axisInfo.name}」：</strong>${axisInfo.note}`;
+      }
+
+      if (!wrap) return;
+
+      const cx = 190;
+      const cy = 150;
+      const rMax = 96;
+      // Angles: 0=Top(First-hand), 1=Right(Customer), 2=Bottom(Macro), 3=Left(Competitor)
+      const dirs = [
+        { dx: 0, dy: -1, lx: 190, ly: 26, anchor: 'middle' },
+        { dx: 1, dy: 0, lx: 304, ly: 154, anchor: 'start' },
+        { dx: 0, dy: 1, lx: 190, ly: 274, anchor: 'middle' },
+        { dx: -1, dy: 0, lx: 76, ly: 154, anchor: 'end' }
+      ];
+
+      function buildPts(scores) {
+        return scores.map(function (s, i) {
+          const r = (s / 100) * rMax;
+          return (cx + dirs[i].dx * r).toFixed(1) + ',' + (cy + dirs[i].dy * r).toFixed(1);
+        }).join(' ');
+      }
+
+      let rings = '';
+      [0.33, 0.66, 1.0].forEach(function (f) {
+        const r = rMax * f;
+        const pts = dirs.map(function (d) {
+          return (cx + d.dx * r).toFixed(1) + ',' + (cy + d.dy * r).toFixed(1);
+        }).join(' ');
+        rings += `<polygon points="${pts}" fill="none" style="stroke: var(--outline-variant); stroke-width: 1;"/>`;
+      });
+
+      let axesLines = '';
+      dirs.forEach(function (d, i) {
+        const x2 = cx + d.dx * rMax;
+        const y2 = cy + d.dy * rMax;
+        const isSel = i === appState.selectedAxis;
+        axesLines += `<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" style="stroke: ${isSel ? 'var(--outline)' : 'var(--data-context)'}; stroke-width: ${isSel ? '1.8' : '1'};"/>`;
+      });
+
+      let polyHtml = '';
+      if (modeObj.scoresA) {
+        polyHtml += `<polygon class="radar-polygon" points="${buildPts(modeObj.scoresA)}" style="fill: var(--data-1); fill-opacity: 0.22; stroke: var(--data-1); stroke-width: 2.5;"/>`;
+      }
+      if (modeObj.scoresB) {
+        polyHtml += `<polygon class="radar-polygon" points="${buildPts(modeObj.scoresB)}" style="fill: var(--data-2); fill-opacity: 0.24; stroke: var(--data-2); stroke-width: 2.5;"/>`;
+      }
+
+      let labelsHtml = '';
+      dirs.forEach(function (d, i) {
+        const isSel = i === appState.selectedAxis;
+        const dotX = cx + d.dx * (rMax + 8);
+        const dotY = cy + d.dy * (rMax + 8);
+        labelsHtml += `
+          <g class="axis-btn-node" tabindex="0" role="button" aria-label="檢視${AXIS_DETAILS[i].name}" onclick="selectAxis(${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectAxis(${i});}">
+            <circle cx="${dotX}" cy="${dotY}" r="7" style="fill: ${isSel ? 'var(--primary-container)' : 'var(--surface-container-low)'}; stroke: var(--outline); stroke-width: 1.5;"/>
+            <text x="${d.lx}" y="${d.ly}" text-anchor="${d.anchor}" style="fill: ${isSel ? 'var(--secondary)' : 'var(--on-surface)'}; font-size: 12px; font-weight: ${isSel ? '700' : '600'};">${AXIS_DETAILS[i].name}</text>
+          </g>`;
+      });
+
+      const legendHtml = `
+        <g transform="translate(14, 16)">
+          ${modeObj.scoresA ? `<rect x="0" y="0" width="10" height="10" style="fill: var(--data-1);"/><text x="16" y="9" style="fill: var(--on-surface-variant); font-size: 11px;">創業者視角</text>` : ''}
+          ${modeObj.scoresB ? `<rect x="0" y="${modeObj.scoresA ? 18 : 0}" width="10" height="10" style="fill: var(--data-2);"/><text x="16" y="${modeObj.scoresA ? 27 : 9}" style="fill: var(--on-surface-variant); font-size: 11px;">投資人視角</text>` : ''}
+        </g>`;
+
+      wrap.innerHTML = `
+        <svg viewBox="0 0 380 300" style="max-width: 420px; width: 100%;" role="img" aria-label="創業者與投資人四大決策視角雷達圖">
+          ${rings}
+          ${axesLines}
+          ${polyHtml}
+          ${labelsHtml}
+          ${legendHtml}
+        </svg>`;
+    }
+
+    // =========================================================================
+    // SECTION 03: ACC BRAIN NETWORK SIMULATOR & NEUROCHEMICALS
+    // =========================================================================
+    function applyAccPreset(preset) {
+      const m = document.getElementById('acc-motivation');
+      const k = document.getElementById('acc-knowledge');
+      const t = document.getElementById('acc-tension');
+      if (!m || !k || !t) return;
+
+      if (preset === 'slack') {
+        m.value = 8; k.value = 8; t.value = 4;
+      } else if (preset === 'scarcity') {
+        m.value = 8; k.value = 8; t.value = -4;
+      } else if (preset === 'flow') {
+        m.value = 9; k.value = 9; t.value = 0;
+      } else if (preset === 'low_know') {
+        m.value = 8; k.value = 2; t.value = 3;
+      }
+      updateAccModel();
+    }
+
+    function updateAccModel() {
+      const mEl = document.getElementById('acc-motivation');
+      const kEl = document.getElementById('acc-knowledge');
+      const tEl = document.getElementById('acc-tension');
+      if (!mEl || !kEl || !tEl) return;
+
+      const mot = Number(mEl.value);
+      const know = Number(kEl.value);
+      const ten = Number(tEl.value);
+
+      appState.acc = { motivation: mot, knowledge: know, tension: ten };
+
+      const mVal = document.getElementById('acc-mot-val');
+      const kVal = document.getElementById('acc-know-val');
+      const tVal = document.getElementById('acc-ten-val');
+      if (mVal) mVal.textContent = mot + ' / 10';
+      if (kVal) kVal.textContent = know + ' / 10';
+      if (tVal) {
+        if (ten < -1) tVal.textContent = `偏向匱乏 (${ten})`;
+        else if (ten > 1) tVal.textContent = `偏向餘裕 (+${ten})`;
+        else tVal.textContent = `平衡切換 (${ten})`;
+      }
+
+      const badge = document.getElementById('acc-state-badge');
+      const tag = document.getElementById('acc-state-tag');
+      const title = document.getElementById('acc-state-title');
+      const desc = document.getElementById('acc-state-desc');
+
+      let imagWeight = 1.5;
+      let attnWeight = 1.5;
+      let stateTitle = '';
+      let stateDesc = '';
+      let stateBadge = '';
+      let stateTag = '';
+
+      if (know <= 4) {
+        imagWeight = 1.2;
+        attnWeight = 1.2;
+        stateBadge = `BOUNDARY // COGNITIVE LIMIT`;
+        stateTag = `知識儲備不足`;
+        stateTitle = `受限於認知邊界：無法創認知以外的業`;
+        stateDesc = `即使動機強烈，但大腦想像力網絡缺乏足夠的知識素材進行重組。如同課堂所言：「你沒辦法創認知以外的業，也無法賺認知以外的錢。」`;
+      } else if (mot <= 4) {
+        imagWeight = 1.2;
+        attnWeight = 1.2;
+        stateBadge = `IDLE // LOW MOTIVATION`;
+        stateTag = `動機引擎偏弱`;
+        stateTitle = `前扣帶皮層 (ACC) 尚未充分激活`;
+        stateDesc = `ACC 需要強烈的動機加上適度休息來驅動。目前動機引擎強度偏低，突顯網絡難以有效推動兩個網絡進行深度切換。`;
+      } else if (ten >= 2) {
+        imagWeight = 4.2;
+        attnWeight = 1.5;
+        stateBadge = `DIVERGENT // SLACK MODE`;
+        stateTag = `餘裕與創造力`;
+        stateTitle = `想像力網絡主導：在好心情與餘裕中連結遠距知識`;
+        stateDesc = `適度的休息、好心情、擴大視野與孤獨感帶來「餘裕 (slack)」，讓前扣帶皮層開啟想像力網絡，將累積的知識庫碰撞出新點子。`;
+      } else if (ten <= -2) {
+        imagWeight = 1.5;
+        attnWeight = 4.2;
+        stateBadge = `CONVERGENT // SCARCITY FOCUS`;
+        stateTag = `匱乏與專注力`;
+        stateTitle = `注意力網絡主導：適度匱乏逼出高度專注`;
+        stateDesc = `當處於資源或時間較緊繃的「匱乏」情境時，注意力網絡被強力拉起，幫助我們把想像收斂為具體執行力；但長期過度緊繃則會扼殺創意。`;
+      } else {
+        imagWeight = 3.6;
+        attnWeight = 3.6;
+        stateBadge = `OPTIMAL // FLOW STATE`;
+        stateTag = `心流最佳狀態`;
+        stateTitle = `突顯網絡順暢切換：進入「心流 (Flow)」`;
+        stateDesc = `充足的知識儲備 + 強烈動機 + 在「餘裕」與「專注」之間找到動態節奏，前扣帶皮層 (ACC) 高效切換雙網絡，達成意識的最佳狀態。`;
+      }
+
+      if (badge) badge.textContent = stateBadge;
+      if (tag) tag.textContent = stateTag;
+      if (title) title.textContent = stateTitle;
+      if (desc) desc.textContent = stateDesc;
+
+      const svgBox = document.getElementById('acc-svg-box');
+      if (svgBox) {
+        const activeColor = know <= 4 || mot <= 4 ? 'var(--data-context)' : 'var(--primary-container)';
+        svgBox.innerHTML = `
+          <svg viewBox="0 0 360 250" role="img" aria-label="前扣帶皮層 ACC 切換想像力與注意力網絡示意圖">
+            <!-- Connection paths -->
+            <line x1="180" y1="74" x2="85" y2="170" style="stroke: var(--data-2); stroke-width: ${imagWeight}; stroke-linecap: round;"/>
+            <line x1="180" y1="74" x2="275" y2="170" style="stroke: var(--data-1); stroke-width: ${attnWeight}; stroke-linecap: round;"/>
+            <line x1="130" y1="188" x2="230" y2="188" style="stroke: var(--data-3); stroke-width: ${Math.abs(ten) <= 1 && know > 4 && mot > 4 ? '3' : '1'}; stroke-dasharray: 4 3;"/>
+
+            <!-- Top Center ACC -->
+            <rect x="86" y="18" width="188" height="56" rx="6" style="fill: ${activeColor}; stroke: var(--outline); stroke-width: 1.5;"/>
+            <text x="180" y="42" text-anchor="middle" style="fill: var(--on-surface); font-size: 13px; font-weight: 700;">前扣帶皮層 (ACC)</text>
+            <text x="180" y="60" text-anchor="middle" style="fill: var(--on-surface); font-size: 11px;">突顯網絡總開關 · 動機 ${mot}/10</text>
+
+            <!-- Left Imagination -->
+            <rect x="16" y="158" width="136" height="62" rx="6" style="fill: var(--tertiary-soft); stroke: var(--data-2); stroke-width: ${imagWeight > 2.5 ? '2.5' : '1.2'};"/>
+            <text x="84" y="184" text-anchor="middle" style="fill: var(--on-surface); font-size: 13px; font-weight: 700;">想像力網絡</text>
+            <text x="84" y="204" text-anchor="middle" style="fill: var(--tertiary); font-size: 11px;">餘裕 · 好心情 · 孤獨感</text>
+
+            <!-- Right Attention -->
+            <rect x="208" y="158" width="136" height="62" rx="6" style="fill: var(--secondary-soft); stroke: var(--data-1); stroke-width: ${attnWeight > 2.5 ? '2.5' : '1.2'};"/>
+            <text x="276" y="184" text-anchor="middle" style="fill: var(--on-surface); font-size: 13px; font-weight: 700;">注意力網絡</text>
+            <text x="276" y="204" text-anchor="middle" style="fill: var(--secondary); font-size: 11px;">適度匱乏 · 聚焦收斂</text>
+
+            <!-- Knowledge Base Footer -->
+            <text x="180" y="240" text-anchor="middle" style="fill: var(--on-surface-variant); font-size: 11px; font-weight: 600;">
+              底座：知識儲備 (${know}/10) — 決定想像力可重組的素材邊界
+            </text>
+          </svg>`;
+      }
+      saveAppState();
+    }
+
+    function selectNeuro(key, btnEl) {
+      const grid = document.getElementById('neuro-grid');
+      if (grid) {
+        grid.querySelectorAll('.neuro-chip').forEach(function (c) {
+          c.setAttribute('aria-pressed', 'false');
+        });
+      }
+      if (btnEl) btnEl.setAttribute('aria-pressed', 'true');
+
+      const box = document.getElementById('neuro-detail-box');
+      const item = NEURO_INFO[key];
+      if (box && item) {
+        box.innerHTML = `<strong style="color: var(--secondary);">${item.name}</strong><p style="margin: var(--space-xs) 0 0; font-size: 0.9375rem;">${item.desc}</p>`;
+      }
+    }
+
+    // =========================================================================
+    // SECTION 04: 14 TAKEAWAYS KNOWLEDGE AUDIT
+    // =========================================================================
+    function filterTakeaways(cat) {
+      appState.filterCat = cat;
+      ['all', 'decision', 'role', 'brain'].forEach(function (c) {
+        const b = document.getElementById('filter-' + c);
+        if (b) {
+          if (c === cat) b.classList.add('btn-active');
+          else b.classList.remove('btn-active');
+        }
+      });
+      renderTakeaways();
+    }
+
+    function setTakeawayTier(id, tier) {
+      if (appState.audit[id] === tier) {
+        delete appState.audit[id];
+      } else {
+        appState.audit[id] = tier;
+      }
+      renderTakeaways();
+      saveAppState();
+    }
+
+    function renderTakeaways() {
+      const listEl = document.getElementById('takeaway-list');
+      if (!listEl) return;
+
+      let cInsight = 0;
+      let cTacit = 0;
+      let cOwned = 0;
+
+      TAKEAWAYS.forEach(function (t) {
+        const v = appState.audit[t.id];
+        if (v === 'insight') cInsight++;
+        else if (v === 'tacit') cTacit++;
+        else if (v === 'owned') cOwned++;
+      });
+      const cUn = TAKEAWAYS.length - cInsight - cTacit - cOwned;
+
+      const elI = document.getElementById('count-insight');
+      const elT = document.getElementById('count-tacit');
+      const elO = document.getElementById('count-owned');
+      const elU = document.getElementById('count-unassigned');
+      if (elI) elI.textContent = String(cInsight);
+      if (elT) elT.textContent = String(cTacit);
+      if (elO) elO.textContent = String(cOwned);
+      if (elU) elU.textContent = String(cUn);
+
+      const visible = TAKEAWAYS.filter(function (t) {
+        return appState.filterCat === 'all' || t.cat === appState.filterCat;
+      });
+
+      listEl.innerHTML = visible.map(function (item) {
+        const tier = appState.audit[item.id] || '';
+        const idxStr = item.id < 10 ? '0' + item.id : String(item.id);
+        return `
+          <div class="takeaway-row">
+            <span class="takeaway-idx">${idxStr}</span>
+            <div class="takeaway-text">${item.text}</div>
+            <div class="tier-group" role="group" aria-label="第${item.id}點知識分類">
+              <button type="button" class="tier-btn" data-tier="insight" data-active="${tier === 'insight'}" onclick="setTakeawayTier(${item.id}, 'insight')">見識類</button>
+              <button type="button" class="tier-btn" data-tier="tacit" data-active="${tier === 'tacit'}" onclick="setTakeawayTier(${item.id}, 'tacit')">隱藏性</button>
+              <button type="button" class="tier-btn" data-tier="owned" data-active="${tier === 'owned'}" onclick="setTakeawayTier(${item.id}, 'owned')">自己的知識</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function resetAudit(btn) {
+      const msgEl = document.getElementById('audit-status-msg');
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-warn-armed');
+        btn.textContent = '再按一次確認重置';
+        if (msgEl) msgEl.textContent = '請再次點擊「重置盤點」以清除目前的 14 項知識分類紀錄。';
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.classList.remove('btn-warn-armed');
+        btn.textContent = '重置盤點';
+      }
+      appState.audit = {};
+      renderTakeaways();
+      saveAppState();
+      if (msgEl) msgEl.textContent = '已重置所有知識盤點分類。';
+    }
+
+    function exportAuditNotes() {
+      const tierLabels = { insight: '見識類知識', tacit: '隱藏性知識', owned: '你自己的知識' };
+      const lines = [
+        '《一個工程師的管理之旅》商管課程（十二）模組三：個人知識盤點報告',
+        '=============================================================='
+      ];
+      TAKEAWAYS.forEach(function (t) {
+        const label = tierLabels[appState.audit[t.id]] || '尚未分類';
+        lines.push(`${t.id < 10 ? '0' + t.id : t.id}. [${label}] ${t.text}`);
+      });
+      const content = lines.join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'mba_module3_knowledge_audit.txt'
+        });
+      }
+      const msgEl = document.getElementById('audit-status-msg');
+      if (msgEl) msgEl.textContent = '已產生 14 項知識結構盤點摘要。';
+    }
+
+    // =========================================================================
+    // BOOTSTRAP
+    // =========================================================================
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.paradox && PARADOX_DATA[saved.paradox]) appState.paradox = saved.paradox;
+            if (saved.perspective && PERSPECTIVE_MODES[saved.perspective]) appState.perspective = saved.perspective;
+            if (typeof saved.selectedAxis === 'number') appState.selectedAxis = saved.selectedAxis;
+            if (saved.audit && typeof saved.audit === 'object') appState.audit = saved.audit;
+            if (saved.acc) appState.acc = saved.acc;
+            if (saved.valueModel) appState.valueModel = saved.valueModel;
+          }
+        } catch (err) {
+          // Ignore malformed host state
+        }
+      }
+
+      // Restore slider inputs
+      const sh = document.getElementById('slider-hard');
+      const ss = document.getElementById('slider-soft');
+      const sm = document.getElementById('slider-mindset');
+      const st = document.getElementById('slider-time');
+      if (sh) sh.value = appState.valueModel.hard;
+      if (ss) ss.value = appState.valueModel.soft;
+      if (sm) sm.value = appState.valueModel.mindset;
+      if (st) st.value = appState.valueModel.time;
+
+      const am = document.getElementById('acc-motivation');
+      const ak = document.getElementById('acc-knowledge');
+      const at = document.getElementById('acc-tension');
+      if (am) am.value = appState.acc.motivation;
+      if (ak) ak.value = appState.acc.knowledge;
+      if (at) at.value = appState.acc.tension;
+
+      selectParadox(appState.paradox);
+      updateValueModel();
+      setPerspectiveMode(appState.perspective);
+      updateAccModel();
+      selectNeuro('dopamine', document.querySelector('#neuro-grid .neuro-chip'));
+      renderTakeaways();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
