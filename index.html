@@ -260,6 +260,45 @@
       margin-top: 28px;
     }
 
+    .footer-meta {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .visit-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.85rem;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .visit-badge:hover {
+      border-color: #bfdbfe;
+      transform: translateY(-1px);
+    }
+
+    .visit-label {
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .visit-badge img {
+      display: block;
+      height: 18px;
+      width: auto;
+      border-radius: 4px;
+    }
+
     @media (max-width: 600px) {
       .hero, .section {
         padding: 20px;
@@ -282,7 +321,7 @@
       <h1>歡迎來到宅葉的部落格</h1>
       <div class="hero-media">
         <img
-          src="https://OtakuYeh.github.io/bb.jpg"
+          src="https://otakuyeh.github.io/bb.jpg"
           alt="宅葉的部落格主視覺圖片"
           width="720"
           height="540"
@@ -656,7 +695,23 @@
     </section>
 
     <footer>
-      網頁設計：Gemini
+      <div class="footer-meta">
+        <a
+          class="visit-badge"
+          href="https://hits.sh/otakuyeh.github.io/"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="查看訪客計數統計"
+        >
+          <span class="visit-label">首頁瀏覽</span>
+          <img
+            src="https://hits.sh/otakuyeh.github.io.svg"
+            alt="首頁瀏覽計數"
+            loading="lazy"
+          />
+        </a>
+        <div>網頁設計：Gemini</div>
+      </div>
     </footer>
   </main>
 </body>
