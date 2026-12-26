@@ -4,54 +4,154 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>宅葉的部落格</title>
+  <title>宅葉的部落格 — 決策、投資與生活觀察</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f7f6f2;
       --surface: #ffffff;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --accent: #2563eb;
-      --accent-soft: #eff6ff;
-      --border: #e5e7eb;
-      --radius: 16px;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --surface-subtle: #fbfaf7;
+      --text: #18181b;
+      --muted: #5f6368;
+      --accent: #1e40af;
+      --accent-soft: #eef2ff;
+      --accent-border: #c7d2fe;
+      --border: #e6e3dc;
+      --radius: 18px;
+      --shadow-sm: 0 2px 10px rgba(24, 24, 27, 0.03);
+      --shadow-md: 0 14px 36px rgba(24, 24, 27, 0.06);
     }
 
     *, *::before, *::after {
       box-sizing: border-box;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
-      background: linear-gradient(180deg, #eef2ff 0%, var(--bg) 280px);
+      font-family: "Inter", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
+      background:
+        radial-gradient(900px 420px at 50% -60px, rgba(30, 64, 175, 0.07), transparent 70%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.75;
+      line-height: 1.78;
+      -webkit-font-smoothing: antialiased;
     }
 
     .container {
-      max-width: 880px;
+      max-width: 900px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
+      padding: 36px 20px 72px;
+    }
+
+    /* 頂部精簡導覽 */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+    }
+
+    .brand-mark {
+      font-family: "Noto Serif TC", serif;
+      font-weight: 700;
+      font-size: 0.98rem;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      transition: background-color 0.16s ease, color 0.16s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
     /* 頁首主視覺 */
     .hero {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: calc(var(--radius) + 4px);
-      padding: 32px;
-      box-shadow: var(--shadow);
+      border-radius: calc(var(--radius) + 6px);
+      padding: 44px 36px 36px;
+      box-shadow: var(--shadow-md);
       text-align: center;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 4px;
+      background: linear-gradient(90deg, #1e3a8a, #3b82f6 55%, #93c5fd);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
     }
 
     .hero h1 {
-      margin: 0 0 20px;
-      font-size: clamp(1.75rem, 4vw, 2.35rem);
-      letter-spacing: 0.02em;
-      color: #111827;
+      margin: 0 auto 12px;
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(2rem, 4.8vw, 2.85rem);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      line-height: 1.25;
+      background: linear-gradient(135deg, #111827 0%, #1e3a8a 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      margin: 0 auto 28px;
+      max-width: 540px;
+      font-size: 0.98rem;
+      color: var(--muted);
     }
 
     .hero-media {
@@ -61,7 +161,8 @@
       max-width: 720px;
       margin: 0 auto;
       aspect-ratio: 4 / 3;
-      background: #f3f4f6;
+      background: #f1efe9;
+      box-shadow: var(--shadow-sm);
     }
 
     .hero-media img {
@@ -69,6 +170,11 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .hero-media:hover img {
+      transform: scale(1.015);
     }
 
     /* 區塊卡片 */
@@ -76,27 +182,46 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 24px 28px;
+      padding: 28px 30px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 18px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
     }
 
     .section-title {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 0 0 14px;
-      font-size: 1.25rem;
-      color: #111827;
+      margin: 0;
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--text);
     }
 
     .section-title::before {
       content: "";
-      width: 5px;
-      height: 1.15em;
+      width: 4px;
+      height: 1.1em;
       border-radius: 999px;
       background: var(--accent);
       display: inline-block;
+    }
+
+    .section-count {
+      font-size: 0.84rem;
+      color: var(--muted);
+      white-space: nowrap;
     }
 
     /* 文章列表 */
@@ -104,70 +229,108 @@
       list-style: none;
       padding: 0;
       margin: 0;
+      counter-reset: post;
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
     .post-item {
+      counter-increment: post;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-subtle);
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
 
     .post-item:hover {
-      background: #dbeafe;
-      transform: translateY(-1px);
+      background: #ffffff;
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(30, 64, 175, 0.06);
     }
 
     .post-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
     }
 
     .post-link {
       display: flex;
-      align-items: center;
-      gap: 14px;
+      align-items: flex-start;
+      gap: 12px;
       flex: 1;
       min-width: 0;
-      color: #1d4ed8;
+      color: var(--text);
       text-decoration: none;
       font-weight: 600;
+      font-size: 1.02rem;
+      line-height: 1.55;
+      transition: color 0.16s ease;
+    }
+
+    .post-link::before {
+      content: counter(post, decimal-leading-zero);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .post-link:hover {
+      color: var(--accent);
     }
 
     .post-link::after {
       content: "→";
       margin-left: auto;
-      font-size: 1.1rem;
+      padding-left: 8px;
+      color: var(--muted);
+      font-size: 1.05rem;
       flex-shrink: 0;
+      transition: transform 0.18s ease, color 0.18s ease;
+    }
+
+    .post-item:hover .post-link::after {
+      transform: translateX(3px);
+      color: var(--accent);
     }
 
     .shorts-embed {
       background: #ffffff;
-      border: 1px solid #bfdbfe;
-      border-radius: 10px;
-      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
     }
 
     .shorts-embed summary {
       cursor: pointer;
-      font-size: 0.88rem;
+      font-size: 0.89rem;
       font-weight: 600;
-      color: #1d4ed8;
+      color: var(--accent);
       user-select: none;
+      list-style: none;
+    }
+
+    .shorts-embed summary::-webkit-details-marker {
+      display: none;
     }
 
     .shorts-frame {
       width: 100%;
       max-width: 340px;
-      margin: 10px auto 6px;
+      margin: 12px auto 6px;
       aspect-ratio: 9 / 16;
       border-radius: 12px;
       overflow: hidden;
@@ -177,7 +340,7 @@
     .video-frame {
       width: 100%;
       max-width: 640px;
-      margin: 10px auto 6px;
+      margin: 12px auto 6px;
       aspect-ratio: 16 / 9;
       border-radius: 12px;
       overflow: hidden;
@@ -196,7 +359,7 @@
       text-align: center;
       font-size: 0.82rem;
       color: var(--muted);
-      margin: 4px 0 2px;
+      margin: 6px 0 2px;
     }
 
     .shorts-note a {
@@ -212,78 +375,109 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       flex-shrink: 0;
       text-decoration: none;
-      color: #1d4ed8;
-      font-size: 0.78rem;
+      color: var(--accent);
+      font-size: 0.76rem;
       font-weight: 600;
     }
 
     .post-thumb {
-      width: 84px;
-      height: 63px;
+      width: 92px;
+      height: 69px;
       object-fit: cover;
-      border-radius: 8px;
-      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      border: 1px solid var(--border);
       background: #ffffff;
       display: block;
     }
 
     .comic-badge {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 2px 9px;
       border-radius: 999px;
-      background: #2563eb;
-      color: #ffffff;
-      font-size: 0.75rem;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      font-size: 0.74rem;
       font-weight: 600;
       white-space: nowrap;
     }
 
-    /* 空白區塊提示 */
+    /* 履歷與學術區塊網格 */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .profile-card--wide {
+      grid-column: 1 / -1;
+    }
+
+    .profile-card .section-header {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+    }
+
+    .profile-card .section-title {
+      font-size: 1.12rem;
+    }
+
     .placeholder {
       margin: 0;
       padding: 12px 14px;
-      border: 1px dashed #d1d5db;
-      border-radius: 10px;
+      border: 1px dashed #d6d3cb;
+      border-radius: 12px;
       color: var(--muted);
-      font-size: 0.95rem;
-      background: #fafafa;
+      font-size: 0.92rem;
+      background: var(--surface-subtle);
     }
 
     /* 頁尾 */
     footer {
       text-align: center;
       color: var(--muted);
-      font-size: 0.92rem;
-      margin-top: 28px;
+      font-size: 0.9rem;
+      margin-top: 34px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
     }
 
     .footer-meta {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
     }
 
     .visit-badge {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 6px 12px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      box-shadow: var(--shadow-sm);
       text-decoration: none;
       color: var(--text);
       font-size: 0.85rem;
-      transition: border-color 0.15s ease, transform 0.15s ease;
+      transition: border-color 0.16s ease, transform 0.16s ease;
     }
 
     .visit-badge:hover {
-      border-color: #bfdbfe;
+      border-color: var(--accent-border);
       transform: translateY(-1px);
     }
 
@@ -299,8 +493,26 @@
       border-radius: 4px;
     }
 
+    @media (max-width: 720px) {
+      .profile-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 600px) {
-      .hero, .section {
+      .topbar {
+        border-radius: 16px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      .hero {
+        padding: 30px 20px 24px;
+      }
+
+      .section,
+      .profile-card {
         padding: 20px;
       }
 
@@ -309,16 +521,28 @@
       }
 
       .post-thumb {
-        width: 72px;
-        height: 54px;
+        width: 76px;
+        height: 57px;
       }
     }
   </style>
 </head>
 <body>
   <main class="container">
-    <header class="hero">
-      <h1>歡迎來到宅葉的部落格</h1>
+    <nav class="topbar" aria-label="頁面導覽">
+      <a class="brand-mark" href="#top">宅葉的部落格</a>
+      <div class="nav-links">
+        <a href="#sec-blog">文章</a>
+        <a href="#sec-edu">學經歷</a>
+        <a href="#sec-skills">專長</a>
+        <a href="#sec-talks">演講與論文</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="hero-eyebrow">OTAKUYEH NOTEBOOK · 決策與財富觀察</div>
+      <h1>宅葉的部落格</h1>
+      <p class="hero-subtitle">以長文拆解、漫畫摘要與影音筆記，記錄決策思維、投資實證與生活視差。</p>
       <div class="hero-media">
         <img
           src="https://otakuyeh.github.io/bb.jpg"
@@ -330,7 +554,10 @@
     </header>
 
     <section class="section" aria-labelledby="sec-blog">
-      <h2 class="section-title" id="sec-blog">Blog 文章</h2>
+      <div class="section-header">
+        <h2 class="section-title" id="sec-blog">Blog 文章</h2>
+        <span class="section-count">10 篇精選</span>
+      </div>
       <ul class="post-list">
         <li class="post-item">
           <div class="post-row">
@@ -669,30 +896,42 @@
       </ul>
     </section>
 
-    <section class="section" aria-labelledby="sec-edu">
-      <h2 class="section-title" id="sec-edu">教育程度</h2>
-      <p class="placeholder">內容整理中，敬請期待。</p>
-    </section>
+    <div class="profile-grid">
+      <section class="profile-card" aria-labelledby="sec-edu">
+        <div class="section-header">
+          <h2 class="section-title" id="sec-edu">教育程度</h2>
+        </div>
+        <p class="placeholder">內容整理中，敬請期待。</p>
+      </section>
 
-    <section class="section" aria-labelledby="sec-exp">
-      <h2 class="section-title" id="sec-exp">經歷</h2>
-      <p class="placeholder">內容整理中，敬請期待。</p>
-    </section>
+      <section class="profile-card" aria-labelledby="sec-exp">
+        <div class="section-header">
+          <h2 class="section-title" id="sec-exp">經歷</h2>
+        </div>
+        <p class="placeholder">內容整理中，敬請期待。</p>
+      </section>
 
-    <section class="section" aria-labelledby="sec-skills">
-      <h2 class="section-title" id="sec-skills">專長</h2>
-      <p class="placeholder">內容整理中，敬請期待。</p>
-    </section>
+      <section class="profile-card" aria-labelledby="sec-skills">
+        <div class="section-header">
+          <h2 class="section-title" id="sec-skills">專長</h2>
+        </div>
+        <p class="placeholder">內容整理中，敬請期待。</p>
+      </section>
 
-    <section class="section" aria-labelledby="sec-talks">
-      <h2 class="section-title" id="sec-talks">演講與教學</h2>
-      <p class="placeholder">內容整理中，敬請期待。</p>
-    </section>
+      <section class="profile-card" aria-labelledby="sec-talks">
+        <div class="section-header">
+          <h2 class="section-title" id="sec-talks">演講與教學</h2>
+        </div>
+        <p class="placeholder">內容整理中，敬請期待。</p>
+      </section>
 
-    <section class="section" aria-labelledby="sec-papers">
-      <h2 class="section-title" id="sec-papers">論文發表</h2>
-      <p class="placeholder">內容整理中，敬請期待。</p>
-    </section>
+      <section class="profile-card profile-card--wide" aria-labelledby="sec-papers">
+        <div class="section-header">
+          <h2 class="section-title" id="sec-papers">論文發表</h2>
+        </div>
+        <p class="placeholder">內容整理中，敬請期待。</p>
+      </section>
+    </div>
 
     <footer>
       <div class="footer-meta">
