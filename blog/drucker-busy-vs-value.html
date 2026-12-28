@@ -1,0 +1,1763 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>避免「忙卻不產出價值」：杜拉克高效能五習慣與破框實踐札記</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: unbleached linen and river clay */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series, in order of use */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts */
+      --font-headline: 'Shippori Mincho', 'Noto Serif TC', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* Semantic */
+      --positive: #3d6b4a;
+      --warning: #8a6f48;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2rem, 1.35rem + 2.6vw, 3.25rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.35vw, 2.125rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.22vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset -- required on every artifact */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .label {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .label-cjk {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--secondary);
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.22;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose-muted {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface-variant);
+    }
+
+    /* Title block & vertical hanko seal */
+    .masthead {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-sumi);
+    }
+    .masthead-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      letter-spacing: 0.2em;
+      padding: 0.5rem 0.4375rem;
+      writing-mode: vertical-rl;
+      line-height: 1.2;
+      user-select: none;
+      border-radius: var(--rounded);
+    }
+
+    /* Jump navigation strip */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--rule-linen);
+    }
+    .chapter-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      letter-spacing: 0;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .chapter-link:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    /* Washi spine cards */
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.3rem + 1.4vw, 2.35rem);
+      line-height: 1.15;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      margin: 0;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Sections */
+    .section-block {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+    }
+    .section-block.first-section {
+      padding-top: 0;
+      border-top: none;
+    }
+    .section-header {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Pull quote */
+    .quote-block {
+      background: var(--surface-container);
+      border-left: 2px solid var(--secondary);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      margin: 0;
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: clamp(1.1875rem, 1.05rem + 0.5vw, 1.45rem);
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm);
+    }
+    .quote-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-weight: 500;
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), outline var(--dur-micro) var(--ease-out);
+      border: 1px solid var(--outline);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+    }
+    .btn-secondary[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-danger {
+      background: var(--surface-container-low);
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+    .btn-danger:hover {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Section 1: 5 Habits Ledger & Scenario Tester */
+    .split-asymmetric {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .habits-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .habit-item {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .habit-item.highlighted {
+      background: var(--surface-container);
+      border-left-color: var(--tertiary);
+    }
+    .habit-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .habit-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .habit-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: 0.125rem var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--secondary);
+      border-radius: var(--rounded);
+    }
+    .habit-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      padding-top: var(--space-xs);
+      border-top: var(--rule-linen);
+    }
+    .habit-col-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .habit-col-text {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Busywork vs Contribution Simulator */
+    .simulator-panel {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-top: var(--rule-sumi-left);
+      border-top-width: 2px;
+      border-top-style: solid;
+      border-top-color: var(--outline);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .scenario-choices {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .scenario-btn {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      display: grid;
+      gap: 0.125rem;
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .scenario-btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .scenario-btn[aria-pressed="true"] {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+      box-shadow: inset 3px 0 0 var(--tertiary);
+    }
+    .scenario-result {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .verdict-row {
+      display: grid;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+    }
+    .verdict-low {
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--tertiary);
+    }
+    .verdict-high {
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--secondary);
+    }
+
+    /* Section 2: Timescale & Literacy vs Results */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    .comparison-table th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      background: var(--surface-container-low);
+    }
+    .comparison-table td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+
+    .chart-shell {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .slider-control {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .range-input {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      height: 320px;
+    }
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .mini-stat {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .mini-stat-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.375rem;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    /* Section 3: Path Dependence & 4 Break-free Habits */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .adaptive-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    @container (max-width: 620px) {
+      .adaptive-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .breakfree-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .diagnosis-box {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .diagnosis-controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .diagnosis-output {
+      background: var(--background);
+      border-left: 2px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Section 4: Daily 10-min Review & Practice Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .form-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+    .text-input, .textarea-input {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      min-height: 44px;
+      transition: border-color var(--dur-short) var(--ease-out);
+    }
+    .textarea-input {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+    .text-input:focus, .textarea-input:focus {
+      outline: none;
+      border-color: var(--outline);
+    }
+    .outcome-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    .check-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-sm);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
+    .check-toggle input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--secondary);
+      margin: 0;
+    }
+    .checklist-stack {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .audit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .audit-item input {
+      width: 18px;
+      height: 18px;
+      margin-top: 0.2rem;
+      accent-color: var(--secondary);
+      flex-shrink: 0;
+    }
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .status-note {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      min-height: 1.4em;
+    }
+    .status-note.error {
+      color: var(--error);
+    }
+
+    .summary-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .summary-list li {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: 0.9375rem;
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .source-footer {
+      padding-top: var(--space-lg);
+      border-top: var(--rule-sumi);
+      display: grid;
+      gap: var(--space-xs);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Subtle reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 820px) {
+      .split-asymmetric,
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .masthead {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        letter-spacing: 0.14em;
+      }
+      .outcome-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- Masthead -->
+    <header class="masthead">
+      <div>
+        <div class="masthead-meta">
+          <span class="label">READING MONOGRAPH · 2025.08.22</span>
+          <span class="label-cjk">一個工程師的管理之旅 · 讀書思辨</span>
+        </div>
+        <h1 class="display">避免「忙卻不產出價值」：從杜拉克的高效能五習慣，走向打破路徑依賴的素養探索</h1>
+        <p class="subhead-moss">用兩個月硬啃管理大師經典後的深度拆解——如何在「短期成果交付」與「長期無目的閱讀」之間取得雙軌平衡</p>
+      </div>
+      <div class="seal-stamp" aria-label="效能札記印章">效能札記</div>
+    </header>
+
+    <!-- In-page section navigation -->
+    <nav class="chapter-nav" aria-label="章節導覽">
+      <a class="chapter-link" href="#sec-habits">01 五個高效能習慣與案例</a>
+      <a class="chapter-link" href="#sec-timescale">02 成果導向 vs. 素養導向</a>
+      <a class="chapter-link" href="#sec-path">03 打破知識工作者的路徑依賴</a>
+      <a class="chapter-link" href="#sec-practice">04 核心摘要與每日 10 分鐘複盤</a>
+    </nav>
+
+    <!-- Opening reflection & key metrics -->
+    <section class="section-block first-section">
+      <p class="prose">
+        彼得‧杜拉克是眾人推崇的管理大師，但實際翻開這本談論高效能的經典，閱讀體感卻異常痛苦——彷彿在啃一本艱澀的教科書，而非流暢的商業暢銷書。花了兩個月像烏龜爬一樣慢慢讀完，才終於體會到最發人深省的一記警鐘：<strong>我們常常內心明知某些事只是表面功夫、毫無實際貢獻，卻總安慰自己「至少我有花時間去做」。這正是低效能最典型的偽裝。</strong>
+      </p>
+
+      <div class="card-grid">
+        <article class="washi-card">
+          <span class="label">READING DURATION</span>
+          <div class="value">2 個月</div>
+          <p class="note">每天翻幾頁卻異常吃力，直到看見「先做重要的事」與「專注貢獻」才真正打通脈絡</p>
+        </article>
+        <article class="washi-card">
+          <span class="label">DRUCKER CORE</span>
+          <div class="value">5 個習慣</div>
+          <p class="note">高效能不是用「忙不忙」衡量，而是看「成果有沒有被推進」</p>
+        </article>
+        <article class="washi-card">
+          <span class="label">DAILY PRACTICE</span>
+          <div class="value">10 分鐘</div>
+          <p class="note">每日檢視產出對應與每週時間回顧——光記錄不回顧，習慣仍無法養成</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section 1: Drucker's 5 Habits + Interactive Scenario Diagnosis -->
+    <section id="sec-habits" class="section-block reveal">
+      <div class="section-header">
+        <span class="label">SECTION 01 · TRANSLATING THEORY TO PRACTICE</span>
+        <h2 class="section-title">光背理論無法改變行為：五個高效能習慣必須落地為具體做法與職場案例</h2>
+        <p class="prose-muted">將杜拉克書中的抽象論述轉譯到工程師、PM 與創業者的真實處境，才能避開「忙卻不產出價值」的陷阱。</p>
+      </div>
+
+      <div class="split-asymmetric">
+        <div class="habits-list" id="habits-list">
+          <article class="habit-item" data-habit="1">
+            <div class="habit-top">
+              <h3 class="habit-title">01 專注於成果而非工作</h3>
+              <span class="habit-tag">焦點：從手段轉向貢獻</span>
+            </div>
+            <div class="habit-details">
+              <div>
+                <span class="habit-col-label">具體做法</span>
+                <p class="habit-col-text">每天寫下三件「今天完成後能真正推動結果」的事，而不是列出一張塞滿雜事的代辦清單。</p>
+              </div>
+              <div>
+                <span class="habit-col-label">職場案例</span>
+                <p class="habit-col-text">銷售工程師不該只計算拜訪客戶的次數，而要衡量「本週是否推進了一個即將成交的案子」。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="habit-item" data-habit="2">
+            <div class="habit-top">
+              <h3 class="habit-title">02 時間管理，先做重要的事</h3>
+              <span class="habit-tag">基石：掌握稀缺資源</span>
+            </div>
+            <div class="habit-details">
+              <div>
+                <span class="habit-col-label">具體做法</span>
+                <p class="habit-col-text">每週檢視行程，刪除或縮短沒有貢獻的會議，並將最有價值的任務安排在精力最好的時段。</p>
+              </div>
+              <div>
+                <span class="habit-col-label">職場案例</span>
+                <p class="habit-col-text">工程師發現自己早上精神最佳，於是把架構設計與程式撰寫放在上午，將開會與回信移到下午。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="habit-item" data-habit="3">
+            <div class="habit-top">
+              <h3 class="habit-title">03 專注於少數重要領域</h3>
+              <span class="habit-tag">紀律：勇敢對機會說不</span>
+            </div>
+            <div class="habit-details">
+              <div>
+                <span class="habit-col-label">具體做法</span>
+                <p class="habit-col-text">設定「不超過三個」年度重點目標，其餘看似誘人的機會性任務必須果斷拒絕。</p>
+              </div>
+              <div>
+                <span class="habit-col-label">職場案例</span>
+                <p class="habit-col-text">新創公司老闆克制同時開發五個產品線的衝動，只集中資源做能快速打開市場的核心應用，反而順利突圍。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="habit-item" data-habit="4">
+            <div class="habit-top">
+              <h3 class="habit-title">04 建立長處，而非彌補短處</h3>
+              <span class="habit-tag">尊重：用人之所長</span>
+            </div>
+            <div class="habit-details">
+              <div>
+                <span class="habit-col-label">具體做法</span>
+                <p class="habit-col-text">把時間押注在自己能做到最好的領域；短處透過團隊合作或外部工具來補位，而非獨自死磕。</p>
+              </div>
+              <div>
+                <span class="habit-col-label">職場案例</span>
+                <p class="habit-col-text">不擅長數據分析的專案經理主動找數據工程師協作，自己專注於客戶溝通與決策推進，整體團隊效率倍增。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="habit-item" data-habit="5">
+            <div class="habit-top">
+              <h3 class="habit-title">05 決策建立在正確的判斷上</h3>
+              <span class="habit-tag">倫理：刻意尋找反方意見</span>
+            </div>
+            <div class="habit-details">
+              <div>
+                <span class="habit-col-label">具體做法</span>
+                <p class="habit-col-text">做決策前先追問兩個問題：「還有哪些不同意見？」、「如果最後失敗，可能是哪個前提假設錯了？」</p>
+              </div>
+              <div>
+                <span class="habit-col-label">職場案例</span>
+                <p class="habit-col-text">產品經理在開發新功能前先蒐集反方論點，結果發現用戶真正急迫的需求是「系統速度」而非新功能，成功避免資源錯置。</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Scenario Diagnostic -->
+        <aside class="simulator-panel" aria-label="忙碌陷阱診斷互動區">
+          <div>
+            <span class="label">INTERACTIVE DIAGNOSTIC</span>
+            <h3 class="habit-title" style="margin-top: var(--space-xs);">忙碌陷阱診斷：這份努力算高效能嗎？</h3>
+            <p class="prose-muted" style="font-size: 0.9375rem; margin-top: var(--space-xs);">
+              點選下方任一常見職場情景，對照左側對應的杜拉克習慣，拆解「低效能的自我安慰」與「真正推動成果的轉向」。
+            </p>
+          </div>
+
+          <div class="scenario-choices" id="scenario-buttons">
+            <button type="button" class="scenario-btn" data-scenario="0" aria-pressed="true" onclick="selectScenario(0)">
+              <span class="label-cjk">情境 A · 銷售工程師的一週</span>
+              <span>每天跑滿客戶拜訪，行事曆排得密密麻麻</span>
+            </button>
+            <button type="button" class="scenario-btn" data-scenario="1" aria-pressed="false" onclick="selectScenario(1)">
+              <span class="label-cjk">情境 B · 工程師的精力分配</span>
+              <span>一早先回信、開冗長例會，下午精神渙散才寫程式</span>
+            </button>
+            <button type="button" class="scenario-btn" data-scenario="2" aria-pressed="false" onclick="selectScenario(2)">
+              <span class="label-cjk">情境 C · 新創團隊的產品線抉擇</span>
+              <span>看到市場機會就想全拿，同時啟動五條產品線</span>
+            </button>
+            <button type="button" class="scenario-btn" data-scenario="3" aria-pressed="false" onclick="selectScenario(3)">
+              <span class="label-cjk">情境 D · 專案經理的能力焦慮</span>
+              <span>覺得自己數據分析太弱，花大量時間硬補 SQL 與統計</span>
+            </button>
+            <button type="button" class="scenario-btn" data-scenario="4" aria-pressed="false" onclick="selectScenario(4)">
+              <span class="label-cjk">情境 E · 產品團隊的功能開發</span>
+              <span>主管與同仁一致看好某個炫目新功能，立刻排入開發</span>
+            </button>
+          </div>
+
+          <div class="scenario-result" id="scenario-result" aria-live="polite">
+            <div class="habit-top">
+              <span class="label-cjk" id="diag-habit-label">對應習慣 01 · 專注於成果而非工作</span>
+            </div>
+            <div class="verdict-row verdict-low">
+              <span class="habit-col-label">低效能盲點（表面功夫）</span>
+              <p class="habit-col-text" id="diag-low"></p>
+            </div>
+            <div class="verdict-row verdict-high">
+              <span class="habit-col-label">高效能轉向（推進貢獻）</span>
+              <p class="habit-col-text" id="diag-high"></p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 2: Results-Oriented vs Literacy-Oriented (Different Timescales) -->
+    <section id="sec-timescale" class="section-block reveal">
+      <div class="section-header">
+        <span class="label">SECTION 02 · RETHINKING NON-UTILITARIAN VALUE</span>
+        <h2 class="section-title">如果做的事沒有立即成果呢？無目的閱讀與寫作，是「不同時間尺度的高效能」</h2>
+        <p class="prose">
+          杜拉克強調成果導向，這讓作者一度反思自己的寫作與閱讀：如果寫作沒有直接變現收益，只是把寫作當成「思考工具」、「知識沈澱」，甚至單純讓自己寫得開心、貢獻「情緒價值」，那也算是一種成果嗎？答案藏在對時間尺度的重新理解之中。
+        </p>
+      </div>
+
+      <blockquote class="quote-block">
+        <p class="quote-text">「菩薩不住相布施，其福德不可思量；學子不住相讀書，其功用不可思量。」</p>
+        <footer class="quote-source">—— 朱敬一院士（作者藉此引申：太過講求立即目的性，反而會喪失潛在的碰撞與長期可能性）</footer>
+      </blockquote>
+
+      <div style="overflow-x: auto;">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>比較維度</th>
+              <th>目的性閱讀／寫作（功利導向）</th>
+              <th>無目的閱讀／寫作（素養導向）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>對應教育理念（吳軍《大學之路》）</strong></td>
+              <td>專才教育 —— 掌握謀生技能與專業交付能力，解決物質生活與生存安全感問題。</td>
+              <td>通才教育 —— 在具備謀生基礎與「裕度」之後實行，拓展精神滿足與自我實現。</td>
+            </tr>
+            <tr>
+              <td><strong>核心目的與時間尺度</strong></td>
+              <td><strong>短期價值</strong>：為了解決眼前問題、完成專案、達成 KPI 與提升績效而學。</td>
+              <td><strong>長期價值</strong>：為了好奇心、滋養心靈、拓展思考邊界，在腦中播下跨界種子。</td>
+            </tr>
+            <tr>
+              <td><strong>真實效益</strong></td>
+              <td>快速轉化為可見產出，確保組織與個人在當下的生存與效率成就。</td>
+              <td>培養思維廣度與深度；不同知識在腦中產生「意外碰撞」，成為創新的源頭。</td>
+            </tr>
+            <tr>
+              <td><strong>潛在風險</strong></td>
+              <td>容易受限於短期需求，將計畫外的新事物視為噪音，進而掉入路徑依賴。</td>
+              <td>短期內看似「沒有產出」甚至被誤解為浪費時間；若無專業根基則難以為繼。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Interactive Timescale Allocation Simulator -->
+      <div class="chart-shell">
+        <div class="slider-control">
+          <div class="slider-header">
+            <label for="slack-slider" class="field-label">調整「素養導向（無目的探索／裕度）」時間配置比例</label>
+            <output id="slack-output" for="slack-slider" class="label-cjk" style="font-size: 1rem; font-weight: 600;">25% 素養探索 / 75% 成果交付</output>
+          </div>
+          <input id="slack-slider" class="range-input" type="range" min="0" max="70" step="5" value="25" oninput="updateTimescaleModel(this.value)">
+          <p class="prose-muted" id="timescale-commentary" style="font-size: 0.9375rem;">
+            雙軌均衡區間：保有 75% 成果導向確保當前生存與交付品質，同時保留 25% 的「裕度」讓跨界概念碰撞，長期複利效應最顯著。
+          </p>
+        </div>
+
+        <div class="metric-strip">
+          <div class="mini-stat">
+            <span class="label-cjk">短期交付效能（當月）</span>
+            <div class="mini-stat-val" id="metric-short">84</div>
+          </div>
+          <div class="mini-stat">
+            <span class="label-cjk">長期創新複利（三年後）</span>
+            <div class="mini-stat-val" id="metric-long">91</div>
+          </div>
+          <div class="mini-stat">
+            <span class="label-cjk">路徑依賴僵化風險</span>
+            <div class="mini-stat-val" id="metric-risk">低（22%）</div>
+          </div>
+        </div>
+
+        <div class="chart-container" aria-label="短期成果導向與長期素養導向的複利曲線圖">
+          <canvas id="timescale-chart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Path Dependence Trap & Adapted 4 Principles -->
+    <section id="sec-path" class="section-block reveal">
+      <div class="section-header">
+        <span class="label">SECTION 03 · BREAKING THE KNOWLEDGE WORKER TRAP</span>
+        <h2 class="section-title">專業愈深，愈難轉向：用「破框四原則」改造杜拉克習慣，跳脫路徑依賴</h2>
+        <p class="prose">
+          知識工作者的專業積累成本極高，投入越多時間與學習成本，心理上就越不願放棄原有路徑。當我們對某套工具或流程極度熟練時，會產生認知偏差——「這條路我走得很熟，應該就是最好的路」，進而引發兩大危機：<strong>創新受限</strong>（用舊方法解新問題）與<strong>效率錯覺</strong>（熟練地做著非最有價值的事）。
+        </p>
+      </div>
+
+      <div class="card-wrapper">
+        <div class="adaptive-grid">
+          <article class="breakfree-card">
+            <span class="label">ADAPTED PRINCIPLE 01</span>
+            <h3 class="habit-title">素養導向探索</h3>
+            <p class="habit-col-text">定期接觸其他領域的知識並跨界交流，刻意增加偶然性與新視角。例如：工程師學點心理學、設計師學點程式。</p>
+          </article>
+
+          <article class="breakfree-card">
+            <span class="label">ADAPTED PRINCIPLE 02</span>
+            <h3 class="habit-title">反思既有路徑</h3>
+            <p class="habit-col-text">每隔一段時間用歸零心態問自己：「這條路真的最有效嗎？假如今天重新開始，我還會選擇這條路嗎？」</p>
+          </article>
+
+          <article class="breakfree-card">
+            <span class="label">ADAPTED PRINCIPLE 03</span>
+            <h3 class="habit-title">小規模試驗</h3>
+            <p class="habit-col-text">不必直接放棄原有專業，但保留空間嘗試非主流路徑的小實驗——例如生成式 AI 在影像處理領域的應用，正是來自非主流探索。</p>
+          </article>
+
+          <article class="breakfree-card">
+            <span class="label">ADAPTED PRINCIPLE 04</span>
+            <h3 class="habit-title">分配時間給無目的探索</h3>
+            <p class="habit-col-text">用素養導向的時間讓大腦有空間碰撞新概念。<strong>高效能不只是做更多事，而是讓自己保有更多的選擇。</strong></p>
+          </article>
+        </div>
+      </div>
+
+      <!-- Path Dependence Quick Check -->
+      <div class="diagnosis-box">
+        <div>
+          <span class="label">PATH DEPENDENCE SELF-CHECK</span>
+          <h3 class="habit-title" style="margin-top: var(--space-xs);">路徑依賴風險自評</h3>
+        </div>
+        <div class="diagnosis-controls">
+          <div class="field-group">
+            <label for="pd-tenure" class="field-label">1. 你有多常「只用最熟悉的舊方法」解新問題？</label>
+            <input id="pd-tenure" class="range-input" type="range" min="1" max="5" step="1" value="3" oninput="updatePathDiagnosis()">
+            <span class="habit-col-text" id="pd-tenure-text">3 / 5 — 偶爾依賴慣性工具</span>
+          </div>
+          <div class="field-group">
+            <label for="pd-cross" class="field-label">2. 最近三個月跨界閱讀或非主流試驗的頻率？</label>
+            <input id="pd-cross" class="range-input" type="range" min="1" max="5" step="1" value="2" oninput="updatePathDiagnosis()">
+            <span class="habit-col-text" id="pd-cross-text">2 / 5 — 幾乎只看本業相關資訊</span>
+          </div>
+        </div>
+        <div class="diagnosis-output" id="pd-result" aria-live="polite">
+          <span class="label-cjk" id="pd-status-tag">目前狀態：中度路徑依賴警戒</span>
+          <p class="habit-col-text" id="pd-advice"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Book Summary + Persistent Daily 10-Min Review Workspace -->
+    <section id="sec-practice" class="section-block reveal">
+      <div class="section-header">
+        <span class="label">SECTION 04 · CORE SUMMARY &amp; DAILY 10-MIN AUDIT</span>
+        <h2 class="section-title">效能可以學，卻無法教：杜拉克原典精要與「每日 10 分鐘」實踐工作區</h2>
+        <p class="prose">
+          作者在心得中坦白承認，自己常常只做到「記錄」卻沒確實「回顧」，導致遲遲無法養成真正的高效能習慣。下方把原著的核心要義與每日 10 分鐘檢核整合在同一個工作區，讓你直接寫下今日推動成果的三件事並完成回顧。
+        </p>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Left: Interactive Daily 10-min + Weekly Review Form -->
+        <div class="form-panel">
+          <div>
+            <span class="label">INTERACTIVE REFLECTION LOG</span>
+            <h3 class="habit-title" style="margin-top: var(--space-xs);">今日 10 分鐘高效能複盤</h3>
+            <p class="prose-muted" style="font-size: 0.875rem; margin-top: var(--space-xs);">
+              寫下今天能「真正推進成果」的三件事，而不是塞滿雜務的清單；完成後勾選回顧項目，紀錄將自動保存。
+            </p>
+          </div>
+
+          <div class="field-group">
+            <label for="outcome-1" class="field-label">推動成果要事 01（對應「專注貢獻」）</label>
+            <div class="outcome-row">
+              <input id="outcome-1" class="text-input" type="text" placeholder="例如：釐清專案核心瓶頸並確認下一步負責人" oninput="scheduleSaveState()">
+              <label class="check-toggle">
+                <input type="checkbox" id="outcome-1-done" onchange="scheduleSaveState()">
+                <span>已推進成果</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="outcome-2" class="field-label">推動成果要事 02（對應「先做重要的事」）</label>
+            <div class="outcome-row">
+              <input id="outcome-2" class="text-input" type="text" placeholder="例如：在精力最好的上午完成核心架構設計" oninput="scheduleSaveState()">
+              <label class="check-toggle">
+                <input type="checkbox" id="outcome-2-done" onchange="scheduleSaveState()">
+                <span>已推進成果</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="outcome-3" class="field-label">推動成果要事 03（對應「少數重要領域」）</label>
+            <div class="outcome-row">
+              <input id="outcome-3" class="text-input" type="text" placeholder="例如：婉拒一項無關年度重點的臨時請求" oninput="scheduleSaveState()">
+              <label class="check-toggle">
+                <input type="checkbox" id="outcome-3-done" onchange="scheduleSaveState()">
+                <span>已推進成果</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="slack-note" class="field-label">素養導向留白（本週無目的閱讀、跨界碰撞或小實驗筆記）</label>
+            <textarea id="slack-note" class="textarea-input" placeholder="例如：讀了一篇認知心理學文章，發現與系統介面設計的共通點…" oninput="scheduleSaveState()"></textarea>
+          </div>
+
+          <div class="field-group">
+            <span class="field-label">每週回顧防偷懶檢核（確認自己不只記錄，而是真正回顧）</span>
+            <div class="checklist-stack">
+              <label class="audit-item">
+                <input type="checkbox" id="audit-waste" onchange="scheduleSaveState()">
+                <span>我已找出本週「最浪費時間、無貢獻」的會議或活動，並準備刪除或縮短它。</span>
+              </label>
+              <label class="audit-item">
+                <input type="checkbox" id="audit-value" onchange="scheduleSaveState()">
+                <span>我已盤點哪一段時間帶來最大貢獻，並將其固定保留給高價值工作。</span>
+              </label>
+              <label class="audit-item">
+                <input type="checkbox" id="audit-dissent" onchange="scheduleSaveState()">
+                <span>本週做重要決策前，我有主動詢問「還有哪些不同意見？」與「哪個假設可能錯了？」</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="action-bar">
+            <button type="button" class="btn btn-primary" onclick="exportReflectionLog()">匯出複盤紀錄 (.txt)</button>
+            <button type="button" class="btn btn-secondary" onclick="loadExampleLog()">載入作者示範範例</button>
+            <button type="button" class="btn btn-danger" id="reset-log-btn" onclick="resetReflectionLog(this)">清除重寫</button>
+          </div>
+          <div id="workspace-status" class="status-note" aria-live="polite">尚未填寫複盤紀錄——先輸入第一件能推動成果的事開始吧。</div>
+        </div>
+
+        <!-- Right: Core Summary from the Book -->
+        <aside class="washi-card" style="display: grid; gap: var(--space-md);">
+          <div>
+            <span class="label">BOOK ESSENTIALS SUMMARY</span>
+            <h3 class="habit-title" style="margin-top: var(--space-xs);">《高效能的五個習慣》原著重點摘要</h3>
+          </div>
+          <ul class="summary-list">
+            <li><strong>兩大前提：</strong>(1) 管理者的工作必須有成效；(2) 人人都可以學會如何發揮高效能——效能是一種自我紀律，可以學，卻無法教。</li>
+            <li><strong>兩大支柱與基石：</strong>「了解自己的時間」與「先做最重要的事」，共同決定管理者與組織的最終績效。</li>
+            <li><strong>貢獻的思維轉換：</strong>將焦點從程序轉向概念、從機械步驟轉向分析、從關心效率轉向關心成果與目的。</li>
+            <li><strong>善用人之所長：</strong>這不只是技巧，而是透過行動展現對自己與他人的尊重，並從做中學不斷精進。</li>
+            <li><strong>理性決策的倫理：</strong>沒有一條標示清楚的成功路徑，但辨認問題型態、設定邊界條件與蒐集反方意見，能訓練出負責任的判斷。</li>
+            <li><strong>資源投入方向：</strong>學會把資源投入「機會」而非「問題」，專心一志分辨輕重緩急，而不是樣樣都做。</li>
+            <li><strong>知識工作者的真正需求：</strong>經濟報酬只是基本條件；知識工作者需要機會、成就感、自我實現與價值，唯有成為高效能管理者才能滿足這些追求。</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <div class="label-cjk">資料來源與致謝</div>
+      <div>內容取材並改編自部落格《一個工程師的管理之旅》於 2025 年 8 月 22 日發表之〈今日閱讀: 杜拉克談高效能的五個習慣 (全)〉，彙整彼得‧杜拉克原著核心概念、朱敬一院士「不住相讀書」論點，以及吳軍博士《大學之路》通才與專才教育之比較思辨。</div>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    // Data for Section 1 interactive scenario diagnostic
+    const SCENARIOS = [
+      {
+        habit: 1,
+        habitLabel: `對應習慣 01 · 專注於成果而非工作`,
+        low: `把「拜訪了多少客戶、打了幾通電話」當成成就感來源，忙了一整週卻沒檢視任何案子是否離成交更近一步。`,
+        high: `每天只寫下三件「完成後能真正推動結果」的事，改以「本週是否實質推進了一個即將成交的案子」來衡量貢獻。`
+      },
+      {
+        habit: 2,
+        habitLabel: `對應習慣 02 · 時間管理，先做重要的事`,
+        low: `把精力最充沛的早晨耗在沒有貢獻的例行會議與信件往返，等到真正需要深度思考的架構設計時已經精疲力竭。`,
+        high: `每週盤點行程並大膽刪除無效會議，把架構設計與程式撰寫鎖定在精力最好的上午，會議與回信統一放到下午。`
+      },
+      {
+        habit: 3,
+        habitLabel: `對應習慣 03 · 專注於少數重要領域`,
+        low: `擔心錯過市場風口而樣樣都做，同時鋪開五條產品線，結果團隊資源被稀釋，每條線都做不到市場門檻。`,
+        high: `每年設定不超過三個重點目標，果斷放棄分散精力的機會性任務，集中資源打造能快速打開市場的核心應用。`
+      },
+      {
+        habit: 4,
+        habitLabel: `對應習慣 04 · 建立長處，而非彌補短處`,
+        low: `用大量時間逼自己補齊最弱的數據分析技能，不僅進度緩慢，還壓縮了原本最拿手的客戶溝通與專案推進時間。`,
+        high: `尊重自己與他人的長處，主動找數據工程師合作補位，自己專注把溝通與決策推進做到極致，拉高團隊整體效率。`
+      },
+      {
+        habit: 5,
+        habitLabel: `對應習慣 05 · 決策建立在正確的判斷上`,
+        low: `團隊內一片看好就直接投入開發，沒有檢驗「用戶真的需要這個新功能嗎？」這個核心假設，導致上線後無人使用。`,
+        high: `決策前刻意蒐集反方意見並追問「如果失敗，是哪個假設錯了？」因此提早發現用戶真正需要的是改善系統速度，避免錯誤投入。`
+      }
+    ];
+
+    let timescaleChart = null;
+    let saveTimer = null;
+
+    function getThemeColor(varName) {
+      const val = getComputedStyle(document.documentElement).getPropertyValue(varName).trim();
+      return val || '#1c1b18';
+    }
+
+    // Section 1: Scenario selection
+    function selectScenario(index) {
+      const item = SCENARIOS[index];
+      if (!item) return;
+
+      const buttons = document.querySelectorAll('#scenario-buttons .scenario-btn');
+      buttons.forEach(function (btn, idx) {
+        btn.setAttribute('aria-pressed', idx === index ? 'true' : 'false');
+      });
+
+      const habitCards = document.querySelectorAll('#habits-list .habit-item');
+      habitCards.forEach(function (card) {
+        const hNum = Number(card.getAttribute('data-habit'));
+        if (hNum === item.habit) {
+          card.classList.add('highlighted');
+        } else {
+          card.classList.remove('highlighted');
+        }
+      });
+
+      const labelEl = document.getElementById('diag-habit-label');
+      const lowEl = document.getElementById('diag-low');
+      const highEl = document.getElementById('diag-high');
+      if (labelEl) labelEl.textContent = item.habitLabel;
+      if (lowEl) lowEl.textContent = item.low;
+      if (highEl) highEl.textContent = item.high;
+    }
+
+    // Section 2: Timescale Model & Chart.js
+    function computeCurves(slackPct) {
+      const s = Number(slackPct);
+      const execPct = 100 - s;
+      // Horizons: 1月, 3月, 6月, 1年, 2年, 3年
+      const tFactors = [0.2, 0.45, 0.75, 1.15, 1.65, 2.2];
+
+      // Short-term result curve: grows with execution ratio, plateaus if zero exploration causes stagnation
+      const resultSeries = tFactors.map(function (t) {
+        const base = execPct * 0.92;
+        const stagnationPenalty = s < 10 ? t * 10 : 0;
+        const crossBoost = s >= 15 && s <= 35 ? t * 6 : 0;
+        return Math.max(10, Math.round(base * (0.65 + 0.25 * Math.min(t, 1.6)) - stagnationPenalty + crossBoost));
+      });
+
+      // Long-term compound value (knowledge collisions + slack innovation)
+      const literacySeries = tFactors.map(function (t) {
+        const baseSeed = Math.min(s, 45) * 1.15;
+        const survivalPenalty = execPct < 45 ? (45 - execPct) * 0.8 : 0;
+        const val = baseSeed * Math.pow(t, 1.25) * 0.85 + (execPct * 0.2) - survivalPenalty;
+        return Math.max(5, Math.round(val));
+      });
+
+      return { resultSeries: resultSeries, literacySeries: literacySeries };
+    }
+
+    function updateTimescaleModel(val) {
+      const slack = Number(val);
+      const exec = 100 - slack;
+
+      const outputEl = document.getElementById('slack-output');
+      if (outputEl) {
+        outputEl.textContent = `${slack}% 素養探索 / ${exec}% 成果交付`;
+      }
+
+      const curves = computeCurves(slack);
+      const shortScore = curves.resultSeries[1];
+      const longScore = curves.literacySeries[5];
+      const riskVal = Math.max(8, Math.min(92, Math.round(88 - slack * 2.2)));
+      let riskLabel = `低（${riskVal}%）`;
+      if (riskVal >= 60) riskLabel = `高（${riskVal}%）`;
+      else if (riskVal >= 35) riskLabel = `中（${riskVal}%）`;
+
+      const shortEl = document.getElementById('metric-short');
+      const longEl = document.getElementById('metric-long');
+      const riskEl = document.getElementById('metric-risk');
+      if (shortEl) shortEl.textContent = String(shortScore);
+      if (longEl) longEl.textContent = String(longScore);
+      if (riskEl) riskEl.textContent = riskLabel;
+
+      const commEl = document.getElementById('timescale-commentary');
+      if (commEl) {
+        if (slack <= 10) {
+          commEl.textContent = `純功利高壓區間：短期交付與 KPI 表現極佳，但幾乎沒有裕度接觸新知識，三年後極易因「路徑依賴」陷入創新停滯。`;
+        } else if (slack <= 35) {
+          commEl.textContent = `雙軌均衡區間：以 ${exec}% 成果導向穩住謀生與交付根基，同時保留 ${slack}% 的「裕度」讓腦中產生意外碰撞，兼具效率與深度。`;
+        } else if (slack <= 50) {
+          commEl.textContent = `高探索區間：長期跨界思維與創新潛力強勁，但須留意眼前的日常專案交付是否能維持足夠的安全感與經濟基礎。`;
+        } else {
+          commEl.textContent = `過度理想化警示：缺乏「專才交付」撐住物質生活與組織信任時，無目的探索容易失去現實著力點，宜先穩固核心產出。`;
+        }
+      }
+
+      if (timescaleChart) {
+        timescaleChart.data.datasets[0].data = curves.resultSeries;
+        timescaleChart.data.datasets[1].data = curves.literacySeries;
+        timescaleChart.update('none');
+      }
+    }
+
+    function initTimescaleChart() {
+      const canvas = document.getElementById('timescale-chart');
+      if (!canvas || typeof window.Chart === 'undefined') return;
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      const initial = computeCurves(25);
+      const data1 = getThemeColor('--data-1');
+      const data2 = getThemeColor('--data-2');
+      const ink = getThemeColor('--on-surface');
+      const gridColor = getThemeColor('--outline-variant');
+
+      timescaleChart = new window.Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['1 個月', '3 個月', '6 個月', '1 年', '2 年', '3 年'],
+          datasets: [
+            {
+              label: '成果導向累積價值（短期交付與 KPI）',
+              data: initial.resultSeries,
+              borderColor: data1,
+              backgroundColor: data1,
+              borderWidth: 2,
+              tension: 0.25,
+              pointRadius: 3
+            },
+            {
+              label: '素養導向累積價值（跨界碰撞與創新潛力）',
+              data: initial.literacySeries,
+              borderColor: data2,
+              backgroundColor: data2,
+              borderWidth: 2,
+              borderDash: [5, 4],
+              tension: 0.25,
+              pointRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: {
+            mode: 'index',
+            intersect: false
+          },
+          plugins: {
+            legend: {
+              position: 'top',
+              align: 'start',
+              labels: {
+                color: ink,
+                boxWidth: 16,
+                padding: 14,
+                font: {
+                  family: `'Noto Sans TC', sans-serif`,
+                  size: 12
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              border: { color: ink },
+              ticks: { color: ink }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: 120,
+              grid: { color: gridColor },
+              border: { color: ink },
+              ticks: { color: ink },
+              title: {
+                display: true,
+                text: '綜合價值指數',
+                color: ink
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Section 3: Path Dependence Diagnosis
+    function updatePathDiagnosis() {
+      const tenureEl = document.getElementById('pd-tenure');
+      const crossEl = document.getElementById('pd-cross');
+      const tenureText = document.getElementById('pd-tenure-text');
+      const crossText = document.getElementById('pd-cross-text');
+      const statusTag = document.getElementById('pd-status-tag');
+      const adviceEl = document.getElementById('pd-advice');
+
+      if (!tenureEl || !crossEl) return;
+      const t = Number(tenureEl.value);
+      const c = Number(crossEl.value);
+
+      const tLabels = [
+        ``,
+        `1 / 5 — 經常主動嘗試全新解法`,
+        `2 / 5 — 願意檢視替代工具與流程`,
+        `3 / 5 — 偶爾依賴慣性工具`,
+        `4 / 5 — 多半直接沿用過去經驗`,
+        `5 / 5 — 幾乎只用最熟悉的路徑解題`
+      ];
+      const cLabels = [
+        ``,
+        `1 / 5 — 完全只看本業急用資料`,
+        `2 / 5 — 幾乎只看本業相關資訊`,
+        `3 / 5 — 偶爾跨界閱讀不同領域`,
+        `4 / 5 — 固定保留時間做跨界探索`,
+        `5 / 5 — 持續進行跨領域與非主流試驗`
+      ];
+
+      if (tenureText) tenureText.textContent = tLabels[t] || '';
+      if (crossText) crossText.textContent = cLabels[c] || '';
+
+      const riskScore = t + (6 - c);
+      if (statusTag && adviceEl) {
+        if (riskScore >= 8) {
+          statusTag.textContent = `目前狀態：高度路徑依賴風險（建議立刻啟動「破框 02 + 03」）`;
+          adviceEl.textContent = `專業累積讓你進入高效率慣性，但也容易忽略計畫外的新可能。本週請做一次歸零反思：「如果今天重來，我還會走這條路嗎？」並撥出 2 小時進行一個低成本的非主流小實驗。`;
+        } else if (riskScore >= 5) {
+          statusTag.textContent = `目前狀態：中度路徑依賴警戒（建議強化「破框 01 + 04」）`;
+          adviceEl.textContent = `你仍保持部分彈性，但若長期忙於短期交付，極可能滑向效率錯覺。建議每週固定分配一段「無目的探索」時間，例如工程師讀點心理學或設計思考，為大腦留下碰撞空間。`;
+        } else {
+          statusTag.textContent = `目前狀態：健康破框節奏（保有選擇權的雙軌模式）`;
+          adviceEl.textContent = `你兼顧了專業交付與跨界裕度，能避開「只用舊方法解新問題」的認知偏差。持續定期檢視既有路徑，讓自己永遠保有更多選擇。`;
+        }
+      }
+    }
+
+    // Section 4: Persistent Daily 10-Min Review Workspace
+    function collectFormState() {
+      const o1 = document.getElementById('outcome-1');
+      const o2 = document.getElementById('outcome-2');
+      const o3 = document.getElementById('outcome-3');
+      const d1 = document.getElementById('outcome-1-done');
+      const d2 = document.getElementById('outcome-2-done');
+      const d3 = document.getElementById('outcome-3-done');
+      const slack = document.getElementById('slack-note');
+      const aw = document.getElementById('audit-waste');
+      const av = document.getElementById('audit-value');
+      const ad = document.getElementById('audit-dissent');
+
+      return {
+        outcomes: [
+          { text: o1 ? o1.value : '', done: d1 ? d1.checked : false },
+          { text: o2 ? o2.value : '', done: d2 ? d2.checked : false },
+          { text: o3 ? o3.value : '', done: d3 ? d3.checked : false }
+        ],
+        slackNote: slack ? slack.value : '',
+        audits: {
+          waste: aw ? aw.checked : false,
+          value: av ? av.checked : false,
+          dissent: ad ? ad.checked : false
+        }
+      };
+    }
+
+    function applyFormState(state) {
+      if (!state) return;
+      const o = Array.isArray(state.outcomes) ? state.outcomes : [];
+      for (let i = 0; i < 3; i++) {
+        const idx = i + 1;
+        const textEl = document.getElementById(`outcome-${idx}`);
+        const doneEl = document.getElementById(`outcome-${idx}-done`);
+        if (textEl && o[i]) textEl.value = o[i].text || '';
+        if (doneEl && o[i]) doneEl.checked = Boolean(o[i].done);
+      }
+      const slackEl = document.getElementById('slack-note');
+      if (slackEl) slackEl.value = state.slackNote || '';
+
+      const audits = state.audits || {};
+      const aw = document.getElementById('audit-waste');
+      const av = document.getElementById('audit-value');
+      const ad = document.getElementById('audit-dissent');
+      if (aw) aw.checked = Boolean(audits.waste);
+      if (av) av.checked = Boolean(audits.value);
+      if (ad) ad.checked = Boolean(audits.dissent);
+
+      updateWorkspaceSummary(state);
+    }
+
+    function updateWorkspaceSummary(state) {
+      const statusEl = document.getElementById('workspace-status');
+      if (!statusEl) return;
+
+      const filledCount = state.outcomes.filter(function (item) {
+        return item.text.trim().length > 0;
+      }).length;
+      const doneCount = state.outcomes.filter(function (item) {
+        return item.text.trim().length > 0 && item.done;
+      }).length;
+      const auditCount = (state.audits.waste ? 1 : 0) + (state.audits.value ? 1 : 0) + (state.audits.dissent ? 1 : 0);
+
+      statusEl.classList.remove('error');
+      if (filledCount === 0 && !state.slackNote.trim() && auditCount === 0) {
+        statusEl.textContent = `尚未填寫複盤紀錄——先輸入第一件能推動成果的事開始吧。`;
+      } else {
+        statusEl.textContent = `進度已記錄：已設定 ${filledCount} / 3 項成果要事（已推進 ${doneCount} 項），完成 ${auditCount} / 3 項每週回顧檢核。`;
+      }
+    }
+
+    async function persistStateNow() {
+      const state = collectFormState();
+      updateWorkspaceSummary(state);
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(state);
+        } catch (err) {
+          const statusEl = document.getElementById('workspace-status');
+          if (statusEl) {
+            statusEl.classList.add('error');
+            statusEl.textContent = `自動儲存暫時失敗，請先使用「匯出複盤紀錄」備份文字內容。`;
+          }
+        }
+      }
+    }
+
+    function scheduleSaveState() {
+      const state = collectFormState();
+      updateWorkspaceSummary(state);
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(function () {
+        persistStateNow();
+      }, 280);
+    }
+
+    function loadExampleLog() {
+      const example = {
+        outcomes: [
+          { text: `推進行銷工程案進入報價確認階段，而非只增加拜訪次數`, done: true },
+          { text: `上午精力最佳時段專注完成系統核心模組重構`, done: true },
+          { text: `婉拒兩場無明確決策目標的跨部門同步會議`, done: false }
+        ],
+        slackNote: `晚上不帶功利心地閱讀一篇心理學與認知偏差文章，思考團隊為何對舊系統產生路徑依賴。`,
+        audits: {
+          waste: true,
+          value: true,
+          dissent: false
+        }
+      };
+      applyFormState(example);
+      persistStateNow();
+    }
+
+    function resetReflectionLog(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再次點擊確認清除`;
+        setTimeout(function () {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = `清除重寫`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `清除重寫`;
+
+      const empty = {
+        outcomes: [
+          { text: '', done: false },
+          { text: '', done: false },
+          { text: '', done: false }
+        ],
+        slackNote: '',
+        audits: { waste: false, value: false, dissent: false }
+      };
+      applyFormState(empty);
+      persistStateNow();
+    }
+
+    function exportReflectionLog() {
+      const state = collectFormState();
+      const statusEl = document.getElementById('workspace-status');
+      const hasAny = state.outcomes.some(function (o) { return o.text.trim() !== ''; }) || state.slackNote.trim() !== '';
+
+      if (!hasAny) {
+        if (statusEl) {
+          statusEl.classList.add('error');
+          statusEl.textContent = `目前內容為空白，請先填寫至少一項成果要事或探索筆記再匯出。`;
+        }
+        return;
+      }
+
+      const lines = [
+        `杜拉克高效能實踐與每日 10 分鐘複盤紀錄`,
+        `========================================`,
+        `[推動成果的三件事]`,
+        `1. [${state.outcomes[0].done ? '已推進' : '進行中'}] ${state.outcomes[0].text || '（未填寫）'}`,
+        `2. [${state.outcomes[1].done ? '已推進' : '進行中'}] ${state.outcomes[1].text || '（未填寫）'}`,
+        `3. [${state.outcomes[2].done ? '已推進' : '進行中'}] ${state.outcomes[2].text || '（未填寫）'}`,
+        ``,
+        `[素養導向留白 / 無目的探索筆記]`,
+        `${state.slackNote || '（未填寫）'}`,
+        ``,
+        `[每週回顧防偷懶檢核]`,
+        `- 找出並縮短無貢獻時間：${state.audits.waste ? '已完成' : '未完成'}`,
+        `- 盤點最大價值時間段：${state.audits.value ? '已完成' : '未完成'}`,
+        `- 決策前蒐集反方意見：${state.audits.dissent ? '已完成' : '未完成'}`
+      ];
+      const textContent = lines.join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: textContent,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'drucker-daily-reflection.txt'
+        });
+        if (statusEl) {
+          statusEl.classList.remove('error');
+          statusEl.textContent = `已匯出複盤文字檔（drucker-daily-reflection.txt）。`;
+        }
+      } else {
+        const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'drucker-daily-reflection.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (statusEl) {
+          statusEl.classList.remove('error');
+          statusEl.textContent = `已下載複盤文字檔（drucker-daily-reflection.txt）。`;
+        }
+      }
+    }
+
+    // Scroll reveal observer
+    function initScrollReveal() {
+      const targets = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        targets.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      targets.forEach(function (el) { observer.observe(el); });
+    }
+
+    // App Initialization
+    document.addEventListener('DOMContentLoaded', async function () {
+      selectScenario(0);
+      initTimescaleChart();
+      updateTimescaleModel(25);
+      updatePathDiagnosis();
+      initScrollReveal();
+
+      if (window.notebookAppApi) {
+        try {
+          if (typeof window.notebookAppApi.getAppState === 'function') {
+            const saved = await window.notebookAppApi.getAppState();
+            if (saved) {
+              applyFormState(saved);
+            }
+          }
+        } catch (err) {
+          // Graceful fallback to clean initial state
+        }
+        if (typeof window.notebookAppApi.notifyAppReady === 'function') {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+    });
+  </script>
+</body>
+</html>
