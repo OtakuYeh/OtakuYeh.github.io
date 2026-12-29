@@ -1,0 +1,2015 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>用錢致富的四道底層邏輯｜《你漏財了》經濟學深度讀後簡報</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --btn-secondary-border: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Shared semantic & surface tint tokens */
+      --positive: #2b6e52;
+      --warning: #9a5b00;
+      --focus: #1f4e5f;
+      --tag-warm-bg: #f5e6c4;
+      --positive-tint: #ebf3ef;
+      --warning-tint: #fdf3dc;
+      --error-tint: #fbeae9;
+      --secondary-tint: #eaf1f4;
+
+      /* Fonts (non-Latin family listed first per design foundation) */
+      --font-headline: 'Noto Serif TC', 'Source Serif 4', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --hairline-rule: 1px solid var(--outline-variant);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.015em;
+      --label-tracking: 0.06em;
+
+      /* Narrative Type Scale */
+      --display-size: clamp(2.125rem, 1.4rem + 2.8vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.35rem);
+      --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Reading progress track (lightweight horizontal bar, not sticky header) */
+    .reading-column {
+      max-width: 66ch;
+    }
+
+    /* Briefing Defining Treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      letter-spacing: 0.04em;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      letter-spacing: 0;
+    }
+
+    .hero-block {
+      padding-top: var(--space-sm);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--hairline-rule);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 60ch;
+    }
+    .hero-meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .hero-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Quick-scan 4-Pillar Index Grid */
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+    .index-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      text-decoration: none;
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .index-card:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+      transform: translateY(-2px);
+    }
+    .index-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.125rem 0.45rem;
+      border-radius: var(--badge-radius);
+      font-variant-numeric: tabular-nums;
+    }
+    .index-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      background: var(--tag-warm-bg);
+      padding: 0.125rem 0.45rem;
+      border-radius: var(--rounded);
+    }
+    .index-card-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      line-height: 1.35;
+      margin: 0;
+    }
+    .index-card-sub {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    /* Section Architecture */
+    .chapter-section {
+      padding-top: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: var(--heading-tracking);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .section-lead {
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      line-height: 1.5;
+      margin: var(--space-xs) 0 0;
+      max-width: 62ch;
+    }
+
+    .prose-flow {
+      max-width: 66ch;
+      display: grid;
+      gap: var(--space-md);
+    }
+    .prose-flow p {
+      margin: 0;
+    }
+    .prose-flow strong {
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    /* Two-column editorial split for text + visual/card */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-layout.wide-right {
+      grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    }
+
+    /* Crisp White Figure Cards */
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .figure-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .figure-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .figure-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .figure-source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      border-top: var(--hairline-rule);
+      padding-top: var(--space-sm);
+      margin: 0;
+    }
+
+    .stat-value {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: clamp(1.65rem, 1.3rem + 1vw, 2.25rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Warm Stone Sidebar / Methodology Callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .aside-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Comparison Dual Cards */
+    .dual-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    /* Container Queries for Card Internals */
+    .card-wrapper { container-type: inline-size; }
+    .card-inner-split {
+      display: grid;
+      gap: var(--space-md);
+    }
+    @container (min-width: 560px) {
+      .card-inner-split {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: start;
+      }
+    }
+    @container (max-width: 559px) {
+      .card-inner-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Interactive Controls */
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0.5rem 0.95rem;
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      cursor: pointer;
+      border: 1px solid var(--btn-secondary-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn.active,
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .field-value-readout {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      min-height: 36px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+    input[type="number"], select {
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--btn-secondary-border);
+      border-radius: var(--rounded);
+      background: var(--surface-container-low);
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: 2rem;
+    }
+
+    /* Status Banners & Badges */
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.1875rem 0.5rem;
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .status-positive {
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+    .status-warning {
+      background: var(--warning-tint);
+      color: var(--tertiary);
+    }
+    .status-error {
+      background: var(--error-tint);
+      color: var(--error);
+    }
+    .status-info {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+    }
+
+    .diagnosis-panel {
+      background: var(--surface-container);
+      border-left: 4px solid var(--secondary);
+      padding: var(--space-md);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .diagnosis-panel.is-positive { border-left-color: var(--positive); }
+    .diagnosis-panel.is-warning { border-left-color: var(--data-2); }
+    .diagnosis-panel.is-error { border-left-color: var(--error); }
+
+    /* Metric Tiles */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Tables */
+    .dossier-table-wrap {
+      overflow-x: auto;
+    }
+    .dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface-container-low);
+      font-size: 0.9375rem;
+    }
+    .dossier-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container-high);
+    }
+    .dossier-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline-rule);
+      vertical-align: top;
+    }
+    .dossier-table td.num, .dossier-table th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Chart containers */
+    .chart-box {
+      position: relative;
+      min-height: 300px;
+      width: 100%;
+    }
+    .svg-stage {
+      width: 100%;
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Interactive Checklist / Signal Cards */
+    .signal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .signal-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .signal-card:hover {
+      background: var(--surface-container);
+    }
+    .signal-card.is-checked {
+      background: var(--secondary-tint);
+      box-shadow: inset 0 0 0 2px var(--secondary);
+    }
+
+    /* Collapsible secondary details */
+    details.dossier-details {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md);
+    }
+    details.dossier-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--on-surface);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+    }
+    details.dossier-details summary::-webkit-details-marker { display: none; }
+    details.dossier-details .details-body {
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline-rule);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Scroll reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .split-layout,
+      .split-layout.wide-right {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .figure-card {
+        padding: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- HEADER / MASTHEAD -->
+    <header class="hero-block">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">經濟學深度簡報</span>
+          <span class="dossier-meta">BOOK BRIEFING · 2026-06-23 · 《你漏財了，用錢致富的底層邏輯》讀後重構</span>
+        </div>
+        <span class="dossier-meta">來源：一個工程師的管理之旅</span>
+      </div>
+
+      <h1 class="title">用錢致富的四道底層邏輯：從個人資本引擎到時代財富之錨</h1>
+      <p class="standfirst">
+        為什麼省吃儉用卻依然漏財？為什麼專業滿分卻無法變現？這份經濟學讀後筆記拆解財富的真實運轉機制——從消費的主觀效用、不可逆的「資本 → 資源 → 資金」序列、會員點數的邊際成本套利，一路推演到台灣與全球正在發生的「財富錨定物大轉移」。
+      </p>
+
+      <div class="hero-meta-strip">
+        <span class="hero-meta-item">01 消費與投資邊界</span>
+        <span class="hero-meta-item">02 四齒輪資本公式</span>
+        <span class="hero-meta-item">03 會員點數黃金三角</span>
+        <span class="hero-meta-item">04 跨國財富錨定轉移</span>
+      </div>
+
+      <nav class="index-grid" aria-label="章節導覽">
+        <a class="index-card" href="#chapter-1">
+          <div class="index-card-top">
+            <span class="index-num">01</span>
+            <span class="index-tag">效用判斷</span>
+          </div>
+          <h2 class="index-card-title">佔有資源，最終是為了享受</h2>
+          <p class="index-card-sub">打破儲蓄罪惡感：投資看「回報」，消費看「享受」，高效率消費也是增財。</p>
+        </a>
+
+        <a class="index-card" href="#chapter-2">
+          <div class="index-card-top">
+            <span class="index-num">02</span>
+            <span class="index-tag">核心引擎</span>
+          </div>
+          <h2 class="index-card-title">人的價值：資金、資本、資源</h2>
+          <p class="index-card-sub">致富只有唯一正序「資本 → 資源 → 資金」，揭開四顆齒輪與稀缺心態斷層。</p>
+        </a>
+
+        <a class="index-card" href="#chapter-3">
+          <div class="index-card-top">
+            <span class="index-num">03</span>
+            <span class="index-tag">點數套利</span>
+          </div>
+          <h2 class="index-card-title">利潤不在賣商品，而在會員</h2>
+          <p class="index-card-sub">解構 Costco、萬豪與航空業的邊際成本賽局，看懂航空公司如何靠「印哩程」賺翻。</p>
+        </a>
+
+        <a class="index-card" href="#chapter-4">
+          <div class="index-card-top">
+            <span class="index-num">04</span>
+            <span class="index-tag">時代典範</span>
+          </div>
+          <h2 class="index-card-title">找到財富錨定物，對抗通膨</h2>
+          <p class="index-card-sub">從台北房市轉向台積電與有價證券，對比美、日、德、英、台的跨世代配置演進。</p>
+        </a>
+      </nav>
+    </header>
+
+    <!-- CHAPTER 01 -->
+    <section id="chapter-1" class="chapter-section reveal">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">章節 01</span>
+            <span class="dossier-meta">UTILITY &amp; ALLOCATION · 資源佔有的雙軌邏輯</span>
+          </div>
+          <span class="dossier-meta">核心命題：聰明消費＝變相增財</span>
+        </div>
+        <h2 class="section-heading">佔有資源不是為了囤積：能力範圍內的高效享受，並不叫「漏財」</h2>
+        <p class="section-lead">過度的節儉會讓人忘記存錢的目的；區分「投資」與「消費」的底層指標，能卸下對享受的罪惡感。</p>
+      </div>
+
+      <div class="split-layout">
+        <div class="prose-flow">
+          <p>
+            經濟學對財富的定義，本質上是<strong>對資源的佔有</strong>。但我們佔有資源並不是為了把數字鎖在銀行裡看，最終目的仍然是「享受資源」，讓資源為我們所用。
+          </p>
+          <p>
+            消費觀是一種高度主觀的價值判斷。想要坐頭等艙、想住好飯店，只要這筆支出位於自身能力範圍內，且換來了自己真正看重的人生體驗，這就不是「漏財」。相反地，從小被灌輸「要節儉、不可過度消費」的成長經驗，若存過了頭，反而會讓人迷失存錢的初衷。
+          </p>
+          <p>
+            聰明地消費其實並不簡單——如果能用<strong>更少的錢</strong>獲取<strong>更好的體驗或享受</strong>，這本身就是一種「增財」，其帶來的成就感絲毫不亞於投資帳面的報酬率。
+          </p>
+
+          <div class="dual-grid">
+            <div class="figure-card">
+              <p class="stat-label">ALLOCATION 01 · 投資型財富</p>
+              <p class="stat-value">看「回報」</p>
+              <p class="figure-sub">形式轉換／資產滾大 · 價格有漲有跌</p>
+              <p>將資源轉化為房產、土地、股票或 ETF，承受波動風險，對抗通膨並使社會財富溢價歸自己所有。</p>
+            </div>
+            <div class="figure-card">
+              <p class="stat-label">ALLOCATION 02 · 消費型財富</p>
+              <p class="stat-value">看「享受」</p>
+              <p class="figure-sub">錢一去不回 · 換取主觀邊際效用</p>
+              <p>讓佔有的資源直接服務生活體驗。關鍵在於別把錢浪費在「對自己不重要卻昂貴」的炫耀性消耗上。</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 1: Consumption vs Leakage Diagnostic -->
+        <div class="figure-card card-wrapper">
+          <div class="figure-header">
+            <div>
+              <h3 class="figure-title">互動診斷：這筆支出是「聰明增財」還是「真正漏財」？</h3>
+              <p class="figure-sub">點選情境預設或調整滑桿，檢視主觀效用與能力負荷比</p>
+            </div>
+          </div>
+
+          <div class="control-row" role="group" aria-label="消費情境預設">
+            <button type="button" class="btn active" id="spend-preset-flight" onclick="applySpendPreset('flight', this)">商務禮遇／頭等艙</button>
+            <button type="button" class="btn" id="spend-preset-course" onclick="applySpendPreset('course', this)">下班進修與買書</button>
+            <button type="button" class="btn" id="spend-preset-impulse" onclick="applySpendPreset('impulse', this)">跟風低效消耗品</button>
+            <button type="button" class="btn" id="spend-preset-hoard" onclick="applySpendPreset('hoard', this)">過度壓抑不消費</button>
+          </div>
+
+          <div class="card-inner-split">
+            <div class="field-group">
+              <label class="field-label" for="slider-utility">
+                <span>主觀重視度與體驗滿足感</span>
+                <span class="field-value-readout" id="val-utility">88 / 100</span>
+              </label>
+              <input type="range" id="slider-utility" min="0" max="100" value="88" oninput="updateSpendSim()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="slider-burden">
+                <span>支出佔可支配能力比例</span>
+                <span class="field-value-readout" id="val-burden">28%</span>
+              </label>
+              <input type="range" id="slider-burden" min="5" max="100" value="28" oninput="updateSpendSim()">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="slider-leverage">
+              <span>折扣／點數／體驗優化槓桿（用更少錢買更好體驗）</span>
+              <span class="field-value-readout" id="val-leverage">35% 優化</span>
+            </label>
+            <input type="range" id="slider-leverage" min="0" max="80" value="35" oninput="updateSpendSim()">
+          </div>
+
+          <div class="kpi-row">
+            <div class="kpi-tile">
+              <span class="stat-label">單位支出體感效用比</span>
+              <strong class="stat-value" id="spend-efficiency-score">4.8×</strong>
+            </div>
+            <div class="kpi-tile">
+              <span class="stat-label">財務行為分類</span>
+              <span id="spend-badge" class="status-badge status-positive">聰明消費型增財</span>
+            </div>
+          </div>
+
+          <div id="spend-diagnosis" class="diagnosis-panel is-positive">
+            <strong id="spend-diag-title">能力範圍內的高效享受：這不是漏財</strong>
+            <span id="spend-diag-body">當這件事對你具有高度主觀價值，且未透支現金流安全邊際，再搭配會員權益或聰明比價降低實際付出成本，你就用有限的邊際成本槓桿出了極高的生活邊際效用。</span>
+          </div>
+
+          <p class="figure-source">模型說明：依據書中「主觀價值判斷 × 能力範圍約束 × 邊際效用極大化」原則建構之定性評估。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 02 -->
+    <section id="chapter-2" class="chapter-section reveal">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">章節 02</span>
+            <span class="dossier-meta">CAPITAL · RESOURCE · FUNDS · 財富滾雪球的唯一順序</span>
+          </div>
+          <span class="dossier-meta">核心公式：資本 ➔ 資源 ➔ 資金</span>
+        </div>
+        <h2 class="section-heading">人的價值體現在「資金、資本與資源」：為何絕大多數人把致富順序弄反了？</h2>
+        <p class="section-lead">資金只是表象的汽油，資本才是引擎本身，而資源則是你撬動外部 OPE（別人的專業）與 OPM（別人的錢）的阿基米德槓桿。</p>
+      </div>
+
+      <!-- Race Car Metaphor & Spence Signaling -->
+      <div class="kpi-row">
+        <div class="figure-card">
+          <p class="stat-label">01｜資金（油箱裡的汽油）</p>
+          <p class="stat-value">表象消耗品</p>
+          <p>能拿出來的本錢與帳面數字。若沒有引擎與賽道，汽油燒完就沒了，甚至因為通膨與錯判而快速耗盡。</p>
+        </div>
+        <div class="figure-card">
+          <p class="stat-label">02｜資本（賽車引擎與性能）</p>
+          <p class="stat-value">內在生產引擎</p>
+          <p>就是「我們自己」——專業技能、認知眼界、信任名譽與心理韌性。具備複利效應，且別人搶不走。</p>
+        </div>
+        <div class="figure-card">
+          <p class="stat-label">03｜資源（車隊、情報與贊助商）</p>
+          <p class="stat-value">OPM &amp; OPE 槓桿</p>
+          <p>不屬於我、卻能為我所用的外部資金與外部專業（人脈、平台通路、時間差情報）。資源只流向「已有資本」的人。</p>
+        </div>
+      </div>
+
+      <!-- Interactive 2A: Sequence Comparator + SVG Flow -->
+      <div class="figure-card card-wrapper">
+        <div class="figure-header">
+          <div>
+            <h3 class="figure-title">致富序列模擬：正序滾雪球 vs. 兩大「倒果為因」致命陷阱</h3>
+            <p class="figure-sub">切換不同起手式，觀察系統動力與最終結果的結構性差異</p>
+          </div>
+          <div class="control-row" role="group" aria-label="致富路徑選擇">
+            <button type="button" class="btn active" id="seq-btn-right" onclick="selectSequence('right', this)">正序：資本 ➔ 資源 ➔ 資金</button>
+            <button type="button" class="btn" id="seq-btn-nouveau" onclick="selectSequence('nouveau', this)">陷阱一：資金 ➔ 資源 ➔ 資本</button>
+            <button type="button" class="btn" id="seq-btn-empty" onclick="selectSequence('empty', this)">陷阱二：空手套白狼求資源</button>
+          </div>
+        </div>
+
+        <div class="svg-stage">
+          <svg id="sequence-svg" viewBox="0 0 880 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="資金資本資源順序流程圖">
+            <!-- Rendered dynamically by JS -->
+          </svg>
+        </div>
+
+        <div id="seq-detail-box" class="diagnosis-panel is-positive">
+          <strong id="seq-title">第一循環正序：先讓自己「值錢」，錢才會來追你</strong>
+          <span id="seq-desc">在沒有第一桶金時，把薪水（資金）當作「維持生存的飼料」，把下班時間當成「投資資本的研發費用」。承受初期零回報的滯後效應，打磨出專業與信用資本後，外部資源（通路、前輩引薦、OPE）才會主動對接，最終引爆資金（主動/被動收入與創投追逐）。</span>
+        </div>
+      </div>
+
+      <!-- Interactive 2B: 4 Interlocking Capital Gears Simulator -->
+      <div class="figure-card card-wrapper">
+        <div class="figure-header">
+          <div>
+            <h3 class="figure-title">第一階段實戰檢核：四顆緊扣的「核心資本齒輪」</h3>
+            <p class="figure-sub">為什麼「只有專業技術」在 AI 時代依然算資本不足？調整四項分數模擬綜合支點引力</p>
+          </div>
+          <div class="control-row" role="group" aria-label="典型人物原型預設">
+            <button type="button" class="btn active" id="gear-preset-balanced" onclick="applyGearPreset('balanced', this)">複合型破局者</button>
+            <button type="button" class="btn" id="gear-preset-ivory" onclick="applyGearPreset('ivory', this)">懷才不遇工程師（90/30/45/30）</button>
+            <button type="button" class="btn" id="gear-preset-connector" onclick="applyGearPreset('connector', this)">60分技術 × 高整合者（60/85/85/90）</button>
+          </div>
+        </div>
+
+        <div class="card-inner-split">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="gear-pro">
+                <span>齒輪一｜專業資本（從 0 到 1 的核心「1」）</span>
+                <span class="field-value-readout" id="val-gear-pro">80 分</span>
+              </label>
+              <input type="range" id="gear-pro" min="10" max="100" value="80" oninput="updateGears()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="gear-cog">
+                <span>齒輪二｜認知資本（商業閉環、趨勢、產品化）</span>
+                <span class="field-value-readout" id="val-gear-cog">78 分</span>
+              </label>
+              <input type="range" id="gear-cog" min="10" max="100" value="78" oninput="updateGears()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="gear-trust">
+                <span>齒輪三｜信用資本（靠譜程度、降低信任成本）</span>
+                <span class="field-value-readout" id="val-gear-trust">85 分</span>
+              </label>
+              <input type="range" id="gear-trust" min="10" max="100" value="85" oninput="updateGears()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="gear-psy">
+                <span>齒輪四｜心理資本（韌性、脫離稀缺心態）</span>
+                <span class="field-value-readout" id="val-gear-psy">82 分</span>
+              </label>
+              <input type="range" id="gear-psy" min="10" max="100" value="82" oninput="updateGears()">
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="svg-stage">
+              <svg id="gears-svg" viewBox="0 0 440 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="四顆資本齒輪聯動圖">
+                <!-- Rendered by JS -->
+              </svg>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi-tile">
+                <span class="stat-label">綜合資本支點指數</span>
+                <strong class="stat-value" id="gear-composite-score">81</strong>
+              </div>
+              <div class="kpi-tile">
+                <span class="stat-label">外部資源撬動倍率</span>
+                <strong class="stat-value" id="gear-multiplier">100×</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="gear-diagnosis" class="diagnosis-panel is-positive">
+          <strong id="gear-diag-title">四輪咬合良好：具備吸引外部資源的引力支點</strong>
+          <span id="gear-diag-body">當你用心理韌性熬過零回報期、打磨專業並升級商業認知，再在合作中展現極致的信用，掌握通路與資金的前輩會主動把資源對接到你身上。</span>
+        </div>
+
+        <!-- Deep-dive collapsible: Elite University Signaling & 3 Dimensions of Resilience -->
+        <details class="dossier-details">
+          <summary>展開深讀：為何 AI 時代「名校訊號」更值錢？以及心理韌性的三個商業維度</summary>
+          <div class="details-body">
+            <p>
+              <strong>1. 名校背景是資本還是資源？</strong> 它橫跨兩者（社會／文化資本）：內化為個人履歷背書、大幅降低他人驗證成本時，它是<strong>「信任資本」</strong>；當透過共同校友印記撬動學長姐引薦核心人脈與投資計畫時，它是一座<strong>「資源寶庫」</strong>。依據諾貝爾經濟學獎得主麥可·史賓斯（Michael Spence）的「訊號理論」，AI 讓技術與知識門檻趨近於零後，名校篩選出的高度自律、抗壓性、高強度學習迭代能力與純淨實體信任圈，反而成為更難偽造的稀缺訊號。
+            </p>
+            <p>
+              <strong>2. 心理資本的核心梁柱——韌性（Resilience）的三個商業維度：</strong>
+            </p>
+            <div class="kpi-row">
+              <div class="kpi-tile">
+                <span class="stat-label">維度 A</span>
+                <strong>承受「零回報期」的延遲享樂韌性</strong>
+                <span>下班進修半年銀行數字仍不變時，能對抗即時回報誘惑、接受財富的「滯後效應」。</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="stat-label">維度 B</span>
+                <strong>面對「被拒絕」的脫敏韌性</strong>
+                <span>提案被嫌、資源方敷衍是常態；將否定視為「數據回饋」而非人格羞辱，修正後明天繼續敲門。</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="stat-label">維度 C</span>
+                <strong>虧損時不陷「稀缺心態」的戰略韌性</strong>
+                <span>把虧損當作交給市場的學費，避免大腦頻寬被恐懼佔滿而退回「只省錢、不敢創造價值」的死胡同。</span>
+              </div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CHAPTER 03 -->
+    <section id="chapter-3" class="chapter-section reveal">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">章節 03</span>
+            <span class="dossier-meta">MEMBERSHIP &amp; MARGINAL ECONOMICS · 忠誠度經濟學</span>
+          </div>
+          <span class="dossier-meta">核心模型：低邊際成本 × 點數金融化</span>
+        </div>
+        <h2 class="section-heading">真正的利潤不在賣商品，而在會員：航空公司為何其實是「附帶飛行業務的銀行」？</h2>
+        <p class="section-lead">好市多（Costco）靠會員費獲利、萬豪與航空業靠忠誠度計畫綁定現金流——看懂這局，消費者也能合法「薅資本家的羊毛」。</p>
+      </div>
+
+      <div class="prose-flow">
+        <p>
+          以好市多（Costco）為例，商品售價只是引流管道：透過壓低商品毛利率與精選策略吸引龐大會員，真正的利潤來自會員費與集中採購後的規模效應。同樣的邏輯在<strong>航空業與大型連鎖飯店（如萬豪集團）</strong>發揮得更極致，原因在於它們完美契合經濟學的「易逝性資產」特性：飛機一旦起飛、飯店今夜一過，空位與空房的潛在營收就永遠歸零。
+        </p>
+        <p>
+          多載一名乘客的邊際成本可能只有十幾美元（一份飛機餐與些許航油），多住一間空房只需數美元清洗費；但用升等、貴賓室與免費早餐換來的<strong>邊際效益卻是遞增的</strong>——大幅降低獲客廣告費、掌握定價權，更關鍵的是催生了「點數經濟」本身的暴利。
+        </p>
+      </div>
+
+      <!-- Interactive 3: Airline-Bank-Consumer Golden Triangle & Point Economy Simulator -->
+      <div class="figure-card card-wrapper">
+        <div class="figure-header">
+          <div>
+            <h3 class="figure-title">互動模型：航空哩程 × 發卡銀行 × 消費者「黃金三角」拆帳機</h3>
+            <p class="figure-sub">點選三角節點檢視商業規則，並調整參數模擬航空公司的「輕資產金融暴利」與消費者的「邊際效用」</p>
+          </div>
+          <div class="control-row" role="group" aria-label="黃金三角節點切換">
+            <button type="button" class="btn active" id="tri-btn-all" onclick="highlightTriangle('all', this)">全景機制</button>
+            <button type="button" class="btn" id="tri-btn-airline" onclick="highlightTriangle('airline', this)">1. 航空發行行（央行）</button>
+            <button type="button" class="btn" id="tri-btn-bank" onclick="highlightTriangle('bank', this)">2. 銀行（批發轉零售）</button>
+            <button type="button" class="btn" id="tri-btn-user" onclick="highlightTriangle('user', this)">3. 聰明消費者（薅羊毛）</button>
+          </div>
+        </div>
+
+        <div class="split-layout wide-right">
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="svg-stage">
+              <svg id="triangle-svg" viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="航空公司、銀行與消費者黃金三角商業模式圖">
+                <!-- Rendered by JS -->
+              </svg>
+            </div>
+            <div id="tri-focus-note" class="aside-box">
+              <strong id="tri-note-title">全景：私有貨幣發行與結算系統</strong>
+              <span id="tri-note-body">航空公司憑空印出「哩程」，批發賣給銀行換取即時現金；銀行將哩程當作高含金量刷卡誘因，賺取優質高消費客群的手續費；消費者集中刷卡換取遠高於現金回饋的升等與貴賓室體驗。</span>
+            </div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="tri-spend">
+                <span>聯名卡年集中刷卡額（新台幣萬元）</span>
+                <span class="field-value-readout" id="val-tri-spend">120 萬元</span>
+              </label>
+              <input type="range" id="tri-spend" min="20" max="500" step="10" value="120" oninput="updateTriangleSim()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="tri-breakage">
+                <span>哩程過期／未兌換率（文中指出可達 10%–20%+）</span>
+                <span class="field-value-readout" id="val-tri-breakage">15%</span>
+              </label>
+              <input type="range" id="tri-breakage" min="5" max="30" value="15" oninput="updateTriangleSim()">
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="tri-lag">
+                <span>點數兌換遞延年期（無息沉澱資金時間價值）</span>
+                <span class="field-value-readout" id="val-tri-lag">2.0 年</span>
+              </label>
+              <input type="range" id="tri-lag" min="1" max="3" step="0.5" value="2" oninput="updateTriangleSim()">
+            </div>
+
+            <div class="kpi-row">
+              <div class="kpi-tile">
+                <span class="stat-label">銀行批發購哩支出（推估）</span>
+                <strong class="stat-value" id="tri-bank-pay">NT$ 21,600</strong>
+                <span class="figure-sub">航空零印刷成本即時現金流入</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="stat-label">航空實際邊際履約成本</span>
+                <strong class="stat-value" id="tri-marginal-cost">NT$ 3,672</strong>
+                <span class="figure-sub">僅剩飛機餐、微幅油耗與未兌換減項</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="stat-label">航空毛利率（含過期純利）</span>
+                <strong class="stat-value" id="tri-margin-pct">83.0%</strong>
+                <span class="figure-sub">輕資產金融業務，遠勝賣機票</span>
+              </div>
+              <div class="kpi-tile">
+                <span class="stat-label">消費者體感價值（貴賓室／升等）</span>
+                <strong class="stat-value" id="tri-user-value">NT$ 46,800</strong>
+                <span class="figure-sub">對比刷卡額之體驗放大倍率</span>
+              </div>
+            </div>
+
+            <div class="aside-box">
+              <h4 class="aside-title">作者實戰案例：昇恆昌無限卡的邊際效用思考</h4>
+              <p style="margin: 0; font-size: 0.9375rem;">
+                過去訂機票與飯店習慣「哪裡便宜哪裡去」，但旅行買的是體驗與回憶。持有特定聯名卡後，不需額外付費就能享受<strong>免費機場接送、環宇商務禮遇通關與機場貴賓室</strong>，體感上產生強烈的「賺到」回饋；只要稍微集中消費系統，就能用有限的邊際成本槓桿出翻倍的旅行邊際效用，達成商家鎖定規模、消費者享受升級的雙贏賽局。
+              </p>
+            </div>
+          </div>
+        </div>
+        <p class="figure-source">註：模擬器以書中揭露之航空公司「批發／零售價差、1–3 年遞延收入、10%–20% 以上不兌換率、球員兼裁判定價調控權」結構進行參數化演示。</p>
+      </div>
+    </section>
+
+    <!-- CHAPTER 04 -->
+    <section id="chapter-4" class="chapter-section reveal">
+      <div>
+        <div class="dossier-bar">
+          <div class="dossier-bar-left">
+            <span class="dossier-pill">章節 04</span>
+            <span class="dossier-meta">WEALTH ANCHORS · 跨世代與跨國資產典範轉移</span>
+          </div>
+          <span class="dossier-meta">核心趨勢：不動產 ➔ 有價證券（股權／ETF）</span>
+        </div>
+        <h2 class="section-heading">找到時代的「財富錨定物」：為何台灣與全球正從鋼筋水泥轉向優質企業股權？</h2>
+        <p class="section-lead">豬肉漲價代表生活成本提高，房價與股價上漲則代表投資型財富溢價；真正決定貧富排名的，是你手上有沒有握住該世代的核心錨定物。</p>
+      </div>
+
+      <div class="prose-flow">
+        <p>
+          通貨膨脹對「消費型生活」與「投資型生活」會產生截然不同的結果：資產若是汽車等消費品，只會隨時間貶值；想要對抗財富縮水，就必須配置能凝聚社會共識、穿越經濟週期的<strong>「財富錨定物」</strong>。錨定的意義不是只漲不跌，而是讓你的財富能與社會總價值同步增長，守住財富均值。
+        </p>
+        <p>
+          在過去幾十年，房地產依靠「強大社會共識、3 成頭期款撬動 7 成高槓桿、以及地方財政基石」成為最強的財富蓄水池。然而在中國隨著「房住不炒」與人口結構轉變，造富神話已經終結；回看台灣，台北市住宅的<strong>租金投報率僅剩 1% 至 1.5%</strong>（低於定存與美債），薪資漲幅與房價極端脫鉤，使台北房產從「翻倍進攻武器」退位成「富人的抗通膨防守盾牌」。
+        </p>
+        <p>
+          台灣正演化出一種獨特的<strong>「雙錨聯動」現象</strong>：當台北房價難以再翻倍，聰明資金已大量轉往台積電、聯發科、高股息與半導體 ETF 等有價證券；科技新貴在股權與分紅賺到資金後，又外溢至新竹、竹北、台中、台南、高雄科學園區周邊支撐房價，甚至有長輩將房產增貸（以房產資源撬動資金）再投入台股套利。
+        </p>
+      </div>
+
+      <!-- Interactive 4A: 5-Country Wealth Anchor Comparison (Chart.js + Country Explorer) -->
+      <div class="figure-card card-wrapper">
+        <div class="figure-header">
+          <div>
+            <h3 class="figure-title">跨國比較：並非所有先進國家都靠買房或炒股——五大經濟體財富錨定圖譜</h3>
+            <p class="figure-sub">點選國家切換深度解剖，觀察歷史創傷、制度與企業競爭力如何塑造國民財富慣習</p>
+          </div>
+          <div class="control-row" role="group" aria-label="國家財富結構切換">
+            <button type="button" class="btn active" id="ctry-btn-tw" onclick="selectCountry('tw', this)">台灣（雙錨轉折）</button>
+            <button type="button" class="btn" id="ctry-btn-us" onclick="selectCountry('us', this)">美國（股權主導）</button>
+            <button type="button" class="btn" id="ctry-btn-jp" onclick="selectCountry('jp', this)">日本（現金至上）</button>
+            <button type="button" class="btn" id="ctry-btn-de" onclick="selectCountry('de', this)">德國（保險租屋）</button>
+            <button type="button" class="btn" id="ctry-btn-uk" onclick="selectCountry('uk', this)">英國（雙核運作）</button>
+          </div>
+        </div>
+
+        <div class="split-layout">
+          <div>
+            <div class="chart-box" style="min-height: 310px;">
+              <canvas id="countryChart" aria-label="五大經濟體財富錨定取向比較圖"></canvas>
+            </div>
+            <p class="figure-source" style="margin-top: var(--space-sm);">
+              指標說明：依內文揭露之結構比例與傾向繪製（美國富豪與中產有價證券 &gt;70%、日本現金存款 &gt;50%、德國住房自有率 &lt;50%），呈現各國資產錨定重心。
+            </p>
+          </div>
+
+          <div class="aside-box" id="country-detail-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap;">
+              <h4 class="aside-title" id="ctry-title">台灣：從「日本式定存買房」奔向「美國式全民股權」</h4>
+              <span class="status-badge status-info" id="ctry-badge">雙錨聯動轉折期</span>
+            </div>
+            <p id="ctry-metric-line" style="margin: 0; font-family: var(--font-label); font-size: var(--label-size); color: var(--secondary); font-weight: 600;">
+              關鍵數據：台北租金投報率 1%–1.5% ｜ 全民定期定額 ETF 浪潮 ＋ 精華區稀缺房產
+            </p>
+            <p id="ctry-logic" style="margin: 0;">
+              過去幾十年台灣停留在美國 1960 年代「有土斯有財」與日本式銀行定存思維。但隨著盤中零股、定期定額工具成熟，加上擁有台積電與 AI 伺服器世界級供應鏈賺取全球利潤，台灣正處於從舊錨定過渡到「護國神山股權＋精華區房產」的黃金窗口期。
+            </p>
+            <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+              <strong id="ctry-lesson-prefix">給投資者的戰略啟示：</strong><span id="ctry-lesson">放棄「靠不吃不喝在台北買房翻身」的過時劇本，升級對有價證券與產業基本面的認知資本，搶搭台灣科技國運的股權複利。</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive 4B: Parallel Timelines (Path Dependence) + 3 Unfakeable Signals -->
+      <div class="dual-grid">
+        <div class="figure-card">
+          <div class="figure-header">
+            <div>
+              <h3 class="figure-title">跨越時空的「路徑依賴」：兩代人的認知時代差</h3>
+              <p class="figure-sub">點選時代比較：身處紅利當中的人往往渾然不知</p>
+            </div>
+          </div>
+
+          <div class="control-row" role="group" aria-label="跨世代對比切換">
+            <button type="button" class="btn active" id="era-btn-prev" onclick="selectEra('prev', this)">1980–2010｜上一代的房產遺憾</button>
+            <button type="button" class="btn" id="era-btn-curr" onclick="selectEra('curr', this)">2020–2030｜我們這代的股權考題</button>
+          </div>
+
+          <div id="era-content" style="display: grid; gap: var(--space-sm);">
+            <div class="kpi-row">
+              <div class="kpi-tile">
+                <span class="stat-label">當時主流避風港迷思</span>
+                <strong id="era-myth">10% 銀行定存最安全</strong>
+              </div>
+              <div class="kpi-tile">
+                <span class="stat-label">真正的時代錨定物</span>
+                <strong id="era-anchor">都會區房地產槓桿</strong>
+              </div>
+            </div>
+            <p id="era-story" style="margin: 0;">
+              1980 年代剛經歷退出聯合國、中美斷交與石油危機，長輩的認知裡「房子是拿來住的」，看著台北忠孝東路一坪幾萬塊仍覺得「房價瘋了不可能再翻倍」。只有極少數看懂都市化趨勢並敢開槓桿的人上車，三十年後拉開了無法跨越的階級鴻溝。
+            </p>
+            <div class="diagnosis-panel is-warning">
+              <strong>共同底層悲劇：用「勞動思維」對抗「資本思維」</strong>
+              <span id="era-warning">別讓自己成為後代眼中的「上一代」——糾結於每天付出多少勞動換薪水，卻不敢長期佔有頂尖企業的所有權。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-header">
+            <div>
+              <h3 class="figure-title">如何抓出「財富之錨轉移」？點選檢視三大底層訊號</h3>
+              <p class="figure-sub">舊錨失效前常迎來最後的迴光返照；觀察結構變動而非猜測準確時點</p>
+            </div>
+          </div>
+
+          <div class="signal-grid" style="grid-template-columns: 1fr;">
+            <button type="button" class="signal-card is-checked" aria-pressed="true" onclick="toggleSignalCard(this)">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="index-num">SIGNAL 01 · 頂層設計</span>
+                <span class="status-badge status-info">已察覺訊號</span>
+              </div>
+              <strong>國家戰略資金流向</strong>
+              <span style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+                從放任房貸城鎮化，轉為強管制（中國房住不炒／台灣囤房稅與平均地權條例），並把租稅優惠與國發基金全面倒向半導體、AI 與新創股權。
+              </span>
+            </button>
+
+            <button type="button" class="signal-card" aria-pressed="false" onclick="toggleSignalCard(this)">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="index-num">SIGNAL 02 · 金融工具</span>
+                <span class="status-badge status-warning">點擊確認觀察</span>
+              </div>
+              <strong>槓桿與進場門檻質變</strong>
+              <span style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+                盤中零股、三千元定期定額 ETF 取代百萬一張門檻，加上證券商低利率「股票質押」普及，買進優質股權比買房便利百倍。
+              </span>
+            </button>
+
+            <button type="button" class="signal-card" aria-pressed="false" onclick="toggleSignalCard(this)">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="index-num">SIGNAL 03 · 世代人口</span>
+                <span class="status-badge status-warning">點擊確認觀察</span>
+              </div>
+              <strong>高生產力世代的痛點出口</strong>
+              <span style="font-size: 0.9375rem; color: var(--on-surface-variant);">
+                當最具生產力的科技新貴與專業人才對市中心高房價集體絕望，他們的天量資金必然流向股市、美股與 ETF，重新定義全民共識。
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Summary Table & Final Actionable Synthesis -->
+      <div class="figure-card">
+        <div class="figure-header">
+          <div>
+            <h3 class="figure-title">總結對照表：窮人思維與富人底層邏輯的結構差異</h3>
+            <p class="figure-sub">整合全篇四章核心機制之實戰決策參照</p>
+          </div>
+        </div>
+        <div class="dossier-table-wrap">
+          <table class="dossier-table">
+            <thead>
+              <tr>
+                <th>邏輯維度</th>
+                <th>常見漏財與卡關盲區</th>
+                <th>書中揭露之底層正解</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>消費與儲蓄</strong></td>
+                <td>只看絕對價格省錢，或對享受產生罪惡感；跟風購買低效消耗品。</td>
+                <td>區分投資（看回報）與消費（看享受），在能力內用更少預算換取更高邊際效用。</td>
+              </tr>
+              <tr>
+                <td><strong>養成順序</strong></td>
+                <td>倒果為因（資金 ➔ 資源 ➔ 資本），或無本事卻整天社交換名片。</td>
+                <td>嚴格遵循 <strong>資本 ➔ 資源 ➔ 資金</strong>；把薪水當飼料，把下班時間投資在四顆齒輪上。</td>
+              </tr>
+              <tr>
+                <td><strong>會員與點數</strong></td>
+                <td>訂機票飯店「哪裡便宜哪裡去」，忽略體驗與忠誠度累積。</td>
+                <td>看懂航空公司「零印刷成本印哩程」與低邊際履約成本，集中消費換取貴賓室與升等體驗。</td>
+              </tr>
+              <tr>
+                <td><strong>財富錨定物</strong></td>
+                <td>陷入上一代房地產路徑依賴，或因恐懼波動而把錢鎖在低利定存。</td>
+                <td>升級「認知資本」，從非生產性不動產與現金轉向賺取全球利潤的企業股權與 ETF。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Source attribution in plain text per guidelines -->
+      <footer class="aside-box">
+        <h3 class="aside-title">資料來源與整理說明</h3>
+        <p style="margin: 0; font-size: 0.9375rem; color: var(--on-surface-variant);">
+          本互動簡報依據「一個工程師的管理之旅」部落格於 2026 年 6 月 23 日發表之〈讀後感與心得：《你漏財了，用錢致富的底層邏輯》〉完整整理與可視化重構（原部落格入口：otakuyeh.github.io）。文中所有理論模型、商業案例（Costco、萬豪酒店集團、達美／美國航空哩程經濟、昇恆昌無限卡經驗）及跨國財富配置比較（美、日、德、英、台、中）均忠實對應原文脈絡。
+        </p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    // Read CSS tokens directly so chart & SVG colors stay bound to :root
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // ---------------------------------------------------------
+    // 1. Chapter 01: Smart Spending & Utility Simulator
+    // ---------------------------------------------------------
+    const spendPresets = {
+      flight: { utility: 88, burden: 28, leverage: 35 },
+      course: { utility: 95, burden: 18, leverage: 25 },
+      impulse: { utility: 25, burden: 45, leverage: 0 },
+      hoard: { utility: 15, burden: 6, leverage: 10 }
+    };
+
+    function applySpendPreset(key, btnEl) {
+      const preset = spendPresets[key];
+      if (!preset) return;
+      const buttons = document.querySelectorAll('#chapter-1 .control-row .btn');
+      buttons.forEach(function (b) { b.classList.remove('active'); });
+      if (btnEl) btnEl.classList.add('active');
+
+      const sUtil = document.getElementById('slider-utility');
+      const sBurden = document.getElementById('slider-burden');
+      const sLev = document.getElementById('slider-leverage');
+      if (sUtil) sUtil.value = preset.utility;
+      if (sBurden) sBurden.value = preset.burden;
+      if (sLev) sLev.value = preset.leverage;
+      updateSpendSim();
+    }
+
+    function updateSpendSim() {
+      const sUtil = document.getElementById('slider-utility');
+      const sBurden = document.getElementById('slider-burden');
+      const sLev = document.getElementById('slider-leverage');
+      if (!sUtil || !sBurden || !sLev) return;
+
+      const utility = Number(sUtil.value);
+      const burden = Number(sBurden.value);
+      const leverage = Number(sLev.value);
+
+      const vUtil = document.getElementById('val-utility');
+      const vBurden = document.getElementById('val-burden');
+      const vLev = document.getElementById('val-leverage');
+      if (vUtil) vUtil.textContent = `${utility} / 100`;
+      if (vBurden) vBurden.textContent = `${burden}%`;
+      if (vLev) vLev.textContent = `${leverage}% 優化`;
+
+      const effectiveCost = Math.max(4, burden * (1 - leverage / 100));
+      const efficiency = ((utility / effectiveCost) * 1.1).toFixed(1);
+
+      const scoreEl = document.getElementById('spend-efficiency-score');
+      const badgeEl = document.getElementById('spend-badge');
+      const diagBox = document.getElementById('spend-diagnosis');
+      const diagTitle = document.getElementById('spend-diag-title');
+      const diagBody = document.getElementById('spend-diag-body');
+
+      if (scoreEl) scoreEl.textContent = `${efficiency}×`;
+      if (!badgeEl || !diagBox || !diagTitle || !diagBody) return;
+
+      diagBox.classList.remove('is-positive', 'is-warning', 'is-error');
+      badgeEl.classList.remove('status-positive', 'status-warning', 'status-error');
+
+      if (burden > 65) {
+        badgeEl.textContent = `透支能力邊際`;
+        badgeEl.classList.add('status-error');
+        diagBox.classList.add('is-error');
+        diagTitle.textContent = `超出能力範圍的高風險消費：小心成為「資金斷層」`;
+        diagBody.textContent = `書中強調「享受的前提是在自己的能力範圍內消費」。當支出負荷高達 ${burden}%，即使體驗很好，也會壓縮你留給投資資本的研發預算。`;
+      } else if (utility < 35 && burden <= 12) {
+        badgeEl.textContent = `過度壓抑儲蓄陷阱`;
+        badgeEl.classList.add('status-warning');
+        diagBox.classList.add('is-warning');
+        diagTitle.textContent = `存過頭而忘記為何而存：邊際效用過低`;
+        diagBody.textContent = `節儉固然是美德，但佔有資源的最終目的仍是享受與投資自己。過度壓縮合理支出與進修預算，會讓人生失去體驗與資本升級的動能。`;
+      } else if (utility < 45) {
+        badgeEl.textContent = `低效耗損型漏財`;
+        badgeEl.classList.add('status-error');
+        diagBox.classList.add('is-error');
+        diagTitle.textContent = `這才是真正的「漏財」：錢花掉了卻不重要`;
+        diagBody.textContent = `花在對自己不重要、純屬盲從或無感消耗的項目上，錢一去不回又沒有換回真正的享受，是雙重資源損耗。`;
+      } else {
+        badgeEl.textContent = `聰明消費型增財`;
+        badgeEl.classList.add('status-positive');
+        diagBox.classList.add('is-positive');
+        diagTitle.textContent = `能力範圍內的高效享受：這不是漏財`;
+        diagBody.textContent = `這筆支出對你具有高度主觀意義，且負荷控制在 ${burden}% 內；再透過會員權益或優惠優化實際成本 ${leverage}%，成就感不亞於投資回報。`;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 2. Chapter 02A: Capital -> Resource -> Funds Sequence SVG
+    // ---------------------------------------------------------
+    const sequenceData = {
+      right: {
+        tone: 'is-positive',
+        title: `第一循環正序：先讓自己「值錢」，錢才會來追你`,
+        desc: `在沒有第一桶金時，把薪水（資金）當作「維持生存的飼料」，把下班時間當成「投資資本的研發費用」。承受初期零回報的滯後效應，打磨出專業與信用資本後，外部資源（通路、前輩引薦、OPE）才會主動對接，最終引爆資金。`,
+        nodes: [
+          { num: `STAGE 01`, name: `修煉「資本」`, sub: `專業・認知・信用・韌性`, bg: `var(--secondary-tint)`, stroke: `var(--secondary)` },
+          { num: `STAGE 02`, name: `撬動「資源」`, sub: `OPM・OPE・校友信任圈`, bg: `var(--tag-warm-bg)`, stroke: `var(--data-2)` },
+          { num: `STAGE 03`, name: `誕生「資金」`, sub: `產品變現・VC 主動投資`, bg: `var(--positive-tint)`, stroke: `var(--positive)` }
+        ],
+        arrows: [`敲門磚（價值交換）`, `放大器（100× 槓桿）`],
+        isErr: false
+      },
+      nouveau: {
+        tone: 'is-error',
+        title: `致命陷阱一（暴發戶模式）：順序倒置為「資金 ➔ 資源 ➔ 資本」`,
+        desc: `運氣好或靠繼承突然拿到大筆資金，想靠砸錢擠進高端圈子（資源），但因為自身商業認知與專業實力（資本）嚴重不足，看不懂局也辨別不了真偽，最後往往被騙或做錯決策，憑實力把錢虧光。`,
+        nodes: [
+          { num: `STEP 01`, name: `意外「資金」`, sub: `繼承或短期快錢`, bg: `var(--surface-container)`, stroke: `var(--outline-variant)` },
+          { num: `STEP 02`, name: `砸錢買「資源」`, sub: `無法辨識真偽的圈子`, bg: `var(--warning-tint)`, stroke: `var(--data-2)` },
+          { num: `OUTCOME`, name: `「資本」不足虧光`, sub: `認知破產・資金歸零`, bg: `var(--error-tint)`, stroke: `var(--error)` }
+        ],
+        arrows: [`高價進場當盤子`, `決策失誤／被收割`],
+        isErr: true
+      },
+      empty: {
+        tone: 'is-error',
+        title: `致命陷阱二（空手套白狼）：沒有資本就直接去求「資源」`,
+        desc: `自己沒有任何無可取代的才能與信用（資本），每天跑社交聚會換名片、誤以為這叫累積人脈。事實上商業本質是價值交換，當你沒有價值時，別人不會理你，通訊錄裡的姓名一戳就破。`,
+        nodes: [
+          { num: `INPUT`, name: `零「資本」基礎`, sub: `缺乏核心技能與信用`, bg: `var(--error-tint)`, stroke: `var(--error)` },
+          { num: `ACTION`, name: `空手套「資源」`, sub: `無效社交・狂換名片`, bg: `var(--surface-container)`, stroke: `var(--outline-variant)` },
+          { num: `OUTCOME`, name: `撬不動任何「資金」`, sub: `人脈淪為通訊錄裝飾`, bg: `var(--error-tint)`, stroke: `var(--error)` }
+        ],
+        arrows: [`無價值可交換`, `信任無法成立`],
+        isErr: true
+      }
+    };
+
+    function selectSequence(key, btnEl) {
+      const data = sequenceData[key];
+      if (!data) return;
+      const btns = document.querySelectorAll('#chapter-2 [aria-label="致富路徑選擇"] .btn');
+      btns.forEach(function (b) { b.classList.remove('active'); });
+      if (btnEl) btnEl.classList.add('active');
+
+      const box = document.getElementById('seq-detail-box');
+      const title = document.getElementById('seq-title');
+      const desc = document.getElementById('seq-desc');
+      if (box) {
+        box.classList.remove('is-positive', 'is-warning', 'is-error');
+        box.classList.add(data.tone);
+      }
+      if (title) title.textContent = data.title;
+      if (desc) desc.textContent = data.desc;
+
+      const svg = document.getElementById('sequence-svg');
+      if (!svg) return;
+
+      const markerId = data.isErr ? `url(#arrow-err)` : `url(#arrow-ink)`;
+      const lineStroke = data.isErr ? getCssToken('--error') : getCssToken('--on-surface');
+
+      const positions = [30, 325, 620];
+      let html = `<defs>
+        <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="${getCssToken('--on-surface')}" />
+        </marker>
+        <marker id="arrow-err" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="${getCssToken('--error')}" />
+        </marker>
+      </defs>`;
+
+      data.nodes.forEach(function (n, idx) {
+        const x = positions[idx];
+        html += `
+          <g>
+            <rect x="${x}" y="38" width="230" height="128" rx="6" fill="${n.bg}" stroke="${n.stroke}" stroke-width="2" />
+            <text x="${x + 18}" y="66" font-family="var(--font-label)" font-size="12" font-weight="600" fill="${getCssToken('--on-surface-variant')}">${n.num}</text>
+            <text x="${x + 18}" y="102" font-family="var(--font-headline)" font-size="22" font-weight="700" fill="${getCssToken('--on-surface')}">${n.name}</text>
+            <text x="${x + 18}" y="138" font-family="var(--font-body)" font-size="13.5" fill="${getCssToken('--on-surface-variant')}">${n.sub}</text>
+          </g>
+        `;
+        if (idx < 2) {
+          const x1 = x + 236;
+          const x2 = positions[idx + 1] - 8;
+          const mid = (x1 + x2) / 2;
+          html += `
+            <line x1="${x1}" y1="102" x2="${x2}" y2="102" stroke="${lineStroke}" stroke-width="2.5" marker-end="${markerId}" />
+            <text x="${mid}" y="82" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="${lineStroke}">${data.arrows[idx]}</text>
+          `;
+        }
+      });
+
+      svg.innerHTML = html;
+    }
+
+    // ---------------------------------------------------------
+    // 3. Chapter 02B: 4 Interlocking Capital Gears Simulator
+    // ---------------------------------------------------------
+    const gearPresets = {
+      balanced: { pro: 80, cog: 78, trust: 85, psy: 82 },
+      ivory: { pro: 90, cog: 30, trust: 45, psy: 30 },
+      connector: { pro: 60, cog: 85, trust: 85, psy: 90 }
+    };
+
+    function applyGearPreset(key, btnEl) {
+      const p = gearPresets[key];
+      if (!p) return;
+      const btns = document.querySelectorAll('#chapter-2 [aria-label="典型人物原型預設"] .btn');
+      btns.forEach(function (b) { b.classList.remove('active'); });
+      if (btnEl) btnEl.classList.add('active');
+
+      const g1 = document.getElementById('gear-pro');
+      const g2 = document.getElementById('gear-cog');
+      const g3 = document.getElementById('gear-trust');
+      const g4 = document.getElementById('gear-psy');
+      if (g1) g1.value = p.pro;
+      if (g2) g2.value = p.cog;
+      if (g3) g3.value = p.trust;
+      if (g4) g4.value = p.psy;
+      updateGears();
+    }
+
+    function drawGearPath(cx, cy, outerR, innerR, teeth) {
+      let d = ``;
+      const step = (Math.PI * 2) / (teeth * 2);
+      for (let i = 0; i < teeth * 2; i++) {
+        const r = i % 2 === 0 ? outerR : innerR;
+        const angle = i * step;
+        const x = cx + Math.cos(angle) * r;
+        const y = cy + Math.sin(angle) * r;
+        d += (i === 0 ? `M ` : `L `) + `${x.toFixed(1)} ${y.toFixed(1)} `;
+      }
+      return d + `Z`;
+    }
+
+    function updateGears() {
+      const g1 = document.getElementById('gear-pro');
+      const g2 = document.getElementById('gear-cog');
+      const g3 = document.getElementById('gear-trust');
+      const g4 = document.getElementById('gear-psy');
+      if (!g1 || !g2 || !g3 || !g4) return;
+
+      const pro = Number(g1.value);
+      const cog = Number(g2.value);
+      const trust = Number(g3.value);
+      const psy = Number(g4.value);
+
+      const v1 = document.getElementById('val-gear-pro');
+      const v2 = document.getElementById('val-gear-cog');
+      const v3 = document.getElementById('val-gear-trust');
+      const v4 = document.getElementById('val-gear-psy');
+      if (v1) v1.textContent = `${pro} 分`;
+      if (v2) v2.textContent = `${cog} 分`;
+      if (v3) v3.textContent = `${trust} 分`;
+      if (v4) v4.textContent = `${psy} 分`;
+
+      // Geometric mean reflects interlocking gears (one weak gear caps total output)
+      const composite = Math.round(Math.pow(pro * cog * trust * psy, 0.25));
+      // Mirror book's metaphor: "1" followed by "0"s
+      let mult = `1×`;
+      if (composite >= 80) mult = `100×`;
+      else if (composite >= 65) mult = `40×`;
+      else if (composite >= 50) mult = `10×`;
+      else mult = `1×（停滯）`;
+
+      const scoreEl = document.getElementById('gear-composite-score');
+      const multEl = document.getElementById('gear-multiplier');
+      if (scoreEl) scoreEl.textContent = `${composite}`;
+      if (multEl) multEl.textContent = mult;
+
+      // Render SVG gears scaled by score
+      const svg = document.getElementById('gears-svg');
+      if (svg) {
+        const specs = [
+          { cx: 76, cy: 112, val: pro, label: `專業`, color: getCssToken('--data-1') },
+          { cx: 174, cy: 86, val: cog, label: `認知`, color: getCssToken('--data-2') },
+          { cx: 272, cy: 126, val: trust, label: `信用`, color: getCssToken('--data-3') },
+          { cx: 368, cy: 96, val: psy, label: `心理`, color: getCssToken('--data-4') }
+        ];
+        let content = ``;
+        specs.forEach(function (s) {
+          const rOuter = 24 + (s.val / 100) * 20;
+          const rInner = rOuter - 7;
+          const path = drawGearPath(s.cx, s.cy, rOuter, rInner, 10);
+          content += `
+            <g>
+              <path d="${path}" fill="${s.color}" fill-opacity="0.16" stroke="${s.color}" stroke-width="2" />
+              <circle cx="${s.cx}" cy="${s.cy}" r="${(rInner * 0.48).toFixed(1)}" fill="${getCssToken('--surface-container-low')}" stroke="${s.color}" stroke-width="1.5" />
+              <text x="${s.cx}" y="${s.cy + 4}" text-anchor="middle" font-family="var(--font-label)" font-size="12" font-weight="600" fill="${getCssToken('--on-surface')}">${s.val}</text>
+              <text x="${s.cx}" y="${s.cy + rOuter + 18}" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="700" fill="${getCssToken('--on-surface')}">${s.label}</text>
+            </g>
+          `;
+        });
+        svg.innerHTML = content;
+      }
+
+      const diag = document.getElementById('gear-diagnosis');
+      const dTitle = document.getElementById('gear-diag-title');
+      const dBody = document.getElementById('gear-diag-body');
+      if (!diag || !dTitle || !dBody) return;
+
+      diag.classList.remove('is-positive', 'is-warning', 'is-error');
+      const minVal = Math.min(pro, cog, trust, psy);
+
+      if (pro >= 75 && cog < 50) {
+        diag.classList.add('is-error');
+        dTitle.textContent = `診斷：卡在「認知斷層」——象牙塔裡的局部技能`;
+        dBody.textContent = `你的專業資本高達 ${pro} 分，但商業認知僅 ${cog} 分。書中指出「專業不等於商業」，AI 時代單純技能容易被替代，必須走出房間補修商業模式、定價與行銷，或綁定一位具備商業認知的合夥人。`;
+      } else if (psy < 50) {
+        diag.classList.add('is-error');
+        dTitle.textContent = `診斷：卡在「心理資本匱乏」——稀缺心態占滿大腦頻寬`;
+        dBody.textContent = `心理韌性（${psy} 分）是最易被聰明人忽略的斷層。面對不確定性極度厭惡風險、只把精力花在省錢而非創造價值，會讓你無法撐過財富第一循環的「零回報滯後期」。`;
+      } else if (trust < 55) {
+        diag.classList.add('is-warning');
+        dTitle.textContent = `診斷：缺乏「信用資本」放大器，外部資源不敢押注`;
+        dBody.textContent = `沒有「凡事有交代、件件有著落」的個人名譽，再強的專業也只是倉庫裡的滯銷品，無法降低合作對象的信任成本。`;
+      } else if (minVal >= 60 && composite >= 75) {
+        diag.classList.add('is-positive');
+        dTitle.textContent = `組合拳成立：就算專業僅 ${pro} 分，綜合資本 ${composite} 分也能撬動 100× 資源`;
+        dBody.textContent = `這正是文中定義「真正有資本的人」：四顆齒輪緊扣，能用商業語言對話、用信用降低門檻、用心理韌性熬過滯後效應，外部通路與投資人（資源與資金）將主動對接。`;
+      } else {
+        diag.classList.add('is-warning');
+        dTitle.textContent = `齒輪咬合尚在累積期（綜合支點 ${composite} 分）`;
+        dBody.textContent = `建議先鎖定某一垂直領域做到前 20% 熟練度作為「誘餌」，同時補修商業遊戲規則並累積微小承諾的 100% 履約紀錄。`;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 4. Chapter 03: Golden Triangle & Point Economy Simulator
+    // ---------------------------------------------------------
+    const triangleNotes = {
+      all: {
+        title: `全景：私有貨幣發行與結算系統`,
+        body: `航空公司憑空印出「哩程」，批發賣給銀行換取即時現金；銀行將哩程當作高含金量刷卡誘因，賺取優質高消費客群的手續費；消費者集中刷卡換取遠高於現金回饋的升等與貴賓室體驗。`
+      },
+      airline: {
+        title: `1. 航空公司（發行行與中央銀行）`,
+        body: `擁有「球員兼裁判」的絕對優勢：零印刷成本發行哩程、規定兌換機票標準（必要時透過哩程貶值調整負債）、並控制每班飛機釋出的獎勵座位供給。賺取毛利、1–3 年無息沉澱現金與 10%–20%+ 過期沒收純利。`
+      },
+      bank: {
+        title: `2. 發卡銀行（零售商與推廣者）`,
+        body: `銀行願意花大錢批發買哩程，因為追求哩程的族群通常是高收入、高消費且信用極佳的優質客戶。銀行從龐大刷卡手續費與年費中賺取豐厚利潤，足以覆蓋採購哩程成本。`
+      },
+      user: {
+        title: `3. 聰明消費者（提高邊際效用）`,
+        body: `看懂航空公司「空位邊際成本僅十幾美元」的賽局後，主動集中消費成為忠誠會員，換取遠超現金價值的機場接送、禮遇通關、貴賓室與商務艙升等，合法「薅資本家的羊毛」。`
+      }
+    };
+
+    let activeTriFocus = 'all';
+
+    function highlightTriangle(focusKey, btnEl) {
+      activeTriFocus = focusKey;
+      const btns = document.querySelectorAll('#chapter-3 [aria-label="黃金三角節點切換"] .btn');
+      btns.forEach(function (b) { b.classList.remove('active'); });
+      if (btnEl) btnEl.classList.add('active');
+
+      const note = triangleNotes[focusKey] || triangleNotes.all;
+      const tEl = document.getElementById('tri-note-title');
+      const bEl = document.getElementById('tri-note-body');
+      if (tEl) tEl.textContent = note.title;
+      if (bEl) bEl.textContent = note.body;
+
+      renderTriangleSvg();
+    }
+
+    function renderTriangleSvg() {
+      const svg = document.getElementById('triangle-svg');
+      if (!svg) return;
+
+      const cInk = getCssToken('--on-surface');
+      const cSec = getCssToken('--secondary');
+      const cGold = getCssToken('--data-2');
+      const cPine = getCssToken('--data-3');
+      const cMuted = getCssToken('--on-surface-variant');
+
+      const op = function (key) {
+        return (activeTriFocus === 'all' || activeTriFocus === key) ? 1 : 0.3;
+      };
+
+      svg.innerHTML = `
+        <defs>
+          <marker id="tri-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="${cInk}" />
+          </marker>
+        </defs>
+        <!-- Edges -->
+        <line x1="230" y1="88" x2="115" y2="195" stroke="${cInk}" stroke-width="2" marker-end="url(#tri-arr)" />
+        <text x="122" y="135" font-family="var(--font-body)" font-size="12" font-weight="600" fill="${cSec}">批發賣出哩程</text>
+        <text x="122" y="151" font-family="var(--font-label)" font-size="11" fill="${cMuted}">銀行立刻付現</text>
+
+        <line x1="158" y1="226" x2="298" y2="226" stroke="${cInk}" stroke-width="2" marker-end="url(#tri-arr)" />
+        <text x="230" y="216" text-anchor="middle" font-family="var(--font-body)" font-size="12" font-weight="600" fill="${cGold}">刷卡回饋／迎新禮</text>
+        <text x="230" y="246" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="${cMuted}">綁定高含金量刷卡手續費</text>
+
+        <line x1="340" y1="195" x2="255" y2="92" stroke="${cInk}" stroke-width="2" marker-end="url(#tri-arr)" />
+        <text x="322" y="135" font-family="var(--font-body)" font-size="12" font-weight="600" fill="${cPine}">低邊際成本履約</text>
+        <text x="322" y="151" font-family="var(--font-label)" font-size="11" fill="${cMuted}">空位升等・貴賓室</text>
+
+        <!-- Node 1: Airline -->
+        <g opacity="${op('airline')}">
+          <rect x="145" y="18" width="170" height="68" rx="6" fill="var(--secondary-tint)" stroke="${cSec}" stroke-width="2" />
+          <text x="230" y="45" text-anchor="middle" font-family="var(--font-headline)" font-size="16" font-weight="700" fill="${cInk}">航空公司（發行行）</text>
+          <text x="230" y="67" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="${cSec}">零成本印哩程・定價權</text>
+        </g>
+
+        <!-- Node 2: Bank -->
+        <g opacity="${op('bank')}">
+          <rect x="20" y="200" width="150" height="68" rx="6" fill="var(--tag-warm-bg)" stroke="${cGold}" stroke-width="2" />
+          <text x="95" y="227" text-anchor="middle" font-family="var(--font-headline)" font-size="16" font-weight="700" fill="${cInk}">發卡銀行</text>
+          <text x="95" y="249" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="${getCssToken('--tertiary')}">零售點數・賺手續費</text>
+        </g>
+
+        <!-- Node 3: Consumer -->
+        <g opacity="${op('user')}">
+          <rect x="290" y="200" width="150" height="68" rx="6" fill="var(--positive-tint)" stroke="${cPine}" stroke-width="2" />
+          <text x="365" y="227" text-anchor="middle" font-family="var(--font-headline)" font-size="16" font-weight="700" fill="${cInk}">聰明消費者</text>
+          <text x="365" y="249" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="${cPine}">集中消費・體驗翻倍</text>
+        </g>
+      `;
+    }
+
+    function updateTriangleSim() {
+      const sSpend = document.getElementById('tri-spend');
+      const sBreak = document.getElementById('tri-breakage');
+      const sLag = document.getElementById('tri-lag');
+      if (!sSpend || !sBreak || !sLag) return;
+
+      const spendWan = Number(sSpend.value);
+      const breakage = Number(sBreak.value);
+      const lag = Number(sLag.value);
+
+      const vSpend = document.getElementById('val-tri-spend');
+      const vBreak = document.getElementById('val-tri-breakage');
+      const vLag = document.getElementById('val-tri-lag');
+      if (vSpend) vSpend.textContent = `${spendWan} 萬元`;
+      if (vBreak) vBreak.textContent = `${breakage}%`;
+      if (vLag) vLag.textContent = `${lag.toFixed(1)} 年`;
+
+      // Illustrative unit economics matching text structure
+      const spendNtd = spendWan * 10000;
+      const bankPay = Math.round(spendNtd * 0.018); // ~1.8% wholesale miles purchase
+      const redeemedRatio = 1 - breakage / 100;
+      const marginalCost = Math.round(bankPay * 0.2 * redeemedRatio);
+      const timeValueBonus = Math.round(bankPay * 0.03 * lag);
+      const marginPct = Math.min(96, ((bankPay - marginalCost + timeValueBonus) / bankPay) * 100).toFixed(1);
+      const userPerceivedVal = Math.round(spendNtd * 0.039 * redeemedRatio + (lag > 1 ? 1500 : 0));
+
+      const fmt = function (n) { return `NT$ ${n.toLocaleString('zh-Hant-TW')}`; };
+      const ePay = document.getElementById('tri-bank-pay');
+      const eCost = document.getElementById('tri-marginal-cost');
+      const ePct = document.getElementById('tri-margin-pct');
+      const eUser = document.getElementById('tri-user-value');
+      if (ePay) ePay.textContent = fmt(bankPay);
+      if (eCost) eCost.textContent = fmt(marginalCost);
+      if (ePct) ePct.textContent = `${marginPct}%`;
+      if (eUser) eUser.textContent = fmt(userPerceivedVal);
+    }
+
+    // ---------------------------------------------------------
+    // 5. Chapter 04: 5-Country Wealth Anchors & Era Switcher
+    // ---------------------------------------------------------
+    const countryProfiles = {
+      tw: {
+        title: `台灣：從「日本式定存買房」奔向「美國式全民股權」`,
+        badge: `雙錨聯動轉折期`,
+        metrics: `關鍵數據：台北租金投報率 1%–1.5% ｜ 全民定期定額 ETF 浪潮 ＋ 精華區稀缺房產`,
+        logic: `過去幾十年台灣停留在美國 1960 年代「有土斯有財」與日本式銀行定存思維。但隨著盤中零股、定期定額工具成熟，加上擁有台積電與 AI 伺服器世界級供應鏈賺取全球利潤，台灣正處於從舊錨定過渡到「護國神山股權＋精華區房產」的黃金窗口期。`,
+        lessonPrefix: `給投資者的戰略啟示：`,
+        lesson: `放棄「靠不吃不喝在台北買房翻身」的過時劇本，升級對有價證券與產業基本面的認知資本，搶搭台灣科技國運的股權複利。`
+      },
+      us: {
+        title: `美國：有價證券徹底接管（401k 與科技股權）`,
+        badge: `成熟資本市場典範`,
+        metrics: `關鍵數據：頂尖富豪與資深中產有價證券配置 >70% ｜ 1978 年推出 401(k) 退休金計畫`,
+        logic: `二戰後美國夢也曾是「郊區買一棟有草皮的房子」。但 1978 年 401(k) 政策引導薪資免稅投入共同基金與股市，加上微軟、蘋果、亞馬遜等科技巨頭崛起，美國人領悟到：買一間房的增值速度，遠追不上佔有全人類最聰明大腦（企業股權）的複利速度。`,
+        lessonPrefix: `給台灣的參照：`,
+        lesson: `台灣正在走美國幾十年前走過的路，這就是國際金融發展的「時間差紅利」。`
+      },
+      jp: {
+        title: `日本：1990 泡沫創傷下的極端「現金與存款」偏好`,
+        badge: `極度風險厭惡`,
+        metrics: `關鍵數據：現金與銀行存款佔國民財產 >50% ｜ 近年力推新版 NISA 補貼入市`,
+        logic: `經歷 1990 年代房市與股市同時崩盤的慘烈歷史創傷，日本人將一半以上財富死鎖在接近 0% 利率的定存裡，寧可讓通膨慢慢啃食。近年政府為活化經濟，才強力模仿美國推出新版 NISA（少額投資免稅制度），試圖把存款推向有價證券。`,
+        lessonPrefix: `給投資者的警示：`,
+        lesson: `過度害怕波動而把錢鎖在現金裡，長期將被通膨默默吞噬購買力。`
+      },
+      de: {
+        title: `德國：不愛買房、不愛炒股的「保險與養老金」模式`,
+        badge: `高度社福與法規控管`,
+        metrics: `關鍵數據：住房自有率 <50%（先進國家中極低）｜ 主力為現金、人壽保險與養老金`,
+        logic: `德國政府對租屋者保護極度嚴格、房價與租金受法律嚴密控管，使炒房幾乎沒有暴利空間；加上德國人思維嚴謹、依賴強大的國家社福安全網，本土企業在過去數位與 AI 浪潮爆發度也較美台溫和，故偏好低風險保險與養老計畫。`,
+        lessonPrefix: `制度決定慣習：`,
+        lesson: `沒有暴利共識與法規稀缺性的市場，不動產自然不會成為投機錨定物。`
+      },
+      uk: {
+        title: `英國：介於美德之間的「養老金（全球股權）＋房產」雙核心`,
+        badge: `島國稀缺雙核`,
+        metrics: `關鍵數據：職業養老金間接持有全球有價證券 ＋ 倫敦與英格蘭南部房地產`,
+        logic: `作為全球金融中心，英國透過機構化的職業養老金，底層實質持有大量全球優質有價證券；同時因為島國土地狹小、綠帶政策限制與「有土斯有財」文化慣習，精華區房產並未像日本般崩盤，而是維持保值地位。`,
+        lessonPrefix: `與台灣高度同構：`,
+        lesson: `只要制度稀缺性與社會共識不消失，精華區房產就會轉化為由股市新財富輸血支撐的保值品。`
+      }
+    };
+
+    let countryChartInstance = null;
+
+    function initCountryChart() {
+      const canvas = document.getElementById('countryChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const cEq = getCssToken('--data-1');
+      const cRe = getCssToken('--data-2');
+      const cCash = getCssToken('--data-context');
+      const cInk = getCssToken('--on-surface');
+      const cGrid = getCssToken('--outline-variant');
+
+      countryChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: ['美國（股權主導）', '台灣（雙錨轉折）', '英國（雙核運作）', '德國（社福保險）', '日本（現金至上）'],
+          datasets: [
+            {
+              label: '有價證券／養老金股權重心',
+              data: [72, 46, 48, 22, 18],
+              backgroundColor: cEq,
+              borderRadius: 2
+            },
+            {
+              label: '房地產錨定重心',
+              data: [16, 34, 36, 28, 26],
+              backgroundColor: cRe,
+              borderRadius: 2
+            },
+            {
+              label: '現金存款／保守保險重心',
+              data: [12, 20, 16, 50, 56],
+              backgroundColor: cCash,
+              borderRadius: 2
+            }
+          ]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              stacked: true,
+              max: 100,
+              ticks: {
+                callback: function (v) { return `${v}%`; },
+                color: cInk
+              },
+              grid: { color: cGrid }
+            },
+            y: {
+              stacked: true,
+              ticks: { color: cInk, font: { weight: '600' } },
+              grid: { display: false }
+            }
+          },
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: cInk, boxWidth: 12, padding: 14 }
+            },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return `${ctx.dataset.label}：約 ${ctx.parsed.x}% 結構權重示意`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function selectCountry(key, btnEl) {
+      const p = countryProfiles[key];
+      if (!p) return;
+      const btns = document.querySelectorAll('#chapter-4 [aria-label="國家財富結構切換"] .btn');
+      btns.forEach(function (b) { b.classList.remove('active'); });
+      if (btnEl) btnEl.classList.add('active');
+
+      const t = document.getElementById('ctry-title');
+      const b = document.getElementById('ctry-badge');
+      const m = document.getElementById('ctry-metric-line');
+      const l = document.getElementById('ctry-logic');
+      const sp = document.getElementById('ctry-lesson-prefix');
+      const s = document.getElementById('ctry-lesson');
+
+      if (t) t.textContent = p.title;
+      if (b) b.textContent = p.badge;
+      if (m) m.textContent = p.metrics;
+      if (l) l.textContent = p.logic;
+      if (sp) sp.textContent = p.lessonPrefix;
+      if (s) s.textContent = p.lesson;
+    }
+
+    const eraData = {
+      prev: {
+        myth: `10% 銀行定存最安全`,
+        anchor: `都會區房地產槓桿`,
+        story: `1980 年代剛經歷退出聯合國、中美斷交與石油危機，長輩的認知裡「房子是拿來住的」，看著台北忠孝東路一坪幾萬塊仍覺得「房價瘋了不可能再翻倍」。只有極少數看懂都市化趨勢並敢開槓桿的人上車，三十年後拉開了無法跨越的階級鴻溝。`,
+        warning: `別讓自己成為後代眼中的「上一代」——糾結於每天付出多少勞動換薪水，卻不敢長期佔有頂尖企業的所有權。`
+      },
+      curr: {
+        myth: `台股太高、不如抱現金或買高價房`,
+        anchor: `AI 與半導體世界級企業股權／ETF`,
+        story: `到了 2030 年，下一代可能會指著歷史 K 線圖問我們：「2020–2026 年明明是台灣科技國運最巔峰的十年，定期定額幾千元就能成為世界頂尖企業股東，爸媽當年為何沒上車？」受制於上一代買房致富的路徑依賴，許多人正把有限資金卡在無法翻倍的非生產性資產上。`,
+        warning: `當整個時代的資金、政策與 AI 科技紅利都往有價證券狂奔時，克服波動恐懼並長期持有核心股權，才是這一代的入場券。`
+      }
+    };
+
+    function selectEra(key, btnEl) {
+      const d = eraData[key];
+      if (!d) return;
+      const btns = document.querySelectorAll('#chapter-4 [aria-label="跨世代對比切換"] .btn');
+      btns.forEach(function (b) { b.classList.remove('active'); });
+      if (btnEl) btnEl.classList.add('active');
+
+      const m = document.getElementById('era-myth');
+      const a = document.getElementById('era-anchor');
+      const s = document.getElementById('era-story');
+      const w = document.getElementById('era-warning');
+      if (m) m.textContent = d.myth;
+      if (a) a.textContent = d.anchor;
+      if (s) s.textContent = d.story;
+      if (w) w.textContent = d.warning;
+    }
+
+    function toggleSignalCard(cardEl) {
+      if (!cardEl) return;
+      const checked = cardEl.classList.toggle('is-checked');
+      cardEl.setAttribute('aria-pressed', checked ? 'true' : 'false');
+      const badge = cardEl.querySelector('.status-badge');
+      if (badge) {
+        if (checked) {
+          badge.textContent = `已察覺訊號`;
+          badge.classList.remove('status-warning');
+          badge.classList.add('status-info');
+        } else {
+          badge.textContent = `點擊確認觀察`;
+          badge.classList.remove('status-info');
+          badge.classList.add('status-warning');
+        }
+      }
+    }
+
+    // ---------------------------------------------------------
+    // Init & Scroll Reveals
+    // ---------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', function () {
+      updateSpendSim();
+      selectSequence('right', document.getElementById('seq-btn-right'));
+      updateGears();
+      renderTriangleSvg();
+      updateTriangleSim();
+      initCountryChart();
+
+      // IntersectionObserver for smooth one-shot editorial reveal
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el) { observer.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-visible'); });
+      }
+    });
+  </script>
+</body>
+</html>
