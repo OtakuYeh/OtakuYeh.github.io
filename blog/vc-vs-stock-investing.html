@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="figure">
+  <title>十倍報酬的代價：創業投資與證券投資的風險算術</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@400;500;700&family=Roboto+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Figure) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
+
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
+
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
+
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
+
+      /* Fonts (Non-Latin paired first) */
+      --font-headline: 'Noto Sans TC', 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Noto Serif TC', 'Newsreader', serif;
+      --font-label: 'Roboto Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-1) 15%, var(--background)) 60%);
+      --highlight-2: linear-gradient(transparent 60%, color-mix(in srgb, var(--data-2) 15%, var(--background)) 60%);
+
+      /* Semantic & Focus */
+      --positive: #1b8a6b;
+      --warning: #b45309;
+      --focus: var(--primary);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.625rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.25rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Page layout: Flush-left, article-first */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Prose column stays 60-66ch; figures break out wider */
+    .prose-col {
+      max-width: 64ch;
+    }
+
+    /* Masthead */
+    .masthead {
+      border-bottom: var(--ink-rule);
+      padding-bottom: var(--space-xl);
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-sm);
+      letter-spacing: 0;
+      text-transform: none;
+    }
+    .kicker-sep {
+      color: var(--on-surface-variant);
+      margin: 0 var(--space-xs);
+    }
+    h1 {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      margin: 0 0 var(--space-md);
+      max-width: 24ch;
+    }
+    .deck {
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+      max-width: 58ch;
+      margin: 0 0 var(--space-md);
+    }
+    .byline {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm) var(--space-lg);
+      align-items: center;
+    }
+    .tag-chip {
+      display: inline-block;
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+    }
+
+    /* Key figures row (Treatment #4) */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-xl);
+    }
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .stat-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      display: block;
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+      display: block;
+    }
+    .stat-delta.compare {
+      color: var(--secondary);
+    }
+    .stat-delta.neutral {
+      color: var(--on-surface-variant);
+    }
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .stat-bar.compare > span {
+      background: var(--data-2);
+    }
+
+    /* Narrative sections */
+    .story-section {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
+    }
+    .story-section:first-of-type {
+      border-top: none;
+      padding-top: var(--space-md);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+      display: block;
+    }
+    h2 {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.22;
+      margin: 0 0 var(--space-md);
+      max-width: 32ch;
+    }
+    h3 {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      line-height: 1.3;
+      margin: var(--space-lg) 0 var(--space-sm);
+    }
+    p {
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Color-keyed text highlights (Treatment #2) */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 500;
+      padding: 0 var(--space-xs);
+    }
+
+    /* Inline editorial pull quote */
+    .pull-quote {
+      border-left: 3px solid var(--on-surface);
+      padding: var(--space-xs) 0 var(--space-xs) var(--space-lg);
+      margin: var(--space-lg) 0;
+      max-width: 58ch;
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.25rem);
+      color: var(--on-surface);
+    }
+    .pull-quote-note {
+      display: block;
+      margin-top: var(--space-xs);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Figure / Chart Block (Treatment #5) */
+    .figure-block {
+      margin: var(--space-xl) 0 var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--ink-rule);
+    }
+    .figure-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .chart-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+    }
+    .chart-sub, .source {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .source {
+      margin-top: var(--space-sm);
+    }
+
+    /* Buttons & Segmented Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.9rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid var(--outline);
+      background: var(--background);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+    .btn.active, .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.active:hover, .btn-primary:hover {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+    .btn.active-story {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+    .btn.active-compare {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Section 1: Asymmetric 2-column Waffle + Governance comparison */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .waffle-panel {
+      background: var(--background);
+    }
+    .waffle-svg {
+      width: 100%;
+      max-width: 440px;
+      height: auto;
+      display: block;
+      margin: var(--space-md) 0 var(--space-sm);
+    }
+    .waffle-dot-survive {
+      fill: var(--data-1);
+      transition: fill var(--dur-short) var(--ease-out);
+    }
+    .waffle-dot-fail {
+      fill: var(--data-context);
+      transition: fill var(--dur-short) var(--ease-out);
+    }
+    .aside-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--ink-rule);
+    }
+    .compare-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .compare-item {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    .compare-item:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+    .compare-head {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+    .compare-head.story { color: var(--tertiary); }
+    .compare-head.stock { color: var(--secondary); }
+    .compare-desc {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Section 2: Interactive Stage Stepper */
+    .stage-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+    .stage-tab {
+      text-align: left;
+      padding: var(--space-md);
+      min-height: 44px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-top: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+    .stage-tab:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .stage-tab.is-selected {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+      border-top: 3px solid var(--data-1);
+    }
+    .stage-tab.is-selected.is-public {
+      border-top-color: var(--data-2);
+    }
+    .stage-tab-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .stage-tab-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      display: block;
+    }
+    .stage-dossier {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+      gap: var(--space-xl);
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--ink-rule);
+    }
+    .stage-badge {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      color: var(--tertiary);
+      margin-bottom: var(--space-sm);
+    }
+    .stage-badge.is-public {
+      color: var(--secondary);
+    }
+    .stage-metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .stage-metric-box {
+      border-top: var(--hairline);
+      padding-top: var(--space-sm);
+    }
+    .stage-metric-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .stage-metric-val {
+      font-family: var(--font-body);
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Section 3 & 4: Controls + SVG Chart workspace */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .controls-panel {
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--ink-rule);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 86px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+    }
+    select {
+      padding-right: var(--space-lg);
+      cursor: pointer;
+    }
+
+    /* SVG chart container (explicit min-height per defensive_js) */
+    .chart-wrap {
+      width: 100%;
+      min-height: 340px;
+      position: relative;
+    }
+    .chart-svg {
+      width: 100%;
+      height: auto;
+      min-height: 320px;
+      display: block;
+      overflow: visible;
+    }
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+    .axis-tick {
+      font-family: var(--font-label);
+      font-size: 12px;
+      fill: var(--on-surface-variant);
+    }
+    .series-context {
+      stroke: var(--data-context);
+      stroke-width: var(--context-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+    .series-compare {
+      stroke: var(--data-2);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+    .series-story {
+      stroke: var(--data-1);
+      stroke-width: var(--story-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+    .series-story-end {
+      fill: var(--data-1);
+    }
+    .series-compare-end {
+      fill: var(--data-2);
+    }
+    .label-story {
+      fill: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .label-compare {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .label-context {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 11px;
+    }
+    .draw-line {
+      stroke-dasharray: 1200;
+      stroke-dashoffset: 1200;
+      transition: stroke-dashoffset var(--dur-long) var(--ease-out);
+    }
+    .draw-line.is-drawn {
+      stroke-dashoffset: 0;
+    }
+
+    /* Section 4: Opportunity Cost Waterfall / Multiple Ladder */
+    .ladder-bars {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      margin: var(--space-md) 0;
+    }
+    .ladder-row {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr) 92px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .ladder-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+    }
+    .ladder-track {
+      height: 22px;
+      background: var(--surface-container);
+      position: relative;
+      overflow: hidden;
+    }
+    .ladder-fill {
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .ladder-fill.context { background: var(--data-context); }
+    .ladder-fill.compare { background: var(--data-2); }
+    .ladder-fill.story { background: var(--data-1); }
+    .ladder-val {
+      font-family: var(--font-label);
+      font-size: 0.9rem;
+      font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    .ladder-val.story { color: var(--tertiary); }
+    .ladder-val.compare { color: var(--secondary); }
+
+    .verdict-banner {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border-left: 3px solid var(--data-1);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    /* Section 5: Comparison Table & Decision Check */
+    .table-wrap {
+      overflow-x: auto;
+      margin: var(--space-md) 0 var(--space-xl);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+    thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--ink-rule);
+      vertical-align: bottom;
+    }
+    tbody td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      line-height: 1.55;
+    }
+    tbody td:first-child {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+      width: 16%;
+    }
+    tbody td.col-vc {
+      width: 42%;
+    }
+    tbody td.col-stock {
+      width: 42%;
+    }
+    .mono-inline {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-weight: 500;
+    }
+
+    /* Decision Check Quiz */
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+      margin-bottom: var(--space-lg);
+    }
+    .quiz-card {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+    }
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+    .quiz-opt {
+      text-align: left;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt:hover {
+      background: var(--surface-container-low);
+      border-color: var(--outline);
+    }
+    .quiz-opt.selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .quiz-result {
+      background: var(--surface-container-low);
+      padding: var(--space-lg);
+      border-top: var(--ink-rule);
+      display: grid;
+      grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .split-grid,
+      .stage-dossier,
+      .calc-layout,
+      .quiz-result {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stage-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-lg) var(--space-md) var(--space-2xl);
+        gap: var(--space-lg);
+      }
+      .stage-tabs {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .ladder-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+      .ladder-val {
+        text-align: left;
+      }
+      tbody td:first-child {
+        white-space: normal;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- Masthead & Opening Key Figures -->
+    <header class="masthead">
+      <p class="kicker">
+        我的投資筆記 (十四)
+        <span class="kicker-sep">/</span>
+        風險與報酬結構對照
+      </p>
+      <h1>十倍報酬的代價：創業投資與證券投資的風險算術</h1>
+      <p class="deck">
+        如果手邊只有一筆資金，該投入體質經過檢視的上市櫃股票，還是賭上高回報的新創公司？從台灣 1% 至 5% 的五年存活率、各輪次評估指標到 ROE 複利公式，拆解創投背後最冷酷的「機會成本」算帳。
+      </p>
+      <div class="byline">
+        <span class="tag-chip">台灣市場脈絡</span>
+        <span>來源整理：《一個工程師的管理之旅》投資筆記（2024 年 9 月 15 日）</span>
+      </div>
+
+      <div class="stat-row" aria-label="核心指標摘要">
+        <div class="stat">
+          <span class="stat-label">台灣新創五年存活率</span>
+          <span class="figure-value">1% – 5%</span>
+          <span class="stat-delta">多數投資歸零風險極高</span>
+          <div class="stat-bar" aria-hidden="true"><span style="width: 5%;"></span></div>
+        </div>
+        <div class="stat">
+          <span class="stat-label">台灣上市櫃門檻（生技除外）</span>
+          <span class="figure-value">連續 3 年獲利</span>
+          <span class="stat-delta compare">財務經公開檢視・低倒閉風險</span>
+          <div class="stat-bar compare" aria-hidden="true"><span style="width: 100%;"></span></div>
+        </div>
+        <div class="stat">
+          <span class="stat-label">優質台股 ROE 基準</span>
+          <span class="figure-value">15% 以上</span>
+          <span class="stat-delta compare">約每 5 年複利翻一倍</span>
+          <div class="stat-bar compare" aria-hidden="true"><span style="width: 30%;"></span></div>
+        </div>
+        <div class="stat">
+          <span class="stat-label">篩選後 VC 損平倍數（10 年）</span>
+          <span class="figure-value">12× – 15×</span>
+          <span class="stat-delta">以 25% 存活率補 3 家虧損與機會成本</span>
+          <div class="stat-bar" aria-hidden="true"><span style="width: 75%;"></span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Section 1: Survival Rate & Ownership Separation -->
+    <section class="story-section" id="sec-survival">
+      <span class="section-kicker">01 / 起跑線的結構差異</span>
+      <h2>95% 以上陣亡率與所有權分離：為何投新創近乎賭博？</h2>
+      <div class="prose-col">
+        <p>
+          在台灣，除了生技產業之外，企業要掛牌上市櫃必須符合「連續獲利三年」與資本額等一系列嚴格條件。因此，投入<span class="hl-2">證券投資</span>時，公司掛牌前的財務體質已受過檢視，風險相對可控，不致動輒倒閉；即便判斷失誤，多半是少賺或小賠。更重要的是「經營權」與「所有權」分離——小股東的股份主要用於投票，基本上不需扛起公司存續的責任。
+        </p>
+        <p>
+          反觀<span class="hl-1">創業投資</span>則是完全不同的戰場。台灣新創公司五年存活率僅約 5%，部分統計口徑甚至低至 1%。在如此懸殊的陣亡率下，投資新創與賭博差異不大，隨時可能血本無歸；而且投資人買的不只是股權，往往還得捲起袖子「幫忙這間公司生存下去」。
+        </p>
+      </div>
+
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">圖 1：每一百家新創公司五年後的存活機率對照</h3>
+            <p class="chart-sub">切換不同統計與篩選口徑，觀察每 100 家投資標的中能撐過五年的家數（橘點）</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="存活率情境切換">
+            <button type="button" class="btn active-story" id="btn-waffle-5" onclick="setWaffleRate(5, this)">一般五年存活率 5%</button>
+            <button type="button" class="btn" id="btn-waffle-1" onclick="setWaffleRate(1, this)">嚴苛統計口徑 1%</button>
+            <button type="button" class="btn" id="btn-waffle-25" onclick="setWaffleRate(25, this)">積極篩選假設 25%</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="waffle-panel">
+            <svg id="waffle-svg" class="waffle-svg" viewBox="0 0 400 220" role="img" aria-label="100 家新創公司五年存活率點陣圖"></svg>
+            <p class="source" id="waffle-caption">目前顯示：一般五年存活率 5%（100 家中僅 5 家存活，95 家陣亡或停滯）</p>
+          </div>
+
+          <aside class="aside-panel" aria-label="權責與下檔風險對照">
+            <span class="stat-label">結構對照：同是「當股東」，差別在哪？</span>
+            <div class="compare-pair">
+              <div class="compare-item">
+                <span class="compare-head stock">上市櫃股票（證券投資）</span>
+                <p class="compare-desc">
+                  <strong>經營權與所有權分離</strong>：小股東僅行使投票權，無須參與日常營運救火；下檔風險以帳面波動為主，極端歸零機率低。
+                </p>
+              </div>
+              <div class="compare-item">
+                <span class="compare-head story">新創公司（創業投資）</span>
+                <p class="compare-desc">
+                  <strong>高度綁定存續責任</strong>：除了提供資金，往往需協助商務資源或度過危機；一旦失敗即血本無歸，沒有流動性可即時停損。
+                </p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Stage Evaluation Lens -->
+    <section class="story-section" id="sec-stages">
+      <span class="section-kicker">02 / 投資階段的分水嶺</span>
+      <h2>從「賭人品」到「算回報」：不同階段的評估工具完全不同</h2>
+      <div class="prose-col">
+        <p>
+          既然風險如此高，為何仍有人投入<span class="hl-1">創業投資</span>？誘因只有一個：高風險背後潛藏的高報酬。但具體該如何評估，完全取決於你切入的階段。
+        </p>
+        <p>
+          在公司尚未正式成立、創辦人先掏口袋錢的「種子輪」，或產品還沒真正接觸市場的「天使輪」，屬於<strong>非理性的階段</strong>。此時財報上沒有營收，任何財務分析工具都派不上用場，本質上就是「賭人品」——看創辦人的過往背景、主觀信任與交集。正所謂「看好你的公司，其實是看好你這個人」。
+        </p>
+      </div>
+
+      <blockquote class="pull-quote">
+        「沒有人有責任或義務要為『別人的夢想』買單。一旦公司開始有實質營收、財報不再只有費用支出，後續投資人就跟買上市櫃股票一樣，必須嚴肅計算財務上的投資回報。」
+        <span class="pull-quote-note">—— 原文核心觀點：感性信任僅止於天使輪，理性財務檢視始於營收出現之後</span>
+      </blockquote>
+
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">圖 2：依融資與掛牌階段切換投資評估框架</h3>
+            <p class="chart-sub">點選以下四個階段，檢視財務工具適用性、核心評估對象與預期回報邏輯</p>
+          </div>
+        </div>
+
+        <div class="stage-tabs" role="tablist" aria-label="投資階段選擇">
+          <button type="button" class="stage-tab is-selected" role="tab" aria-selected="true" id="stage-btn-0" onclick="selectStage(0)">
+            <span class="stage-tab-num">STAGE 01</span>
+            <span class="stage-tab-title">種子輪（Seed）</span>
+          </button>
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" id="stage-btn-1" onclick="selectStage(1)">
+            <span class="stage-tab-num">STAGE 02</span>
+            <span class="stage-tab-title">天使輪（Angel）</span>
+          </button>
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" id="stage-btn-2" onclick="selectStage(2)">
+            <span class="stage-tab-num">STAGE 03</span>
+            <span class="stage-tab-title">營收成長期（A 輪後）</span>
+          </button>
+          <button type="button" class="stage-tab" role="tab" aria-selected="false" id="stage-btn-3" onclick="selectStage(3)">
+            <span class="stage-tab-num">STAGE 04</span>
+            <span class="stage-tab-title">Pre-IPO / 上市櫃證券</span>
+          </button>
+        </div>
+
+        <div class="stage-dossier" id="stage-dossier" aria-live="polite">
+          <div>
+            <span class="stage-badge" id="stage-badge">非理性階段・賭人品</span>
+            <h3 id="stage-title" style="margin-top: 0;">種子輪：公司未立、創辦人先掏錢</h3>
+            <p id="stage-summary" style="margin-bottom: 0;">
+              團隊可能剛起步、公司尚未登記或剛成立，所有開銷靠創辦人自掏腰包。此時沒有歷史數據可驗證商業模式，任何財務模型都無法運作，投資決策純粹建立在對創辦人的認識與信任交集。
+            </p>
+          </div>
+          <div class="stage-metrics">
+            <div class="stage-metric-box">
+              <span class="stage-metric-label">財務報表與工具適用度</span>
+              <p class="stage-metric-val" id="stage-m1">極低（僅有概念與創辦人自籌費用，無法進行財務估值）</p>
+            </div>
+            <div class="stage-metric-box">
+              <span class="stage-metric-label">核心押注對象</span>
+              <p class="stage-metric-val" id="stage-m2">「投人」：創辦人過往背景、執行韌性與彼此交集</p>
+            </div>
+            <div class="stage-metric-box">
+              <span class="stage-metric-label">投資人角色與責任</span>
+              <p class="stage-metric-val" id="stage-m3">親友或早期伯樂，常需在關鍵時刻伸手協助公司存活</p>
+            </div>
+            <div class="stage-metric-box">
+              <span class="stage-metric-label">預期回報邏輯</span>
+              <p class="stage-metric-val" id="stage-m4">高度不確定：可能完全歸零，或成為少數百倍奇蹟的起點</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: ROE Compounding Math -->
+    <section class="story-section" id="sec-roe">
+      <span class="section-kicker">03 / ROE 與複利時間軸</span>
+      <h2>五年翻十倍要 50% 以上 ROE：公開市場與新創的速度極限</h2>
+      <div class="prose-col">
+        <p>
+          如果我們單純用「股東權益報酬率（ROE）」作為尺度，就能看清<span class="hl-2">證券投資</span>與<span class="hl-1">創業投資</span>的成長上限。對上市櫃公司而言，每年能穩定繳出 15% 以上的 ROE 就算經營效率極佳的好公司——白話來說，投入 100 萬元資本額，公司每年穩定淨賺 15 萬元以上。即使在股價淨值比 (P/B) 為 1、且具備完全複利再投資的前提下，ROE 15% 大約也只是「每五年翻一倍」（十年約 4 倍）的速度。
+        </p>
+        <p>
+          這組算術決定了資產翻倍的難度：若希望 100 萬本金在<strong>十年後翻十倍</strong>，年化 ROE 必須超過 25%（精確為 25.9%），雖然困難，但透過精選投資組合仍有機會在股市挑戰；但若要求在<strong>五年後翻十倍</strong>，年化 ROE 必須飆破 50%（精確為 58.5%）——在公開市場「除非你是股神，不然還是洗洗睡吧」。唯有體量尚小、正在填補市場空白的新創公司，才有機會在五年內衝出十倍爆發，代價則是極高的歸零機率。
+        </p>
+        <p>
+          更現實的基準是美國大盤指數：標普 500（S&amp;P 500）近十年年化報酬率約 10%，無腦持有十年就有將近三倍（複利精確為 2.59 倍）的回報。因此對台灣新創而言，若熬過十年卻只有不到四倍回報，單純從資金運用效率來看，還不如直接買大盤指數。
+        </p>
+      </div>
+
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">圖 3：複利成長軌跡試算器（100 萬元本金對照模型）</h3>
+            <p class="chart-sub">假設股價淨值比 P/B = 1 且全額複利再投資；藍線為 S&amp;P 500 (10%) 基準，灰線為 ROE 15% 與 25% 參考線</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="快速套用作者試算情境">
+            <button type="button" class="btn active" id="preset-roe-15" onclick="applyRoePreset(15, 10, this)">ROE 15%（10 年 4 倍）</button>
+            <button type="button" class="btn" id="preset-roe-26" onclick="applyRoePreset(26, 10, this)">10 年 10 倍（約 ROE 26%）</button>
+            <button type="button" class="btn" id="preset-roe-59" onclick="applyRoePreset(59, 5, this)">5 年 10 倍（約 ROE 59%）</button>
+          </div>
+        </div>
+
+        <div class="calc-layout">
+          <div class="controls-panel">
+            <div class="field-group">
+              <label class="field-label" for="input-principal">
+                <span>投入本金（萬元）</span>
+                <span class="mono-inline" id="lbl-principal">100 萬</span>
+              </label>
+              <div class="dual-input-row">
+                <input type="range" id="slider-principal" min="50" max="1000" step="50" value="100" oninput="syncPrincipalFromSlider(this.value)">
+                <input type="number" id="input-principal" min="10" max="5000" step="10" value="100" oninput="syncPrincipalFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-roe">
+                <span>目標年化 ROE / 報酬率（%）</span>
+                <span class="mono-inline" id="lbl-roe">15%</span>
+              </label>
+              <div class="dual-input-row">
+                <input type="range" id="slider-roe" min="5" max="70" step="1" value="15" oninput="syncRoeFromSlider(this.value)">
+                <input type="number" id="input-roe" min="1" max="150" step="1" value="15" oninput="syncRoeFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-years">
+                <span>複利持有年限（年）</span>
+                <span class="mono-inline" id="lbl-years">10 年</span>
+              </label>
+              <div class="dual-input-row">
+                <input type="range" id="slider-years" min="3" max="15" step="1" value="10" oninput="syncYearsFromSlider(this.value)">
+                <input type="number" id="input-years" min="1" max="30" step="1" value="10" oninput="syncYearsFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="stat" style="margin-top: var(--space-xs);">
+              <span class="stat-label">期末複利資產與倍數</span>
+              <span class="figure-value" id="roe-result-val">404.6 萬元（4.05×）</span>
+              <span class="stat-delta" id="roe-result-note">公開市場優質標的（ROE 15%：約每五年翻一倍）</span>
+            </div>
+            <div class="stat">
+              <span class="stat-label">同期 S&amp;P 500（年化 10%）對照</span>
+              <span class="figure-value" id="sp500-result-val">259.4 萬元（2.59×）</span>
+              <span class="stat-delta compare" id="sp500-diff-note">原文約略以十年三倍作為無腦投資比較基準</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="chart-wrap">
+              <svg id="roe-chart-svg" class="chart-svg" viewBox="0 0 640 360" role="img" aria-label="不同 ROE 與大盤基準的複利成長曲線圖"></svg>
+            </div>
+            <p class="source">說明：橘色實線為目前設定之目標複利曲線；藍色線為標普 500 年化 10% 基準；灰色細線為 ROE 15% 與 25% 之對照軌跡。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Opportunity Cost & 12x-15x Math -->
+    <section class="story-section" id="sec-opportunity-cost">
+      <span class="section-kicker">04 / 機會成本的最終檢驗</span>
+      <h2>投四中一還不夠：為何存活者必須賺到 12 至 15 倍才划算？</h2>
+      <div class="prose-col">
+        <p>
+          天使輪之後的創投評估，常見「5 到 7 年、5 到 10 倍」的回報期待；但因為台灣內需市場容量有限，新創就算千辛萬苦活下來，要觸及這個倍數也相當困難。
+        </p>
+        <p>
+          真正的關鍵在於<strong>組合存活率與資金機會成本</strong>。假設我們極度努力篩選、避開所有明顯地雷，硬是把存活率從統計上的 1%–5% 拉高到 <strong>25%（投四間只成功一間）</strong>。這唯一成功的一間，不僅要補回另外三間血本無歸的虧損（光保本就得 4 倍），還必須追平同一筆資金若投入證券市場十年所能賺取的 3 到 4 倍複利——兩者相乘，代表那唯一活下來的公司必須創造<strong>十年 12 至 15 倍以上</strong>的回報，才能勉強打平機會成本！
+        </p>
+        <p>
+          看懂這個算式，就不難理解為什麼台灣多數創投只願意投資「離上市櫃只差臨門一腳」的成熟案件：與其承擔長達數年的存活不確定性，不如犧牲部分倍數，換取可預期的出場把握。
+        </p>
+      </div>
+
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">圖 4：創投投資組合損平倍數模擬器</h3>
+            <p class="chart-sub">調整篩選後的「預期存活率」與「證券機會成本基準」，即時計算存活標的必須扛起的最低報酬倍數</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="存活率情境">
+            <button type="button" class="btn active-story" id="vc-preset-25" onclick="setVcSurvivalPreset(25, this)">作者假設：積極篩選 25%</button>
+            <button type="button" class="btn" id="vc-preset-5" onclick="setVcSurvivalPreset(5, this)">一般市場統計 5%</button>
+            <button type="button" class="btn" id="vc-preset-1" onclick="setVcSurvivalPreset(1, this)">極端統計 1%</button>
+          </div>
+        </div>
+
+        <div class="calc-layout">
+          <div class="controls-panel">
+            <div class="field-group">
+              <label class="field-label" for="input-vc-survival">
+                <span>投資組合存活率（%）</span>
+                <span class="mono-inline" id="lbl-vc-survival">25%</span>
+              </label>
+              <div class="dual-input-row">
+                <input type="range" id="slider-vc-survival" min="1" max="50" step="1" value="25" oninput="syncSurvivalFromSlider(this.value)">
+                <input type="number" id="input-vc-survival" min="1" max="100" step="1" value="25" oninput="syncSurvivalFromNumber(this.value)">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="select-vc-bench">
+                <span>證券市場十年機會成本基準</span>
+              </label>
+              <select id="select-vc-bench" onchange="updateVcCalculations()">
+                <option value="3.0">標普 500 約略基準（10 年 3.0×）</option>
+                <option value="3.75" selected>高標準對照區間上限（10 年 3.75× / 15× 門檻）</option>
+                <option value="4.05">ROE 15% 台股複利（10 年 4.05×）</option>
+                <option value="2.59">標普 500 精確複利（10 年 2.59×）</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-vc-count">
+                <span>分散投資家數（每家投 100 萬）</span>
+                <span class="mono-inline" id="lbl-vc-count">4 家</span>
+              </label>
+              <div class="dual-input-row">
+                <input type="range" id="slider-vc-count" min="4" max="20" step="1" value="4" oninput="syncCountFromSlider(this.value)">
+                <input type="number" id="input-vc-count" min="1" max="100" step="1" value="4" oninput="syncCountFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="stat-row" style="margin-top: 0; margin-bottom: var(--space-lg);">
+              <div class="stat">
+                <span class="stat-label">總投入本金 / 預期存活家數</span>
+                <span class="figure-value" id="vc-out-survivors">400 萬 / 1.00 家</span>
+                <span class="stat-delta neutral" id="vc-out-dead">其餘 3.00 家視同歸零</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">單一存活者「打平機會成本」門檻</span>
+                <span class="figure-value" id="vc-out-multiple" style="color: var(--tertiary);">15.0×</span>
+                <span class="stat-delta" id="vc-out-range">需賺回 1,500 萬元方能打平</span>
+              </div>
+            </div>
+
+            <div class="ladder-bars" aria-label="倍數拆解階梯圖">
+              <div class="ladder-row">
+                <span class="ladder-label">1. 單家僅求回本</span>
+                <div class="ladder-track"><div class="ladder-fill context" id="bar-1x" style="width: 6%;"></div></div>
+                <span class="ladder-val">1.0×</span>
+              </div>
+              <div class="ladder-row">
+                <span class="ladder-label">2. 補平其餘歸零本金</span>
+                <div class="ladder-track"><div class="ladder-fill context" id="bar-breakeven" style="width: 26%;"></div></div>
+                <span class="ladder-val" id="val-breakeven">4.0×</span>
+              </div>
+              <div class="ladder-row">
+                <span class="ladder-label">3. 證券市場 10 年基準</span>
+                <div class="ladder-track"><div class="ladder-fill compare" id="bar-stock" style="width: 25%;"></div></div>
+                <span class="ladder-val compare" id="val-stock">3.75×</span>
+              </div>
+              <div class="ladder-row">
+                <span class="ladder-label">4. 存活者所需總倍數</span>
+                <div class="ladder-track"><div class="ladder-fill story" id="bar-vc-req" style="width: 100%;"></div></div>
+                <span class="ladder-val story" id="val-vc-req">15.0×</span>
+              </div>
+            </div>
+
+            <div class="verdict-banner" id="vc-verdict">
+              在 25% 存活率下，存活的 1 間公司必須達成 12× 至 15× 以上報酬，投資組合才能追平十年證券市場（3×–3.75×）的機會成本；若只達成台灣常見的 5× 目標，實際上是虧損機會成本的。
+            </div>
+            <p class="source">計算公式：存活標的所需倍數 = 證券基準倍數 ÷ 投資組合存活率。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Structured Matrix & Interactive Decision Check -->
+    <section class="story-section" id="sec-synthesis">
+      <span class="section-kicker">05 / 總結與資金配置檢核</span>
+      <h2>七個維度一次對照：你適合投證券還是投新創？</h2>
+      <div class="prose-col">
+        <p>
+          撇開產業熱情與支持創新的情懷，回到純粹的資金運用效率：除非你能以極低估值的早期門票切入真正具備十倍以上爆發力、且能跨越市場容量限制的標的，否則在台灣的環境中，承擔<span class="hl-1">創業投資</span>的極端歸零風險往往換不到對等的超額報酬，反而不如專注於<span class="hl-2">證券投資</span>或大盤指數的長期複利。
+        </p>
+      </div>
+
+      <div class="figure-block">
+        <h3 class="chart-title">表 1：創業投資 vs. 證券投資核心評估指標對照表</h3>
+        <p class="chart-sub">整理自《我的投資筆記 (十四)》七項關鍵差異</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>評估維度</th>
+                <th>創業投資（新創公司）</th>
+                <th>證券投資（上市櫃股票）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>財務體質檢視</td>
+                <td class="col-vc">未經公開市場長期獲利審查，多數仍處於燒錢或早期驗證階段。</td>
+                <td class="col-stock">台灣除生技產業外，須<span class="mono-inline">連續 3 年獲利</span>並符合資本額門檻方可掛牌。</td>
+              </tr>
+              <tr>
+                <td>存活率與歸零風險</td>
+                <td class="col-vc">五年存活率僅 <span class="mono-inline">1% – 5%</span>，失敗即血本無歸，極端接近賭博。</td>
+                <td class="col-stock">倒閉機率相對低，主要風險為股價波動導致少賺或小賠。</td>
+              </tr>
+              <tr>
+                <td>所有權與責任</td>
+                <td class="col-vc">投資人常需協助公司生存、提供資源，無法完全袖手旁觀。</td>
+                <td class="col-stock">經營權與所有權分離，小股東僅持投票權，無營運存續責任。</td>
+              </tr>
+              <tr>
+                <td>早期評估依據</td>
+                <td class="col-vc">種子與天使輪為非理性階段，無財報可看，純粹「投人／賭人品」。</td>
+                <td class="col-stock">不為經營團隊夢想買單，直接檢視完整財務報表與實質回報。</td>
+              </tr>
+              <tr>
+                <td>ROE 與爆發速度</td>
+                <td class="col-vc">規模小、填補市場空白時有機會挑戰 <span class="mono-inline">5 年 10 倍</span>（隱含 ROE <span class="mono-inline">50%+</span>）。</td>
+                <td class="col-stock">ROE 穩定 <span class="mono-inline">15%</span> 即屬優等生（約 5 年翻倍）；標普 500 年化 <span class="mono-inline">10%</span> 十年約 3 倍。</td>
+              </tr>
+              <tr>
+                <td>市場容量限制</td>
+                <td class="col-vc">受限台灣市場規模，即使活過五年，要達成 <span class="mono-inline">5–10 倍</span> 也相當吃力。</td>
+                <td class="col-stock">可透過全球指數（如 S&amp;P 500）或國際競爭力企業分散地域限制。</td>
+              </tr>
+              <tr>
+                <td>機會成本門檻</td>
+                <td class="col-vc">即便篩選後存活率拉高至 <span class="mono-inline">25%</span>，存活者十年需達 <span class="mono-inline">12× – 15×</span> 才划算。</td>
+                <td class="col-stock">本身即為基準線，資金流動性高，隨時可調整配置。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">互動檢核：如果現在有一筆資金，你的條件偏向哪一側？</h3>
+            <p class="chart-sub">點選最符合現況的選項，檢視對應的資產配置邏輯與風險提醒</p>
+          </div>
+          <button type="button" class="btn" onclick="resetQuiz()">重設選項</button>
+        </div>
+
+        <div class="quiz-grid">
+          <div class="quiz-card">
+            <span class="stat-label">問題 1 / 風險與歸零承受度</span>
+            <div class="quiz-options" role="group" aria-label="問題一：風險與歸零承受度">
+              <button type="button" class="quiz-opt selected" id="q1-a" onclick="setQuizAnswer(1, 'stock', this)">希望本金安全優先，能接受波動但不希望整筆歸零</button>
+              <button type="button" class="quiz-opt" id="q1-b" onclick="setQuizAnswer(1, 'vc', this)">這筆錢就算十年後完全歸零，也不影響生活與整體資產</button>
+            </div>
+          </div>
+
+          <div class="quiz-card">
+            <span class="stat-label">問題 2 / 標的理解與參與深度</span>
+            <div class="quiz-options" role="group" aria-label="問題二：標的理解與參與深度">
+              <button type="button" class="quiz-opt selected" id="q2-a" onclick="setQuizAnswer(2, 'stock', this)">想當純粹的小股東，不想也沒時間幫忙公司度過營運危機</button>
+              <button type="button" class="quiz-opt" id="q2-b" onclick="setQuizAnswer(2, 'vc', this)">與創辦人有深厚信任交集，或有能力協助該新創取得市場資源</button>
+            </div>
+          </div>
+
+          <div class="quiz-card">
+            <span class="stat-label">問題 3 / 預期報酬與時間耐受</span>
+            <div class="quiz-options" role="group" aria-label="問題三：預期報酬與時間耐受">
+              <button type="button" class="quiz-opt selected" id="q3-a" onclick="setQuizAnswer(3, 'index', this)">滿足於年化 10%–15% 複利（5–10 年翻 2.6 至 4 倍）</button>
+              <button type="button" class="quiz-opt" id="q3-b" onclick="setQuizAnswer(3, 'preipo', this)">追求較高回報，但想避開早期 95% 陣亡率與漫長鎖定期</button>
+              <button type="button" class="quiz-opt" id="q3-c" onclick="setQuizAnswer(3, 'vc', this)">鎖定具備 12×–15× 以上潛力、能跨出台灣市場天花板的早期案</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-result" id="quiz-result" aria-live="polite">
+          <div>
+            <span class="stat-label">建議評估方向</span>
+            <span class="figure-value" id="quiz-verdict-title" style="font-size: 1.35rem; color: var(--secondary);">證券投資 / 大盤與高 ROE 個股</span>
+          </div>
+          <div>
+            <p id="quiz-verdict-body" style="margin: 0;">
+              你的風險結構與投入意願完全吻合「經營權與所有權分離」的公開市場優勢。與其冒著台灣新創 95% 陣亡率的風險，不如將資金配置於長期年化約 10% 的大盤指數（如標普 500），或篩選能穩定維持 ROE 15% 以上的上市櫃企業，讓複利在低歸零風險下穩健運作。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+        <span>資料來源：《一個工程師的管理之旅》——「我的投資筆記 (十四) 創業投資跟證券投資的差別在哪？」（2024 年 9 月 15 日）</span>
+        <a href="https://hits.sh/otakuyeh.github.io/blog/vc-vs-stock-investing.html/" target="_blank" rel="noopener noreferrer" aria-label="查看瀏覽計數統計">
+          <img src="https://hits.sh/otakuyeh.github.io/blog/vc-vs-stock-investing.html.svg" alt="Hits" style="display: block; height: 20px;">
+        </a>
+      </div>
+      <span>模型說明：互動試算器之複利與機會成本倍數皆依原文假設（P/B = 1、100% 複利再投資、S&amp;P 500 近十年約 10% 年化報酬）建立，僅供投資邏輯與風險結構理解之用，不構成個別投資建議。</span>
+    </footer>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // Section 1: 100-Dot Survival Waffle
+    // =========================================================================
+    function renderWaffle(surviveCount) {
+      const svg = document.getElementById('waffle-svg');
+      if (!svg) return;
+      const cols = 20;
+      const rows = 5;
+      const spacing = 19;
+      const offsetX = 14;
+      const offsetY = 20;
+      let html = '';
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const idx = r * cols + c;
+          const cx = offsetX + c * spacing;
+          const cy = offsetY + r * spacing;
+          const isSurvive = idx < surviveCount;
+          const cls = isSurvive ? 'waffle-dot-survive' : 'waffle-dot-fail';
+          html += `<circle cx="${cx}" cy="${cy}" r="6.5" class="${cls}" />`;
+        }
+      }
+
+      // Direct inline annotation below dots inside SVG
+      html += `<line x1="8" y1="126" x2="386" y2="126" class="baseline" />`;
+      html += `<circle cx="16" cy="152" r="6" class="waffle-dot-survive" />`;
+      html += `<text x="28" y="156" class="label-story">五年後仍存活：${surviveCount} 家（${surviveCount}%）</text>`;
+      html += `<circle cx="16" cy="178" r="6" class="waffle-dot-fail" />`;
+      html += `<text x="28" y="182" class="label-context">五年內結束營業或歸零：${100 - surviveCount} 家（${100 - surviveCount}%）</text>`;
+
+      svg.innerHTML = html;
+
+      const caption = document.getElementById('waffle-caption');
+      if (caption) {
+        let note = '';
+        if (surviveCount === 5) {
+          note = `目前顯示：一般五年存活率 5%（100 家中僅 5 家存活，95 家陣亡）`;
+        } else if (surviveCount === 1) {
+          note = `目前顯示：嚴苛統計口徑 1%（100 家中僅 1 家存活，投資幾近純賭博）`;
+        } else {
+          note = `目前顯示：積極篩選後假設 25%（每投 4 家僅成功 1 家，其餘 3 家虧損需由勝者承擔）`;
+        }
+        caption.textContent = note;
+      }
+    }
+
+    function setWaffleRate(rate, btnEl) {
+      const ids = ['btn-waffle-5', 'btn-waffle-1', 'btn-waffle-25'];
+      for (let i = 0; i < ids.length; i++) {
+        const b = document.getElementById(ids[i]);
+        if (b) b.classList.remove('active-story');
+      }
+      if (btnEl) btnEl.classList.add('active-story');
+      renderWaffle(rate);
+    }
+
+    // =========================================================================
+    // Section 2: Stage Stepper Data & Interaction
+    // =========================================================================
+    const STAGES = [
+      {
+        badge: `非理性階段・賭人品`,
+        isPublic: false,
+        title: `種子輪：公司未立、創辦人先掏錢`,
+        summary: `團隊剛萌芽、公司甚至還沒正式成立，初期開銷由幾位創辦人自掏腰包支應。這個階段沒有產品、沒有市場驗證，任何財務估值工具都派不上用場，本質上就是「賭人品」。`,
+        m1: `極低（沒有營收與歷史財報，財務模型完全無從評估起）`,
+        m2: `「投人」：賭創辦人的過往背景、品格與把公司帶上正軌的能力`,
+        m3: `多為與創辦人有交集的親友或早期伯樂，常需在初期親自伸手幫忙`,
+        m4: `完全不理性押注，歸零風險極高，僅少數案例能走到後續輪次`
+      },
+      {
+        badge: `非理性階段・投人階段`,
+        isPublic: false,
+        title: `天使輪：看好這個人，而非看懂財報`,
+        summary: `多數天使輪時期產品或服務尚未實際接觸市場，財報上仍只有費用支出。所謂「看好你的公司」，其實指的是「看好你這個人」，主要仰賴投資人的主觀判斷與對創辦人的信任。`,
+        m1: `極低（報表幾乎只有費用支出，無法計算實質投資回報率）`,
+        m2: `創辦團隊的技術背景、產業人脈與投資人的主觀直覺`,
+        m3: `除資金外，通常還需協助導入早期客戶或幫忙公司活過死亡谷`,
+        m4: `為「夢想與人」買單的最後階段，後續輪次將轉為冰冷的財務回報檢視`
+      },
+      {
+        badge: `財務回報檢視期・5–7 年 5–10 倍`,
+        isPublic: false,
+        title: `營收成長期：必須交出實質財務回報`,
+        summary: `一旦公司實際產生營收、財務報表不再只有費用支出，投資人就沒有義務為「別人的夢想」買單。後續輪次會嚴格檢視回報率與時間年限——常見期望為 5 至 7 年創造 5 到 10 倍報酬。`,
+        m1: `高（須開始追蹤營收增速、毛利結構與資本消耗效率）`,
+        m2: `能否填補市場空白、取代既有競爭者，以及是否受限於台灣市場容量`,
+        m3: `重視投資契約條款、里程碑達成率與明確的出場時間表`,
+        m4: `若 10 年回報不到 4 倍，資金效率反而輸給直接投資大盤指數`
+      },
+      {
+        badge: `成熟檢視期・避開長期不確定性`,
+        isPublic: true,
+        title: `Pre-IPO 臨門一腳 ／ 上市櫃證券市場`,
+        summary: `台灣上市櫃要求連續三年獲利（生技除外），體質經得起公開檢視。這也是許多台灣創投寧可降低報酬率，只投「離上市櫃只差臨門一腳」標的的原因——徹底避開存活考驗與年限不確定性。`,
+        m1: `極高（完整三年以上財務三表、ROE 穩定度與 P/B 淨值比皆可精算）`,
+        m2: `穩健盈利能力（如 ROE 15% 以上約 5 年翻倍）與大盤機會成本對照`,
+        m3: `上市櫃後經營權與所有權分離，小股東僅握投票權、無營運責任`,
+        m4: `下檔風險受控（頂多小賠或少賺），透過複利累積穩健資產`
+      }
+    ];
+
+    function selectStage(index) {
+      const data = STAGES[index];
+      if (!data) return;
+
+      for (let i = 0; i < STAGES.length; i++) {
+        const btn = document.getElementById(`stage-btn-${i}`);
+        if (!btn) continue;
+        const selected = i === index;
+        btn.classList.toggle('is-selected', selected);
+        btn.classList.toggle('is-public', selected && STAGES[i].isPublic);
+        btn.setAttribute('aria-selected', selected ? 'true' : 'false');
+      }
+
+      const badge = document.getElementById('stage-badge');
+      const title = document.getElementById('stage-title');
+      const summary = document.getElementById('stage-summary');
+      const m1 = document.getElementById('stage-m1');
+      const m2 = document.getElementById('stage-m2');
+      const m3 = document.getElementById('stage-m3');
+      const m4 = document.getElementById('stage-m4');
+
+      if (badge) {
+        badge.textContent = data.badge;
+        badge.classList.toggle('is-public', data.isPublic);
+      }
+      if (title) title.textContent = data.title;
+      if (summary) summary.textContent = data.summary;
+      if (m1) m1.textContent = data.m1;
+      if (m2) m2.textContent = data.m2;
+      if (m3) m3.textContent = data.m3;
+      if (m4) m4.textContent = data.m4;
+    }
+
+    // =========================================================================
+    // Section 3: ROE Compounding Calculator & Line Chart
+    // =========================================================================
+    function syncPrincipalFromSlider(val) {
+      const input = document.getElementById('input-principal');
+      if (input) input.value = val;
+      updateRoeChart();
+    }
+    function syncPrincipalFromNumber(val) {
+      const slider = document.getElementById('slider-principal');
+      if (slider) slider.value = Math.min(1000, Math.max(50, Number(val) || 100));
+      updateRoeChart();
+    }
+
+    function syncRoeFromSlider(val) {
+      const input = document.getElementById('input-roe');
+      if (input) input.value = val;
+      clearRoePresetHighlight();
+      updateRoeChart();
+    }
+    function syncRoeFromNumber(val) {
+      const slider = document.getElementById('slider-roe');
+      if (slider) slider.value = Math.min(70, Math.max(5, Number(val) || 15));
+      clearRoePresetHighlight();
+      updateRoeChart();
+    }
+
+    function syncYearsFromSlider(val) {
+      const input = document.getElementById('input-years');
+      if (input) input.value = val;
+      clearRoePresetHighlight();
+      updateRoeChart();
+    }
+    function syncYearsFromNumber(val) {
+      const slider = document.getElementById('slider-years');
+      if (slider) slider.value = Math.min(15, Math.max(3, Number(val) || 10));
+      clearRoePresetHighlight();
+      updateRoeChart();
+    }
+
+    function clearRoePresetHighlight() {
+      const ids = ['preset-roe-15', 'preset-roe-26', 'preset-roe-59'];
+      for (let i = 0; i < ids.length; i++) {
+        const el = document.getElementById(ids[i]);
+        if (el) el.classList.remove('active');
+      }
+    }
+
+    function applyRoePreset(roe, years, btnEl) {
+      clearRoePresetHighlight();
+      if (btnEl) btnEl.classList.add('active');
+
+      const sRoe = document.getElementById('slider-roe');
+      const iRoe = document.getElementById('input-roe');
+      const sYrs = document.getElementById('slider-years');
+      const iYrs = document.getElementById('input-years');
+
+      if (sRoe) sRoe.value = roe;
+      if (iRoe) iRoe.value = roe;
+      if (sYrs) sYrs.value = years;
+      if (iYrs) iYrs.value = years;
+
+      updateRoeChart();
+    }
+
+    function updateRoeChart() {
+      const principalInput = document.getElementById('input-principal');
+      const roeInput = document.getElementById('input-roe');
+      const yearsInput = document.getElementById('input-years');
+      if (!principalInput || !roeInput || !yearsInput) return;
+
+      const P = Math.max(10, Number(principalInput.value) || 100);
+      const roe = Math.max(1, Number(roeInput.value) || 15);
+      const years = Math.max(1, Math.min(30, Number(yearsInput.value) || 10));
+
+      const lblP = document.getElementById('lbl-principal');
+      const lblR = document.getElementById('lbl-roe');
+      const lblY = document.getElementById('lbl-years');
+      if (lblP) lblP.textContent = `${P} 萬`;
+      if (lblR) lblR.textContent = `${roe}%`;
+      if (lblY) lblY.textContent = `${years} 年`;
+
+      const multTarget = Math.pow(1 + roe / 100, years);
+      const endTarget = P * multTarget;
+      const multSp = Math.pow(1.10, years);
+      const endSp = P * multSp;
+
+      const resVal = document.getElementById('roe-result-val');
+      const resNote = document.getElementById('roe-result-note');
+      const spVal = document.getElementById('sp500-result-val');
+      const spNote = document.getElementById('sp500-diff-note');
+
+      if (resVal) resVal.textContent = `${endTarget.toFixed(1)} 萬元（${multTarget.toFixed(2)}×）`;
+      if (resNote) {
+        if (roe < 15) {
+          resNote.textContent = `低於台股優質股基準（ROE 15%），建議與大盤指數比較效率`;
+        } else if (roe <= 20) {
+          resNote.textContent = `公開市場優質標的區間（ROE 15% 約每五年翻一倍）`;
+        } else if (roe <= 35) {
+          resNote.textContent = `高難度投資組合區間（挑戰十年十倍門檻：約需 ROE 25.9%）`;
+        } else {
+          resNote.textContent = `新創級極端爆發速度（五年十倍需 ROE 58.5%，股市極難達成且伴隨高歸零風險）`;
+        }
+      }
+      if (spVal) spVal.textContent = `${endSp.toFixed(1)} 萬元（${multSp.toFixed(2)}×）`;
+      if (spNote) {
+        const ratio = multTarget / multSp;
+        spNote.textContent = `目前設定報酬為同期 S&P 500 複利的 ${ratio.toFixed(2)} 倍`;
+      }
+
+      drawRoeSvg(P, roe, years);
+    }
+
+    function drawRoeSvg(P, roe, years) {
+      const svg = document.getElementById('roe-chart-svg');
+      if (!svg) return;
+
+      const W = 640;
+      const H = 360;
+      const padL = 62;
+      const padR = 128;
+      const padT = 24;
+      const padB = 42;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      // Series values from year 0 to years
+      const ptsTarget = [];
+      const ptsSp = [];
+      const pts15 = [];
+      const pts25 = [];
+
+      let maxMult = 1;
+      for (let t = 0; t <= years; t++) {
+        const mT = Math.pow(1 + roe / 100, t);
+        const mS = Math.pow(1.10, t);
+        const m15 = Math.pow(1.15, t);
+        const m25 = Math.pow(1.25, t);
+        ptsTarget.push({ t: t, m: mT, v: P * mT });
+        ptsSp.push({ t: t, m: mS, v: P * mS });
+        pts15.push({ t: t, m: m15, v: P * m15 });
+        pts25.push({ t: t, m: m25, v: P * m25 });
+        maxMult = Math.max(maxMult, mT, mS, m15, m25);
+      }
+
+      // Round up y-axis cleanly in multiples
+      const niceMax = Math.max(4, Math.ceil(maxMult * 1.12));
+
+      function xPos(t) {
+        return padL + (t / years) * plotW;
+      }
+      function yPos(m) {
+        return padT + plotH - (m / niceMax) * plotH;
+      }
+      function buildPath(pts) {
+        let d = '';
+        for (let i = 0; i < pts.length; i++) {
+          const cmd = i === 0 ? 'M' : 'L';
+          d += `${cmd}${xPos(pts[i].t).toFixed(1)},${yPos(pts[i].m).toFixed(1)} `;
+        }
+        return d.trim();
+      }
+
+      let out = '';
+
+      // Horizontal dashed gridlines & Y ticks
+      const tickCount = 4;
+      for (let i = 0; i <= tickCount; i++) {
+        const mVal = (niceMax / tickCount) * i;
+        const y = yPos(mVal);
+        if (i === 0) {
+          out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" class="baseline" />`;
+        } else {
+          out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" class="gridline" />`;
+        }
+        out += `<text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" class="axis-tick">${mVal.toFixed(0)}×</text>`;
+      }
+
+      // X ticks
+      const xStep = years <= 7 ? 1 : years <= 12 ? 2 : 3;
+      for (let t = 0; t <= years; t += xStep) {
+        const x = xPos(t);
+        out += `<text x="${x.toFixed(1)}" y="${H - 14}" text-anchor="middle" class="axis-tick">第 ${t} 年</text>`;
+      }
+      if (years % xStep !== 0) {
+        out += `<text x="${xPos(years).toFixed(1)}" y="${H - 14}" text-anchor="middle" class="axis-tick">第 ${years} 年</text>`;
+      }
+
+      // Context lines (ROE 15% & ROE 25%)
+      out += `<path d="${buildPath(pts15)}" class="series-context" />`;
+      out += `<path d="${buildPath(pts25)}" class="series-context" />`;
+
+      // Comparison line (S&P 500 10%)
+      out += `<path d="${buildPath(ptsSp)}" class="series-compare" />`;
+
+      // Story line (User ROE)
+      out += `<path d="${buildPath(ptsTarget)}" class="series-story" />`;
+
+      // Endpoints & direct labels with collision-safe vertical spacing
+      const endX = xPos(years);
+      const yT = yPos(ptsTarget[ptsTarget.length - 1].m);
+      const yS = yPos(ptsSp[ptsSp.length - 1].m);
+      const y15 = yPos(pts15[pts15.length - 1].m);
+      const y25 = yPos(pts25[pts25.length - 1].m);
+
+      out += `<circle cx="${endX.toFixed(1)}" cy="${yS.toFixed(1)}" r="4" class="series-compare-end" />`;
+      out += `<circle cx="${endX.toFixed(1)}" cy="${yT.toFixed(1)}" r="5" class="series-story-end" />`;
+
+      const labels = [
+        { y: yT, text: `設定 ${roe}% (${ptsTarget[ptsTarget.length - 1].m.toFixed(1)}×)`, cls: 'label-story' },
+        { y: yS, text: `S&P 500 (${ptsSp[ptsSp.length - 1].m.toFixed(1)}×)`, cls: 'label-compare' },
+        { y: y25, text: `ROE 25% (${pts25[pts25.length - 1].m.toFixed(1)}×)`, cls: 'label-context' },
+        { y: y15, text: `ROE 15% (${pts15[pts15.length - 1].m.toFixed(1)}×)`, cls: 'label-context' }
+      ];
+
+      // Prevent label overlap by enforcing min 16px vertical gap
+      labels.sort(function(a, b) { return a.y - b.y; });
+      for (let i = 1; i < labels.length; i++) {
+        if (labels[i].y - labels[i - 1].y < 16) {
+          labels[i].y = labels[i - 1].y + 16;
+        }
+      }
+
+      for (let i = 0; i < labels.length; i++) {
+        const clampedY = Math.min(padT + plotH - 4, Math.max(padT + 10, labels[i].y));
+        out += `<text x="${(endX + 10).toFixed(1)}" y="${(clampedY + 4).toFixed(1)}" class="${labels[i].cls}">${labels[i].text}</text>`;
+      }
+
+      svg.innerHTML = out;
+    }
+
+    // =========================================================================
+    // Section 4: VC Portfolio Opportunity Cost Simulator
+    // =========================================================================
+    function clearVcPresetHighlight() {
+      const ids = ['vc-preset-25', 'vc-preset-5', 'vc-preset-1'];
+      for (let i = 0; i < ids.length; i++) {
+        const el = document.getElementById(ids[i]);
+        if (el) el.classList.remove('active-story');
+      }
+    }
+
+    function setVcSurvivalPreset(rate, btnEl) {
+      clearVcPresetHighlight();
+      if (btnEl) btnEl.classList.add('active-story');
+      const s = document.getElementById('slider-vc-survival');
+      const i = document.getElementById('input-vc-survival');
+      if (s) s.value = rate;
+      if (i) i.value = rate;
+      updateVcCalculations();
+    }
+
+    function syncSurvivalFromSlider(val) {
+      const i = document.getElementById('input-vc-survival');
+      if (i) i.value = val;
+      clearVcPresetHighlight();
+      updateVcCalculations();
+    }
+    function syncSurvivalFromNumber(val) {
+      const s = document.getElementById('slider-vc-survival');
+      if (s) s.value = Math.min(50, Math.max(1, Number(val) || 25));
+      clearVcPresetHighlight();
+      updateVcCalculations();
+    }
+
+    function syncCountFromSlider(val) {
+      const i = document.getElementById('input-vc-count');
+      if (i) i.value = val;
+      updateVcCalculations();
+    }
+    function syncCountFromNumber(val) {
+      const s = document.getElementById('slider-vc-count');
+      if (s) s.value = Math.min(20, Math.max(4, Number(val) || 4));
+      updateVcCalculations();
+    }
+
+    function updateVcCalculations() {
+      const survivalEl = document.getElementById('input-vc-survival');
+      const benchEl = document.getElementById('select-vc-bench');
+      const countEl = document.getElementById('input-vc-count');
+      if (!survivalEl || !benchEl || !countEl) return;
+
+      const survivalPct = Math.max(1, Math.min(100, Number(survivalEl.value) || 25));
+      const p = survivalPct / 100;
+      const benchMult = Number(benchEl.value) || 3.75;
+      const count = Math.max(1, Math.min(100, Number(countEl.value) || 4));
+
+      const lblSurv = document.getElementById('lbl-vc-survival');
+      const lblCount = document.getElementById('lbl-vc-count');
+      if (lblSurv) lblSurv.textContent = `${survivalPct}%`;
+      if (lblCount) lblCount.textContent = `${count} 家`;
+
+      const totalCapital = count * 100;
+      const expectedSurvivors = count * p;
+      const expectedDead = count - expectedSurvivors;
+      const breakevenMult = 1 / p;
+      const requiredMult = benchMult / p;
+      const requiredTotalAmt = 100 * requiredMult;
+
+      const outSurv = document.getElementById('vc-out-survivors');
+      const outDead = document.getElementById('vc-out-dead');
+      const outMult = document.getElementById('vc-out-multiple');
+      const outRange = document.getElementById('vc-out-range');
+
+      if (outSurv) outSurv.textContent = `${totalCapital} 萬 / ${expectedSurvivors.toFixed(2)} 家`;
+      if (outDead) outDead.textContent = `預期其餘 ${expectedDead.toFixed(2)} 家歸零`;
+      if (outMult) outMult.textContent = `${requiredMult.toFixed(1)}×`;
+      if (outRange) outRange.textContent = `每家存活者需賺回 ${requiredTotalAmt.toFixed(0)} 萬元方能打平`;
+
+      // Update ladder bars scaled against requiredMult
+      const scaleMax = Math.max(requiredMult, 15);
+      const bar1x = document.getElementById('bar-1x');
+      const barBe = document.getElementById('bar-breakeven');
+      const barSt = document.getElementById('bar-stock');
+      const barVc = document.getElementById('bar-vc-req');
+
+      const valBe = document.getElementById('val-breakeven');
+      const valSt = document.getElementById('val-stock');
+      const valVc = document.getElementById('val-vc-req');
+
+      if (bar1x) bar1x.style.width = `${Math.max(2, (1 / scaleMax) * 100)}%`;
+      if (barBe) barBe.style.width = `${Math.max(4, (breakevenMult / scaleMax) * 100)}%`;
+      if (barSt) barSt.style.width = `${Math.max(4, (benchMult / scaleMax) * 100)}%`;
+      if (barVc) barVc.style.width = `${Math.max(6, (requiredMult / scaleMax) * 100)}%`;
+
+      if (valBe) valBe.textContent = `${breakevenMult.toFixed(1)}×`;
+      if (valSt) valSt.textContent = `${benchMult.toFixed(2)}×`;
+      if (valVc) valVc.textContent = `${requiredMult.toFixed(1)}×`;
+
+      const verdict = document.getElementById('vc-verdict');
+      if (verdict) {
+        if (survivalPct <= 5) {
+          verdict.textContent = `在 ${survivalPct}% 的市場現實存活率下，存活的獨苗必須創造高達 ${requiredMult.toFixed(0)} 倍報酬才能追平證券機會成本——這幾乎只有全球級獨角獸能辦到，也是台灣多數早期創投難以回本的主因。`;
+        } else if (survivalPct <= 25) {
+          verdict.textContent = `即便把存活率積極篩選拉高到 ${survivalPct}%，單一存活者仍需達成 ${requiredMult.toFixed(1)}× 報酬，才能追平十年證券市場（${benchMult.toFixed(2)}×）的機會成本；若只達到常見的 5× 目標，實際上是虧損機會成本的。`;
+        } else {
+          verdict.textContent = `若存活率能提升至 ${survivalPct}%（類似已近獲利的 Pre-IPO 成熟案件），單一標的只需 ${requiredMult.toFixed(1)}× 即可打平機會成本——這正是台灣創投偏愛臨門一腳案件的數學理由。`;
+        }
+      }
+    }
+
+    // =========================================================================
+    // Section 5: Interactive Decision Check Quiz
+    // =========================================================================
+    const quizState = { q1: 'stock', q2: 'stock', q3: 'index' };
+
+    function setQuizAnswer(qNum, value, btnEl) {
+      quizState[`q${qNum}`] = value;
+      const prefix = `q${qNum}-`;
+      const allBtns = document.querySelectorAll(`[id^="${prefix}"]`);
+      for (let i = 0; i < allBtns.length; i++) {
+        allBtns[i].classList.remove('selected');
+      }
+      if (btnEl) btnEl.classList.add('selected');
+      updateQuizResult();
+    }
+
+    function resetQuiz() {
+      const defaults = { q1: 'stock', q2: 'stock', q3: 'index' };
+      quizState.q1 = defaults.q1;
+      quizState.q2 = defaults.q2;
+      quizState.q3 = defaults.q3;
+
+      const pairs = [
+        ['q1-a', 'q1-b'],
+        ['q2-a', 'q2-b'],
+        ['q3-a', 'q3-b', 'q3-c']
+      ];
+      for (let p = 0; p < pairs.length; p++) {
+        for (let k = 0; k < pairs[p].length; k++) {
+          const el = document.getElementById(pairs[p][k]);
+          if (el) el.classList.toggle('selected', k === 0);
+        }
+      }
+      updateQuizResult();
+    }
+
+    function updateQuizResult() {
+      const titleEl = document.getElementById('quiz-verdict-title');
+      const bodyEl = document.getElementById('quiz-verdict-body');
+      if (!titleEl || !bodyEl) return;
+
+      const vcCount =
+        (quizState.q1 === 'vc' ? 1 : 0) +
+        (quizState.q2 === 'vc' ? 1 : 0) +
+        (quizState.q3 === 'vc' ? 1 : 0);
+
+      if (vcCount === 3) {
+        titleEl.style.color = 'var(--tertiary)';
+        titleEl.textContent = `早期創業投資（天使輪／A 輪前高爆發標的）`;
+        bodyEl.textContent = `你已具備歸零心理準備、與創辦人的深厚信任或資源協助能力，且鎖定 12× 至 15× 以上的潛在爆發力。這正是早期創投發揮「賭人品」與陪跑優勢的位置，但仍須嚴格檢視該商業模式是否能突破台灣市場容量的天花板。`;
+      } else if (quizState.q3 === 'preipo' || (vcCount >= 1 && quizState.q1 === 'stock')) {
+        titleEl.style.color = 'var(--on-surface)';
+        titleEl.textContent = `Pre-IPO 成熟輪 ／ 精選高成長上市櫃股`;
+        bodyEl.textContent = `你不願承擔早期新創高達 95% 的陣亡機率，但仍想追求優於大盤的超額報酬。實務上這對應台灣創投最常採取的「離上市櫃只差臨門一腳」策略，或在公開市場尋找 ROE 持續超過 15%–25% 的中小型成長股組合。`;
+      } else {
+        titleEl.style.color = 'var(--secondary)';
+        titleEl.textContent = `證券投資（大盤指數與 ROE 15% 優質個股）`;
+        bodyEl.textContent = `你的風險結構與投入意願完全吻合「經營權與所有權分離」的公開市場優勢。與其冒著台灣新創極低存活率的風險，不如將資金配置於長期年化約 10% 的大盤指數（如標普 500），或篩選連續獲利、ROE 穩定 15% 以上的上市櫃企業，讓複利在低歸零風險下穩健運作。`;
+      }
+    }
+
+    // Initialize on load
+    document.addEventListener('DOMContentLoaded', function() {
+      renderWaffle(5);
+      selectStage(0);
+      updateRoeChart();
+      updateVcCalculations();
+      updateQuizResult();
+    });
+  </script>
+</body>
+</html>
