@@ -1690,8 +1690,7 @@
         `- 盤點最大價值時間段：${state.audits.value ? '已完成' : '未完成'}`,
         `- 決策前蒐集反方意見：${state.audits.dissent ? '已完成' : '未完成'}`
       ];
-      const textContent = lines.join('
-');
+      const textContent = lines.join('\n');
 
       if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
         window.notebookAppApi.triggerFileDownload({
