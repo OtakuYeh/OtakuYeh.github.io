@@ -1233,7 +1233,12 @@
     </section>
 
     <footer class="source-footer">
-      <div class="label-cjk">資料來源與致謝</div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+        <div class="label-cjk">資料來源與致謝</div>
+        <a href="https://hits.sh/otakuyeh.github.io/blog/drucker-busy-vs-value.html/" target="_blank" rel="noopener noreferrer" aria-label="查看瀏覽計數統計">
+          <img src="https://hits.sh/otakuyeh.github.io/blog/drucker-busy-vs-value.html.svg" alt="Hits" style="display: block; height: 20px;">
+        </a>
+      </div>
       <div>內容取材並改編自部落格《一個工程師的管理之旅》於 2025 年 8 月 22 日發表之〈今日閱讀: 杜拉克談高效能的五個習慣 (全)〉，彙整彼得‧杜拉克原著核心概念、朱敬一院士「不住相讀書」論點，以及吳軍博士《大學之路》通才與專才教育之比較思辨。</div>
     </footer>
   </main>
@@ -1685,7 +1690,8 @@
         `- 盤點最大價值時間段：${state.audits.value ? '已完成' : '未完成'}`,
         `- 決策前蒐集反方意見：${state.audits.dissent ? '已完成' : '未完成'}`
       ];
-      const textContent = lines.join('\n');
+      const textContent = lines.join('
+');
 
       if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
         window.notebookAppApi.triggerFileDownload({
