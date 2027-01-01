@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="kiln">
+  <title>目標導向 vs. 體驗導向 — 一個工程師的管理之旅</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Kiln palette & surfaces */
+      --background: #f4f1ea;
+      --surface-container-low: #ebe6db;
+      --surface-container: #e3ddd0;
+      --surface-container-high: #d9d1c2;
+
+      /* Ink */
+      --on-surface: #1c1b18;
+      --on-surface-variant: #5e5a51;
+
+      /* Rules */
+      --outline: #1c1b18;
+      --outline-variant: #d2cbbd;
+
+      /* Accents */
+      --primary: #1c1b18;
+      --on-primary: #f4f1ea;
+      --primary-container: #ebe6db;
+      --on-primary-container: #1c1b18;
+      --secondary: #4a5d46;
+      --tertiary: #9e3b2b;
+      --error: #9e2a22;
+      --on-error: #f4f1ea;
+
+      /* Data series */
+      --data-1: #4a5d46;
+      --data-2: #9e3b2b;
+      --data-3: #1c1b18;
+      --data-4: #8a6f48;
+      --data-context: #c7bfb0;
+
+      /* Fonts (Traditional Chinese paired with Kiln typefaces) */
+      --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Kiln rules & tracking */
+      --rule-sumi-left: 2px solid var(--outline);
+      --rule-moss-left: 2px solid var(--secondary);
+      --rule-cinnabar-left: 2px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.14em;
+
+      /* 3. Shared semantic, focus, scale, spacing & motion tokens */
+      --positive: #3f5c3a;
+      --warning: #8a5a18;
+      --focus: #1c1b18;
+
+      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.375rem);
+      --headline-size: clamp(1.5rem, 1.2rem + 1.1vw, 2.0625rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.45vw, 1.3125rem);
+      --body-size: clamp(1.0rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1080px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography helpers */
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+      margin: 0;
+    }
+    .code-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      color: var(--secondary);
+    }
+    .display {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.18;
+      letter-spacing: 0;
+      color: var(--on-surface);
+      margin: var(--space-sm) 0 0;
+    }
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.28;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+    }
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .prose {
+      max-width: 65ch;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .prose + .prose {
+      margin-top: var(--space-md);
+    }
+    .prose-muted {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Masthead & Cinnabar Seal Stamp */
+    .masthead {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+    .masthead-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-lg);
+    }
+    .masthead-title-wrap {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--label-size);
+      letter-spacing: 0.14em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      flex-shrink: 0;
+      user-select: none;
+    }
+    .lede {
+      font-size: var(--subhead-size);
+      line-height: 1.65;
+      color: var(--on-surface);
+      max-width: 62ch;
+      margin: 0;
+      padding-left: var(--space-md);
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    /* Washi cards */
+    .card-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .washi-card--moss {
+      border-left: var(--rule-moss-left);
+    }
+    .washi-card--cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+    .washi-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .washi-card .note {
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* Sections */
+    .chapter {
+      display: grid;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      border-bottom: var(--rule-linen);
+    }
+    .chapter:last-of-type {
+      border-bottom: none;
+    }
+    .chapter-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Split layout for text + visual/control contiguity */
+    .split-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .card-wrapper {
+      container-type: inline-size;
+    }
+
+    /* Pull quote */
+    .quote-band {
+      background: var(--surface-container-low);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      padding: var(--space-lg) var(--space-xl);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .quote-text {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.35;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .quote-caption {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    /* Buttons & Interactive Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .kiln-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--rule-sumi);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    .kiln-btn:hover {
+      background: var(--surface-container-high);
+    }
+    .kiln-btn[aria-pressed="true"],
+    .kiln-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .kiln-btn--primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .kiln-btn--primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .kiln-btn--danger {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background: var(--background);
+    }
+    .kiln-btn--danger:hover {
+      background: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .kiln-btn--sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+    }
+
+    /* Interactive Figure Frame */
+    .figure-frame {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .figure-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+    .viz-box {
+      width: 100%;
+      min-height: 230px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .viz-box svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Range slider & Form controls */
+    .control-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface);
+      display: block;
+    }
+    .kiln-input,
+    .kiln-select,
+    .kiln-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .kiln-select {
+      padding-right: var(--space-xl);
+    }
+    .kiln-textarea {
+      min-height: 88px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .kiln-input:focus,
+    .kiln-select:focus,
+    .kiln-textarea:focus {
+      outline: none;
+      border-color: var(--outline);
+      box-shadow: 0 0 0 2px var(--surface-container-high);
+    }
+    .range-wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 88px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    input[type="range"].kiln-range {
+      width: 100%;
+      height: 44px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Status badge & Meters */
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border: var(--rule-linen);
+      background: var(--background);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 500;
+    }
+    .status-tag--positive {
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .status-tag--warning {
+      color: var(--warning);
+      border-color: var(--warning);
+    }
+    .status-tag--cinnabar {
+      color: var(--tertiary);
+      border-color: var(--tertiary);
+    }
+
+    .meter-track {
+      height: 12px;
+      width: 100%;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+      display: flex;
+    }
+    .meter-goal {
+      background: var(--data-3);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .meter-exp {
+      background: var(--data-1);
+      height: 100%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Kiln Table */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .kiln-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+    .kiln-table thead th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      padding: var(--space-md) var(--space-md);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      white-space: nowrap;
+    }
+    .kiln-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .kiln-table tbody td:first-child {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      color: var(--on-surface);
+      white-space: nowrap;
+    }
+
+    /* Interactive Question Flipper */
+    .flip-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+    .flip-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .flip-card.is-highlighted {
+      background: var(--surface-container);
+      border-left: var(--rule-moss-left);
+    }
+
+    /* Reflection Log */
+    .reflection-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .reflection-item {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .reflection-item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .empty-state {
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline-variant);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      color: var(--on-surface-variant);
+    }
+    .inline-msg {
+      min-height: 1.4em;
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      margin: 0;
+    }
+    .inline-msg--ok {
+      color: var(--positive);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .colophon {
+      padding-top: var(--space-lg);
+      border-top: var(--rule-sumi);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      line-height: 1.65;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .colophon-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Container query for card wrappers */
+    @container (min-width: 560px) {
+      .adaptive-two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+    @container (max-width: 559px) {
+      .adaptive-two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-md);
+      }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .split-panel,
+      .flip-pair {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .quote-band {
+        padding: var(--space-md);
+      }
+      .range-wrap {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <div class="masthead-title-wrap">
+          <p class="kicker">一個工程師的管理之旅 · 生活感想</p>
+          <h1 class="display">目標是方向盤，體驗才是風景</h1>
+          <p class="subhead-moss">從「目標導向」到「體驗導向」：工程師在效率與回憶之間的雙軌切換機制</p>
+        </div>
+        <div class="seal-stamp" aria-hidden="true">管理札記</div>
+      </div>
+
+      <p class="lede">
+        在高等教育與職場的訓練裡，「目標導向」曾是幫助我們高效率完成難題的利器；但隨著年齡漸長，腦海裡留下的卻滿是中間的過程，而當年看似無比重要的目標，如今早已無足輕重。
+      </p>
+
+      <div class="card-grid-4">
+        <div class="washi-card">
+          <span class="kicker">筆記時間</span>
+          <span class="value">2026 / 11 / 13</span>
+          <span class="note">與 AI 對談後的深度自我梳理</span>
+        </div>
+        <div class="washi-card washi-card--moss">
+          <span class="kicker">作者視角</span>
+          <span class="value">理工博士 × MBA</span>
+          <span class="note">大學兼任助理教授、B2B 創辦人</span>
+        </div>
+        <div class="washi-card washi-card--cinnabar">
+          <span class="kicker">關鍵轉折</span>
+          <span class="value">4,000 小時</span>
+          <span class="note">YouTube 突破廣告分潤門檻後的省思</span>
+        </div>
+        <div class="washi-card">
+          <span class="kicker">實踐解方</span>
+          <span class="value">雙軌切換機制</span>
+          <span class="note">以目標維持紀律，把體驗當作核心</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- CHAPTER 1: 兩種視角的時間過濾 -->
+    <section class="chapter reveal" aria-labelledby="ch1-title">
+      <div class="chapter-head">
+        <span class="code-tag">01 / PERSPECTIVE SHIFT</span>
+        <h2 class="section-title" id="ch1-title">當局者常將手段誤為目的，唯有時間篩出真正的重量</h2>
+      </div>
+
+      <div class="split-panel">
+        <div>
+          <p class="prose">
+            「體驗導向」其實是從「目標導向」所衍生出來的名詞，說白了就是「過程導向」。
+            去爬百岳時，顯而易見是登山的過程比登上三角點那一刻重要；去單車環島時，也無疑是沿途騎行的過程比較重要。
+          </p>
+          <p class="prose">
+            然而人生中有很多事，當我們身在局中時，往往無法分辨究竟是「完成目標」重要，還是「享受過程」重要。就連原本該是體驗導向的旅遊，也有許多人搞成了目標導向——一心只想記錄自己去過多少景點，忽略了體驗過程的初衷，反而本末倒置。
+          </p>
+          <p class="prose">
+            作者回憶自己在高等教育期間，大多數時候都採取目標導向，以提高效率達成目標為主軸；這雖帶點功利主義，確實也直接或間接完成了許多原先以為難以達成的事情。只是當歲月推進，留在記憶裡滋養生命的，卻全是中間走過的點滴。
+          </p>
+        </div>
+
+        <div class="figure-frame">
+          <div class="figure-header">
+            <div>
+              <span class="kicker">互動圖解｜視角切換器</span>
+              <h3 class="card-title" id="perspective-chart-title">身在局中 vs. 年齡漸長回望</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="切換時間視角">
+              <button type="button" class="kiln-btn kiln-btn--sm" id="btn-persp-present" aria-pressed="true" onclick="setPerspective('present')">身在局中（當下）</button>
+              <button type="button" class="kiln-btn kiln-btn--sm" id="btn-persp-later" aria-pressed="false" onclick="setPerspective('later')">年齡漸長（回望）</button>
+            </div>
+          </div>
+
+          <div class="viz-box" style="min-height: 240px;">
+            <svg id="perspective-svg" viewBox="0 0 520 240" role="img" aria-labelledby="perspective-chart-title">
+              <line x1="48" y1="32" x2="496" y2="32" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="48" y1="84" x2="496" y2="84" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="48" y1="136" x2="496" y2="136" stroke="var(--outline-variant)" stroke-width="1" />
+              <line x1="48" y1="188" x2="496" y2="188" stroke="var(--outline)" stroke-width="1" />
+
+              <!-- Y-axis ticks -->
+              <text x="40" y="36" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">高</text>
+              <text x="40" y="114" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">中</text>
+              <text x="40" y="191" text-anchor="end" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">低</text>
+
+              <!-- Bars for Goal vs Experience perceived weight -->
+              <rect id="bar-goal" x="112" y="54" width="110" height="134" fill="var(--data-2)" rx="2" />
+              <text id="bar-goal-label" x="167" y="44" text-anchor="middle" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--data-2)">主導注意力</text>
+
+              <rect id="bar-exp" x="298" y="138" width="110" height="50" fill="var(--data-1)" rx="2" />
+              <text id="bar-exp-label" x="353" y="128" text-anchor="middle" font-family="var(--font-headline)" font-size="14" font-weight="600" fill="var(--data-1)">容易被忽略</text>
+
+              <!-- X-axis labels -->
+              <text x="167" y="212" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">目標結果（三角點／門檻）</text>
+              <text x="353" y="212" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">過程體驗（沿途點滴）</text>
+              <text id="persp-footnote" x="272" y="232" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">示意圖：呈現當下感知與回望記憶的比重變化</text>
+            </svg>
+          </div>
+
+          <div class="washi-card washi-card--moss" id="perspective-callout">
+            <span class="kicker" id="persp-kicker">當下狀態｜功利效率模式</span>
+            <p class="prose" id="persp-desc">
+              身在局中時，「目標」容易佔據全部視野。我們擅長拆解任務、計算效率，甚至在旅遊時也急著收集景點數量，容易忽略眼前正在發生的體驗。
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <blockquote class="quote-band">
+        <p class="quote-text">「目標是方向盤，體驗才是風景。」</p>
+        <p class="quote-caption">人生中的重大目標，就跟爬山或單車環島一樣，只是幫我們創造一個「進入體驗的場域」；一旦進入了場域，真正滋養我們的，卻是過程中的點點滴滴。</p>
+      </blockquote>
+    </section>
+
+    <!-- CHAPTER 2: 五大場域對照透視台 -->
+    <section class="chapter reveal" aria-labelledby="ch2-title">
+      <div class="chapter-head">
+        <span class="code-tag">02 / ARENA COMPARISON</span>
+        <h2 class="section-title" id="ch2-title">拆解五個場域：目標如何打開體驗，又如何令人本末倒置？</h2>
+        <p class="prose-muted">點擊下方原文提及的五個生命場域，觀察「方向盤（設定目標）」、「失衡陷阱（純目標導向）」與「滋養核心（體驗導向）」之間的對照。</p>
+      </div>
+
+      <div class="btn-row" role="group" aria-label="選擇對照場域">
+        <button type="button" class="kiln-btn" data-arena="mountain" aria-pressed="true" onclick="selectArena('mountain')">爬百岳</button>
+        <button type="button" class="kiln-btn" data-arena="cycling" aria-pressed="false" onclick="selectArena('cycling')">單車環島</button>
+        <button type="button" class="kiln-btn" data-arena="travel" aria-pressed="false" onclick="selectArena('travel')">日常旅遊</button>
+        <button type="button" class="kiln-btn" data-arena="youtube" aria-pressed="false" onclick="selectArena('youtube')">YouTube 頻道</button>
+        <button type="button" class="kiln-btn" data-arena="career" aria-pressed="false" onclick="selectArena('career')">學業／工作與投資</button>
+      </div>
+
+      <div class="card-grid-3" id="arena-cards">
+        <div class="washi-card">
+          <span class="kicker">方向盤｜創造場域的目標</span>
+          <h3 class="card-title" id="arena-wheel-title">設定登上百岳三角點</h3>
+          <p class="prose" id="arena-wheel-desc">如果沒有設定「爬到三角點」這個明確目標，旅程便缺少啟動與前進的方向。目標在此扮演把人帶入山林的入口。</p>
+        </div>
+        <div class="washi-card washi-card--cinnabar">
+          <span class="kicker">失衡陷阱｜本末倒置的盲點</span>
+          <h3 class="card-title" id="arena-trap-title">把登頂瞬間當成唯一意義</h3>
+          <p class="prose" id="arena-trap-desc">若只執著於攻頂拍照與完成名單，上山過程就會變成單調的苦差事，忽略了登山途中的節奏與體會。</p>
+        </div>
+        <div class="washi-card washi-card--moss">
+          <span class="kicker">真正風景｜滋養生命的核心</span>
+          <h3 class="card-title" id="arena-scenery-title">與朋友同行的登山過程</h3>
+          <p class="prose" id="arena-scenery-desc">顯而易見，登山的過程才是重點。一路上的互動、體能考驗與環境變化，才是多年後仍留在記憶裡的滋養。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3: 達標後的十字路口 -->
+    <section class="chapter reveal" aria-labelledby="ch3-title">
+      <div class="chapter-head">
+        <span class="code-tag">03 / THE CROSSROADS</span>
+        <h2 class="section-title" id="ch3-title">突破 4,000 小時門檻之後：達標後的下一哩路怎麼走？</h2>
+      </div>
+
+      <div class="split-panel">
+        <div>
+          <p class="prose">
+            作者以 2026 年設立的 YouTube 頻道為例：初期的目標很明確，就是越過廣告分潤的門檻（觀看時間突破 4,000 小時）。在這個階段，「目標導向」無疑是他一路走來最擅長的模式——<strong>把大目標拆解成小任務，拚執行力，再搭配查核點</strong>。
+          </p>
+          <p class="prose">
+            然而，真正考驗人的問題出在達標之後：「那麼，達成目標後呢？」是要立刻設定更遠大、更困難的目標（例如廣告獲利數字），還是轉而享受每次探索主題、尋找相關素材的創作過程呢？
+          </p>
+          <p class="prose">
+            這其實跟人生的大哉問如出一轍：當我們透過工作或投資賺到了錢，是要繼續追求更多的錢，還是轉而去享受工作與投資本身的過程？「目標導向」帶來極高效率，但就整個人生來看，或許「體驗導向」更有回憶的價值。
+          </p>
+        </div>
+
+        <div class="figure-frame">
+          <div class="figure-header">
+            <div>
+              <span class="kicker">流程推演｜點擊分岔路線比較</span>
+              <h3 class="card-title">工程師的達標迴路與分岔選擇</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="選擇達標後路徑">
+              <button type="button" class="kiln-btn kiln-btn--sm" id="btn-path-a" aria-pressed="false" onclick="selectCrossroad('a')">路徑 A：單軌追逐更高目標</button>
+              <button type="button" class="kiln-btn kiln-btn--sm" id="btn-path-b" aria-pressed="true" onclick="selectCrossroad('b')">路徑 B：啟動雙軌切換機制</button>
+            </div>
+          </div>
+
+          <div class="viz-box" style="min-height: 220px;">
+            <svg viewBox="0 0 540 220" role="img" aria-label="從目標拆解到雙軌分岔的流程圖">
+              <!-- Phase 1 box -->
+              <rect x="12" y="76" width="110" height="68" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="67" y="103" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">肌肉記憶</text>
+              <text x="67" y="123" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">拆解小任務</text>
+
+              <line x1="122" y1="110" x2="146" y2="110" stroke="var(--outline)" stroke-width="1.5" />
+              <polygon points="146,106 154,110 146,114" fill="var(--outline)" />
+
+              <!-- Phase 2 box -->
+              <rect x="154" y="76" width="122" height="68" rx="2" fill="var(--background)" stroke="var(--outline)" stroke-width="1.5" />
+              <text x="215" y="103" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--tertiary)">階段里程碑</text>
+              <text x="215" y="123" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">越過 4,000 小時</text>
+
+              <!-- Fork paths -->
+              <path id="svg-fork-a" d="M 276 110 C 312 110, 312 50, 348 50" fill="none" stroke="var(--data-context)" stroke-width="2" />
+              <path id="svg-fork-b" d="M 276 110 C 312 110, 312 170, 348 170" fill="none" stroke="var(--data-1)" stroke-width="2.5" />
+
+              <!-- Path A node -->
+              <rect id="node-a" x="348" y="18" width="180" height="64" rx="2" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1.5" />
+              <text x="438" y="42" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">路徑 A｜慣性延續</text>
+              <text x="438" y="64" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">追逐更高獲利／爆紅</text>
+
+              <!-- Path B node -->
+              <rect id="node-b" x="348" y="138" width="180" height="64" rx="2" fill="var(--surface-container)" stroke="var(--secondary)" stroke-width="2" />
+              <text x="438" y="162" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--secondary)">路徑 B｜機制校準</text>
+              <text x="438" y="184" text-anchor="middle" font-family="var(--font-body)" font-size="13" font-weight="600" fill="var(--on-surface)">目標守底線 × 體驗為核心</text>
+            </svg>
+          </div>
+
+          <div class="washi-card washi-card--moss" id="crossroad-detail">
+            <span class="kicker" id="cross-kicker">路徑 B｜雙軌切換的價值</span>
+            <p class="prose" id="cross-desc">
+              不廢棄多年練就的目標執行力，而是將指標轉化為「防停擺底線」，把主要的心力釋放出來，享受探索題材與知識結構的樂趣——既有紀律，又有回憶的厚度。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4: 雙軌切換機制調校器 -->
+    <section class="chapter reveal" aria-labelledby="ch4-title">
+      <div class="chapter-head">
+        <span class="code-tag">04 / DUAL-TRACK CALIBRATOR</span>
+        <h2 class="section-title" id="ch4-title">雙軌切換機制實驗室：保留紀律肌肉記憶，重新調配人生比重</h2>
+        <p class="prose">
+          到了這個階段，作者認為不需要刻意捨棄「目標導向」的肌肉記憶，而是要主動調整兩者的比重：用「目標」作為底線與動力維持紀律，同時把「體驗」當作執行的核心。你可以試著撥動下方的比重滑桿，觀察不同領域在三種運作模式下的心理張力與注意力轉移。
+        </p>
+      </div>
+
+      <div class="split-panel">
+        <!-- Left column: Controls -->
+        <div class="figure-frame">
+          <div class="figure-header">
+            <div>
+              <span class="kicker">參數調校</span>
+              <h3 class="card-title">設定「方向盤」與「風景」比重</h3>
+            </div>
+            <span class="status-tag status-tag--positive" id="calib-status-badge">雙軌穩健平衡</span>
+          </div>
+
+          <div class="control-group">
+            <span class="field-label">快速情境預設</span>
+            <div class="btn-row">
+              <button type="button" class="kiln-btn kiln-btn--sm" id="preset-sprint" aria-pressed="false" onclick="applyPreset(20, 'sprint')">純目標衝刺 (80:20)</button>
+              <button type="button" class="kiln-btn kiln-btn--sm" id="preset-dual" aria-pressed="true" onclick="applyPreset(70, 'dual')">雙軌切換平衡 (30:70)</button>
+              <button type="button" class="kiln-btn kiln-btn--sm" id="preset-drift" aria-pressed="false" onclick="applyPreset(95, 'drift')">無底線隨性 (5:95)</button>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="field-label" for="slider-exp">體驗導向核心比重（%）— 剩餘比重為目標紀律底線</label>
+            <div class="range-wrap">
+              <input type="range" id="slider-exp" class="kiln-range" min="0" max="100" step="5" value="70" oninput="syncExpFromSlider(this.value)">
+              <input type="number" id="input-exp" class="kiln-input" min="0" max="100" step="5" value="70" aria-label="體驗導向比重百分比" oninput="syncExpFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="field-label" for="select-domain">套用生活領域</label>
+            <select id="select-domain" class="kiln-select" onchange="changeDomain(this.value)">
+              <option value="youtube">YouTube 頻道創作</option>
+              <option value="work">工作與職涯發展</option>
+              <option value="invest">投資理財過程</option>
+              <option value="travel">旅遊探索體驗</option>
+              <option value="family">家庭關係經營</option>
+              <option value="growth">自我成長與進修</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <div style="display:flex; justify-content:space-between; font-size: var(--label-size);">
+              <span>目標紀律（方向盤）：<strong id="readout-goal">30%</strong></span>
+              <span>體驗核心（風景）：<strong id="readout-exp">70%</strong></span>
+            </div>
+            <div class="meter-track" aria-hidden="true">
+              <div class="meter-goal" id="meter-goal-bar" style="width: 30%;"></div>
+              <div class="meter-exp" id="meter-exp-bar" style="width: 70%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right column: Live Diagnostic & Conceptual Chart -->
+        <div class="card-wrapper">
+          <div class="figure-frame">
+            <div class="figure-header">
+              <div>
+                <span class="kicker" id="calib-domain-kicker">套用領域｜YouTube 頻道創作</span>
+                <h3 class="card-title" id="calib-mode-title">雙軌切換區間：穩定的更新紀律 × 享受探索樂趣</h3>
+              </div>
+            </div>
+
+            <div class="viz-box" style="min-height: 170px;">
+              <svg viewBox="0 0 500 170" role="img" aria-label="雙軌平衡概念示意圖">
+                <line x1="20" y1="145" x2="480" y2="145" stroke="var(--outline)" stroke-width="1" />
+                <line x1="20" y1="95" x2="480" y2="95" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+                <line x1="20" y1="45" x2="480" y2="45" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
+
+                <!-- Two curves representing Discipline Stability & Memory Nourishment -->
+                <path id="curve-discipline" d="M 30 60 Q 160 58 260 64 T 470 70" fill="none" stroke="var(--data-3)" stroke-width="2" />
+                <path id="curve-joy" d="M 30 110 Q 160 80 260 58 T 470 36" fill="none" stroke="var(--data-1)" stroke-width="2.5" />
+
+                <text x="30" y="24" font-family="var(--font-label)" font-size="11" fill="var(--data-3)">— 執行持續度（方向盤底線）</text>
+                <text x="230" y="24" font-family="var(--font-label)" font-size="11" fill="var(--data-1)">— 過程滋養與回憶價值（風景）</text>
+                <text x="250" y="164" text-anchor="middle" font-family="var(--font-label)" font-size="11" fill="var(--on-surface-variant)">概念性走勢示意：隨時間累積的續航力與體驗滿足感</text>
+              </svg>
+            </div>
+
+            <div class="adaptive-two">
+              <div class="washi-card">
+                <span class="kicker">方向盤指標（底線與動力）</span>
+                <p class="prose" id="calib-goal-role">設定合理的更新頻率作為底線，確保頻道不會因為太隨性而停擺。</p>
+              </div>
+              <div class="washi-card washi-card--moss">
+                <span class="kicker">當下注意力（核心自問）</span>
+                <p class="prose" id="calib-exp-role">「我在做這支片的過程中學到了什麼新東西？這個題材我自己覺得好玩嗎？」</p>
+              </div>
+            </div>
+
+            <div class="washi-card washi-card--cinnabar">
+              <span class="kicker">風險與狀態診斷</span>
+              <p class="prose" id="calib-diagnosis">目標紀律守住節奏，體驗核心帶來內在驅動。這是最能長期走下去、也最有回憶價值的狀態。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Attention Question Flipper -->
+      <div class="figure-frame">
+        <div class="figure-header">
+          <div>
+            <span class="kicker">心智練習｜執行當下的注意力轉移</span>
+            <h3 class="card-title">把注意力從「結果焦慮」切換到「過程好奇」</h3>
+          </div>
+          <button type="button" class="kiln-btn kiln-btn--primary kiln-btn--sm" id="btn-flip-question" onclick="toggleQuestionShift()">切換至體驗核心提問</button>
+        </div>
+        <div class="flip-pair">
+          <div class="flip-card" id="flip-goal-box">
+            <span class="kicker">純目標導向時的自我提問</span>
+            <p class="prose" id="flip-goal-text">「這支片會不會爆流量？這個月廣告分潤能成長多少？」</p>
+          </div>
+          <div class="flip-card is-highlighted" id="flip-exp-box">
+            <span class="kicker">雙軌機制下的體驗核心提問</span>
+            <p class="prose" id="flip-exp-text">「我在做這支片的過程中學到了什麼新東西？這個題材我自己覺得好玩嗎？」</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5: 一體適用的領域矩陣與個人反思札記 -->
+    <section class="chapter reveal" aria-labelledby="ch5-title">
+      <div class="chapter-head">
+        <span class="code-tag">05 / EVERYDAY PRACTICE</span>
+        <h2 class="section-title" id="ch5-title">一體適用的生活地圖：寫下屬於你的方向盤與風景</h2>
+        <p class="prose">
+          作者指出，把這套「雙軌切換機制」套用在工作、旅遊、自我成長與家庭關係經營上，其實都是一體適用的——關鍵在於能否為自己調整出一套適合的模式。
+        </p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="kiln-table">
+          <thead>
+            <tr>
+              <th scope="col">生活領域</th>
+              <th scope="col">方向盤（維持紀律的目標底線）</th>
+              <th scope="col">本末倒置的訊號</th>
+              <th scope="col">風景（作為核心的過程體驗）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>頻道創作</td>
+              <td>穩定的更新頻率、階段性里程碑（如 4,000 小時門檻）</td>
+              <td>滿腦子只計算這支片會不會爆流量</td>
+              <td>探索主題、尋找素材、製作過程學到新東西的樂趣</td>
+            </tr>
+            <tr>
+              <td>工作與投資</td>
+              <td>合理的獲利數字、專案查核點與專業產出底線</td>
+              <td>賺到錢後仍無止境只追逐更多錢，忽略過程</td>
+              <td>享受解決問題、研究系統與資產累積的探索歷程</td>
+            </tr>
+            <tr>
+              <td>國內外旅遊</td>
+              <td>行程起訖與想造訪的地標（打開場域的路線）</td>
+              <td>一心只想記錄去了多少景點，急著趕場打卡</td>
+              <td>放慢腳步感受當地氣息，與同行者的真實互動</td>
+            </tr>
+            <tr>
+              <td>自我成長</td>
+              <td>讀書進度、MBA 進修或筆記輸出的節奏指標</td>
+              <td>僅以證書或績效作為功利性追求，學完即忘</td>
+              <td>逐步摸索並搭建屬於自己知識結構的好奇心</td>
+            </tr>
+            <tr>
+              <td>家庭關係</td>
+              <td>保留固定的相處時間與共同活動計畫</td>
+              <td>把家庭相處當成「待辦任務」草草完成</td>
+              <td>日常相處當下的專注陪伴與共同創造的回憶</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Persistent Reflection Pad -->
+      <div class="split-panel">
+        <form class="figure-frame" id="reflection-form" onsubmit="saveReflection(event)">
+          <div class="figure-header">
+            <div>
+              <span class="kicker">雙軌實踐紀錄</span>
+              <h3 class="card-title">校準你眼前的一件事</h3>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="field-label" for="note-topic">事件或領域名稱（例如：週末單車騎行、閱讀筆記計畫）</label>
+            <input type="text" id="note-topic" class="kiln-input" maxlength="60" placeholder="輸入你想校準的事情">
+          </div>
+
+          <div class="control-group">
+            <label class="field-label" for="note-wheel">我的方向盤（維持紀律的合理底線指標）</label>
+            <input type="text" id="note-wheel" class="kiln-input" maxlength="100" placeholder="例如：每兩週完成一篇深度整理">
+          </div>
+
+          <div class="control-group">
+            <label class="field-label" for="note-scenery">我想看的風景（過程中想享受與探索的事）</label>
+            <textarea id="note-scenery" class="kiln-textarea" maxlength="240" placeholder="例如：不在意流量高低，專注把感興趣的概念梳理清楚"></textarea>
+          </div>
+
+          <p class="inline-msg" id="form-feedback" aria-live="polite"></p>
+
+          <div class="btn-row">
+            <button type="submit" class="kiln-btn kiln-btn--primary">加入我的雙軌筆記</button>
+            <button type="button" class="kiln-btn kiln-btn--danger" id="btn-reset-all" onclick="handleResetAll(this)">重設全部設定</button>
+          </div>
+        </form>
+
+        <div class="figure-frame">
+          <div class="figure-header">
+            <div>
+              <span class="kicker">已保存的校準筆記</span>
+              <h3 class="card-title">個人方向盤與風景清單</h3>
+            </div>
+            <span class="code-tag" id="notes-count-label">0 筆紀錄</span>
+          </div>
+
+          <div id="reflection-container" class="reflection-list">
+            <div class="empty-state">
+              目前尚未建立個人校準筆記。在左側填入你正在進行的目標與想品味的過程體驗，這裡會自動保存你的雙軌設定。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <div class="colophon-top">
+        <span>資料來源：部落格《一個工程師的管理之旅》文章〈目標導向 vs. 體驗導向〉（2026年11月13日，作者：理工宅的管理之旅），並參考作者關於 YouTube 頻道「觀看時間」突破 4,000 小時及管理進修脈絡之記述。</span>
+        <a href="https://hits.sh/otakuyeh.github.io/blog/goal-vs-experience-journey.html/" target="_blank" rel="noopener noreferrer" aria-label="查看瀏覽計數統計">
+          <img src="https://hits.sh/otakuyeh.github.io/blog/goal-vs-experience-journey.html.svg" alt="Hits" style="display: block; height: 20px;">
+        </a>
+      </div>
+      <span>互動設計說明：本頁採用 Kiln 和紙與墨韻版式製作；雙軌比重調校圖與時間視角圖為依原文概念繪製之視覺化模型，僅用於輔助思維對照。</span>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const ARENA_DATA = {
+      mountain: {
+        wheelTitle: `設定登上百岳三角點`,
+        wheelDesc: `如果沒有設定「爬到三角點」這個明確目標，旅程便缺少啟動與前進的方向。目標在此扮演把人帶入山林的入口。`,
+        trapTitle: `把登頂瞬間當成唯一意義`,
+        trapDesc: `若只執著於攻頂拍照與完成名單，上山過程就會變成單調的苦差事，忽略了登山途中的節奏與體會。`,
+        sceneryTitle: `與朋友同行的登山過程`,
+        sceneryDesc: `顯而易見，登山的過程才是重點。一路上的互動、體能考驗與環境變化，才是多年後仍留在記憶裡的滋養。`
+      },
+      cycling: {
+        wheelTitle: `規劃單車環島的完騎目標`,
+        wheelDesc: `環島的路線與完騎目標幫我們創造了一個具體的「進入體驗的場域」，讓啟程成為可能。`,
+        trapTitle: `只追求最快天數與里程數`,
+        trapDesc: `一味趕路計算公里數與平均時速，容易讓原本充滿生命力的騎行變成枯燥的達標作業。`,
+        sceneryTitle: `沿途踩踏與風土人情`,
+        sceneryDesc: `這些活動一看就知道是體驗導向而非目標導向，真正讓人難忘的永遠是途經的每一段路與汗水。`
+      },
+      travel: {
+        wheelTitle: `規劃旅程與目的地清單`,
+        wheelDesc: `旅行目的地如同方向盤，提供出發探索不同文化與生活的動機與座標。`,
+        trapTitle: `只顧著記錄去了多少景點`,
+        trapDesc: `即便是旅遊，也有很多人搞成了目標導向，一心只想打卡集點，忽略了體驗過程的初衷，本末倒置。`,
+        sceneryTitle: `身處當下的感受與呼吸`,
+        sceneryDesc: `放下「收集景點」的功利心，才能真正走進當地生活，帶回有溫度的旅遊記憶。`
+      },
+      youtube: {
+        wheelTitle: `突破 4,000 小時觀看門檻`,
+        wheelDesc: `透過把大目標拆解成小任務、拚執行力搭配查核點，目標導向幫助頻道順利越過廣告分潤門檻。`,
+        trapTitle: `達標後陷入流量與獲利焦慮`,
+        trapDesc: `達成門檻後若只追逐下一支片會不會爆流量、廣告能賺多少，創作容易變得疲憊且失去初衷。`,
+        sceneryTitle: `探索主題與整理素材的樂趣`,
+        sceneryDesc: `把注意力轉向「做這支片時學到了什麼新東西」與「這個題材自己覺得好玩嗎」，讓創作回歸好奇心。`
+      },
+      career: {
+        wheelTitle: `完成學業、專案與獲利指標`,
+        wheelDesc: `高等教育與職場訓練出的高效率目標導向，幫助我們完成許多原先認定難以完成的事，並在工作投資中累積成果。`,
+        trapTitle: `賺到錢後仍只追逐更多的錢`,
+        trapDesc: `當目標一個接一個無限放大，人容易一直處在緊繃的功利追逐中，多年後卻發現當年目標早已無足輕重。`,
+        sceneryTitle: `享受投入與累積知識的過程`,
+        sceneryDesc: `以合理指標守住紀律底線，同時享受研究投資、建立管理知識結構與工作的當下歷程。`
+      }
+    };
+
+    const DOMAIN_CALIB_DATA = {
+      youtube: {
+        label: `YouTube 頻道創作`,
+        goalRole: `維持穩定的更新頻率或長遠指標，作為底線與動力，確保頻道不會因為太隨性而停擺。`,
+        expRole: `在製作當下刻意問自己：「做這支片的過程中學到了什麼新東西？這個題材我自己覺得好玩嗎？」`,
+        goalQuestion: `「這支片會不會爆流量？這個月廣告分潤能成長多少？」`,
+        expQuestion: `「我在做這支片的過程中學到了什麼新東西？這個題材我自己覺得好玩嗎？」`
+      },
+      work: {
+        label: `工作與職涯發展`,
+        goalRole: `拆解季度任務並設定查核點，發揮工程師的執行力肌肉記憶，確保工作產出品質與底線。`,
+        expRole: `在解題與管理協作的當下，好奇自己能否摸索出新的知識結構與更深刻的理解。`,
+        goalQuestion: `「這個季度的 KPI 能不能達標？何時才能升遷或拿到更高報酬？」`,
+        expQuestion: `「這次跨領域的管理挑戰，讓我對工程與管理差異有了什麼新體悟？」`
+      },
+      invest: {
+        label: `投資理財過程`,
+        goalRole: `設定合理的長期資產配置與紀律原則，避免因情緒波動而偏離軌道。`,
+        expRole: `賺到錢之後不盲目只追更多錢，而是轉而享受研究產業脈動與閱讀財報的思考過程。`,
+        goalQuestion: `「這筆投資明天會不會立刻大漲？今年報酬率能否再翻倍？」`,
+        expQuestion: `「我在研究這間公司與總體經濟的過程中，看懂了哪個過去忽略的機制？」`
+      },
+      travel: {
+        label: `旅遊探索體驗`,
+        goalRole: `訂定大致的行程起訖與想拜訪的代表性地點，作為開啟體驗場域的方向盤。`,
+        expRole: `刻意減少追趕景點數量的念頭，把注意力留在街道氛圍、飲食與旅途中的偶遇。`,
+        goalQuestion: `「今天有沒有照表跑完五個必去景點並拍照打卡？」`,
+        expQuestion: `「這個地方的空氣、風景與故事，帶給我什麼從未有過的感受？」`
+      },
+      family: {
+        label: `家庭關係經營`,
+        goalRole: `維持固定的家庭相處時段或共同活動安排，不因工作忙碌而讓關係停擺。`,
+        expRole: `在相處的當下放下手機與待辦清單，真正感受彼此的對話與陪伴的溫度。`,
+        goalQuestion: `「這個週末有沒有把答應家人的行程趕快完成？」`,
+        expQuestion: `「在今天相處的時刻裡，我們一起留下了什麼值得回味的片刻？」`
+      },
+      growth: {
+        label: `自我成長與進修`,
+        goalRole: `維持閱讀與輸出筆記的穩定節奏，像寫部落格記錄 MBA 感悟般保持連續性。`,
+        expRole: `享受閱讀書籍、與 AI 對話碰撞出新觀點，逐步拼湊出屬於自己的思考版圖。`,
+        goalQuestion: `「我今年有沒有讀完五十本書？有沒有拿到預定的學分？」`,
+        expQuestion: `「今天的閱讀或對話，如何打破了我原本看待世界的框架？」`
+      }
+    };
+
+    let appState = {
+      perspective: `present`,
+      arena: `mountain`,
+      crossroad: `b`,
+      expRatio: 70,
+      domain: `youtube`,
+      questionFocus: `exp`,
+      reflections: []
+    };
+
+    function setPerspective(mode) {
+      appState.perspective = mode;
+      const btnPresent = document.getElementById('btn-persp-present');
+      const btnLater = document.getElementById('btn-persp-later');
+      const barGoal = document.getElementById('bar-goal');
+      const barExp = document.getElementById('bar-exp');
+      const goalLabel = document.getElementById('bar-goal-label');
+      const expLabel = document.getElementById('bar-exp-label');
+      const kicker = document.getElementById('persp-kicker');
+      const desc = document.getElementById('persp-desc');
+
+      if (btnPresent) btnPresent.setAttribute('aria-pressed', mode === 'present' ? 'true' : 'false');
+      if (btnLater) btnLater.setAttribute('aria-pressed', mode === 'later' ? 'true' : 'false');
+
+      if (mode === 'present') {
+        if (barGoal) { barGoal.setAttribute('y', '54'); barGoal.setAttribute('height', '134'); }
+        if (goalLabel) { goalLabel.setAttribute('y', '44'); goalLabel.textContent = `主導注意力`; }
+        if (barExp) { barExp.setAttribute('y', '138'); barExp.setAttribute('height', '50'); }
+        if (expLabel) { expLabel.setAttribute('y', '128'); expLabel.textContent = `容易被忽略`; }
+        if (kicker) kicker.textContent = `當下狀態｜身在局中的視角`;
+        if (desc) desc.textContent = `身在局中時，「目標」容易佔據全部視野。我們擅長拆解任務、計算效率，甚至在旅遊時也急著收集景點數量，容易忽略眼前正在發生的體驗。`;
+      } else {
+        if (barGoal) { barGoal.setAttribute('y', '162'); barGoal.setAttribute('height', '26'); }
+        if (goalLabel) { goalLabel.setAttribute('y', '152'); goalLabel.textContent = `如今無足輕重`; }
+        if (barExp) { barExp.setAttribute('y', '44'); barExp.setAttribute('height', '144'); }
+        if (expLabel) { expLabel.setAttribute('y', '34'); expLabel.textContent = `滿是過程回憶`; }
+        if (kicker) kicker.textContent = `歲月過濾｜年齡漸長後的回望`;
+        if (desc) desc.textContent = `隨著年齡漸長，回憶中卻滿是中間的過程，而當年看似無比重要的目標，如今早就無足輕重了。這正是體驗導向更具生命厚度的原因。`;
+      }
+      persistState();
+    }
+
+    function selectArena(arenaKey) {
+      if (!ARENA_DATA[arenaKey]) return;
+      appState.arena = arenaKey;
+      const data = ARENA_DATA[arenaKey];
+
+      const buttons = document.querySelectorAll('[data-arena]');
+      buttons.forEach(function (btn) {
+        btn.setAttribute('aria-pressed', btn.getAttribute('data-arena') === arenaKey ? 'true' : 'false');
+      });
+
+      const wt = document.getElementById('arena-wheel-title');
+      const wd = document.getElementById('arena-wheel-desc');
+      const tt = document.getElementById('arena-trap-title');
+      const td = document.getElementById('arena-trap-desc');
+      const st = document.getElementById('arena-scenery-title');
+      const sd = document.getElementById('arena-scenery-desc');
+
+      if (wt) wt.textContent = data.wheelTitle;
+      if (wd) wd.textContent = data.wheelDesc;
+      if (tt) tt.textContent = data.trapTitle;
+      if (td) td.textContent = data.trapDesc;
+      if (st) st.textContent = data.sceneryTitle;
+      if (sd) sd.textContent = data.sceneryDesc;
+
+      persistState();
+    }
+
+    function selectCrossroad(branch) {
+      appState.crossroad = branch;
+      const btnA = document.getElementById('btn-path-a');
+      const btnB = document.getElementById('btn-path-b');
+      const forkA = document.getElementById('svg-fork-a');
+      const forkB = document.getElementById('svg-fork-b');
+      const nodeA = document.getElementById('node-a');
+      const nodeB = document.getElementById('node-b');
+      const kicker = document.getElementById('cross-kicker');
+      const desc = document.getElementById('cross-desc');
+
+      if (btnA) btnA.setAttribute('aria-pressed', branch === 'a' ? 'true' : 'false');
+      if (btnB) btnB.setAttribute('aria-pressed', branch === 'b' ? 'true' : 'false');
+
+      if (branch === 'a') {
+        if (forkA) { forkA.setAttribute('stroke', 'var(--data-2)'); forkA.setAttribute('stroke-width', '2.5'); }
+        if (forkB) { forkB.setAttribute('stroke', 'var(--data-context)'); forkB.setAttribute('stroke-width', '1.5'); }
+        if (nodeA) { nodeA.setAttribute('fill', 'var(--surface-container)'); nodeA.setAttribute('stroke', 'var(--tertiary)'); nodeA.setAttribute('stroke-width', '2'); }
+        if (nodeB) { nodeB.setAttribute('fill', 'var(--background)'); nodeB.setAttribute('stroke', 'var(--outline-variant)'); nodeB.setAttribute('stroke-width', '1.5'); }
+        if (kicker) kicker.textContent = `路徑 A｜高效率卻易疲乏的無限循環`;
+        if (desc) desc.textContent = `越過 4,000 小時後若只繼續追求更高的廣告獲利或流量數字，就如同賺到錢後仍只追逐更多的錢——效率雖高，卻可能錯失創作與人生原本的樂趣。`;
+      } else {
+        if (forkA) { forkA.setAttribute('stroke', 'var(--data-context)'); forkA.setAttribute('stroke-width', '1.5'); }
+        if (forkB) { forkB.setAttribute('stroke', 'var(--data-1)'); forkB.setAttribute('stroke-width', '2.5'); }
+        if (nodeA) { nodeA.setAttribute('fill', 'var(--background)'); nodeA.setAttribute('stroke', 'var(--outline-variant)'); nodeA.setAttribute('stroke-width', '1.5'); }
+        if (nodeB) { nodeB.setAttribute('fill', 'var(--surface-container)'); nodeB.setAttribute('stroke', 'var(--secondary)'); nodeB.setAttribute('stroke-width', '2'); }
+        if (kicker) kicker.textContent = `路徑 B｜雙軌切換的價值`;
+        if (desc) desc.textContent = `不廢棄多年練就的目標執行力，而是將指標轉化為「防停擺底線」，把主要的心力釋放出來，享受探索題材與知識結構的樂趣——既有紀律，又有回憶的厚度。`;
+      }
+      persistState();
+    }
+
+    function syncExpFromSlider(val) {
+      const clamped = clampRatio(val);
+      const numInput = document.getElementById('input-exp');
+      if (numInput) numInput.value = clamped;
+      appState.expRatio = clamped;
+      updateCalibratorView();
+      persistState();
+    }
+
+    function syncExpFromNumber(val) {
+      const clamped = clampRatio(val);
+      const sliderInput = document.getElementById('slider-exp');
+      if (sliderInput) sliderInput.value = clamped;
+      appState.expRatio = clamped;
+      updateCalibratorView();
+      persistState();
+    }
+
+    function clampRatio(val) {
+      const n = Number(val);
+      if (Number.isNaN(n)) return 70;
+      return Math.max(0, Math.min(100, Math.round(n)));
+    }
+
+    function applyPreset(expPct, presetKey) {
+      const clamped = clampRatio(expPct);
+      appState.expRatio = clamped;
+      const sliderInput = document.getElementById('slider-exp');
+      const numInput = document.getElementById('input-exp');
+      if (sliderInput) sliderInput.value = clamped;
+      if (numInput) numInput.value = clamped;
+
+      const pSprint = document.getElementById('preset-sprint');
+      const pDual = document.getElementById('preset-dual');
+      const pDrift = document.getElementById('preset-drift');
+      if (pSprint) pSprint.setAttribute('aria-pressed', presetKey === 'sprint' ? 'true' : 'false');
+      if (pDual) pDual.setAttribute('aria-pressed', presetKey === 'dual' ? 'true' : 'false');
+      if (pDrift) pDrift.setAttribute('aria-pressed', presetKey === 'drift' ? 'true' : 'false');
+
+      updateCalibratorView();
+      persistState();
+    }
+
+    function changeDomain(domainKey) {
+      if (!DOMAIN_CALIB_DATA[domainKey]) return;
+      appState.domain = domainKey;
+      updateCalibratorView();
+      persistState();
+    }
+
+    function updateCalibratorView() {
+      const exp = appState.expRatio;
+      const goal = 100 - exp;
+      const domainData = DOMAIN_CALIB_DATA[appState.domain] || DOMAIN_CALIB_DATA.youtube;
+
+      const readoutGoal = document.getElementById('readout-goal');
+      const readoutExp = document.getElementById('readout-exp');
+      const barGoal = document.getElementById('meter-goal-bar');
+      const barExp = document.getElementById('meter-exp-bar');
+      const badge = document.getElementById('calib-status-badge');
+      const kicker = document.getElementById('calib-domain-kicker');
+      const modeTitle = document.getElementById('calib-mode-title');
+      const goalRole = document.getElementById('calib-goal-role');
+      const expRole = document.getElementById('calib-exp-role');
+      const diag = document.getElementById('calib-diagnosis');
+      const curveDisc = document.getElementById('curve-discipline');
+      const curveJoy = document.getElementById('curve-joy');
+      const flipGoal = document.getElementById('flip-goal-text');
+      const flipExp = document.getElementById('flip-exp-text');
+
+      if (readoutGoal) readoutGoal.textContent = goal + '%';
+      if (readoutExp) readoutExp.textContent = exp + '%';
+      if (barGoal) barGoal.style.width = goal + '%';
+      if (barExp) barExp.style.width = exp + '%';
+      if (kicker) kicker.textContent = `套用領域｜` + domainData.label;
+      if (goalRole) goalRole.textContent = domainData.goalRole;
+      if (expRole) expRole.textContent = domainData.expRole;
+      if (flipGoal) flipGoal.textContent = domainData.goalQuestion;
+      if (flipExp) flipExp.textContent = domainData.expQuestion;
+
+      const pSprint = document.getElementById('preset-sprint');
+      const pDual = document.getElementById('preset-dual');
+      const pDrift = document.getElementById('preset-drift');
+      if (pSprint) pSprint.setAttribute('aria-pressed', exp === 20 ? 'true' : 'false');
+      if (pDual) pDual.setAttribute('aria-pressed', exp === 70 ? 'true' : 'false');
+      if (pDrift) pDrift.setAttribute('aria-pressed', exp === 95 ? 'true' : 'false');
+
+      if (exp < 40) {
+        if (badge) {
+          badge.className = `status-tag status-tag--cinnabar`;
+          badge.textContent = `偏重目標衝刺`;
+        }
+        if (modeTitle) modeTitle.textContent = `單軌效率模式：高度聚焦結果，容易忽略沿途風景`;
+        if (diag) diag.textContent = `目標比重高達 ${goal}%。雖然推進效率極佳、適合短期突破門檻，但長期處於此狀態容易感到緊繃，也較難累積過程中的回憶價值。`;
+        if (curveDisc) curveDisc.setAttribute('d', `M 30 48 Q 160 44 260 52 T 470 58`);
+        if (curveJoy) curveJoy.setAttribute('d', `M 30 120 Q 160 124 260 128 T 470 132`);
+      } else if (exp <= 80) {
+        if (badge) {
+          badge.className = `status-tag status-tag--positive`;
+          badge.textContent = `雙軌穩健平衡`;
+        }
+        if (modeTitle) modeTitle.textContent = `雙軌切換區間：穩定的紀律底線 × 享受探索樂趣`;
+        if (diag) diag.textContent = `保留 ${goal}% 目標紀律作為底線，同時讓 ${exp}% 的體驗好奇心成為主導。既不會因太隨性而停擺，又能充分品味過程中的點滴滋養。`;
+        if (curveDisc) curveDisc.setAttribute('d', `M 30 62 Q 160 60 260 64 T 470 68`);
+        if (curveJoy) curveJoy.setAttribute('d', `M 30 105 Q 160 76 260 54 T 470 36`);
+      } else {
+        if (badge) {
+          badge.className = `status-tag status-tag--warning`;
+          badge.textContent = `底線薄弱易停擺`;
+        }
+        if (modeTitle) modeTitle.textContent = `隨性漂流模式：體驗自由度高，但缺少持續推進的錨點`;
+        if (diag) diag.textContent = `目標紀律僅剩 ${goal}%。雖然當下毫無壓力，但缺乏「方向盤」與合理指標作為底線，長期下來容易因為太隨性而逐漸停擺。`;
+        if (curveDisc) curveDisc.setAttribute('d', `M 30 78 Q 160 102 260 122 T 470 136`);
+        if (curveJoy) curveJoy.setAttribute('d', `M 30 64 Q 160 58 260 74 T 470 98`);
+      }
+    }
+
+    function toggleQuestionShift() {
+      appState.questionFocus = appState.questionFocus === 'exp' ? 'goal' : 'exp';
+      applyQuestionFocusUI();
+      persistState();
+    }
+
+    function applyQuestionFocusUI() {
+      const boxGoal = document.getElementById('flip-goal-box');
+      const boxExp = document.getElementById('flip-exp-box');
+      const btn = document.getElementById('btn-flip-question');
+      const isExp = appState.questionFocus === 'exp';
+
+      if (boxGoal) boxGoal.classList.toggle('is-highlighted', !isExp);
+      if (boxExp) boxExp.classList.toggle('is-highlighted', isExp);
+      if (btn) btn.textContent = isExp ? `對照純目標導向提問` : `切換至體驗核心提問`;
+    }
+
+    function saveReflection(event) {
+      event.preventDefault();
+      const topicEl = document.getElementById('note-topic');
+      const wheelEl = document.getElementById('note-wheel');
+      const sceneryEl = document.getElementById('note-scenery');
+      const feedbackEl = document.getElementById('form-feedback');
+
+      const topic = topicEl ? topicEl.value.trim() : '';
+      const wheel = wheelEl ? wheelEl.value.trim() : '';
+      const scenery = sceneryEl ? sceneryEl.value.trim() : '';
+
+      if (!topic || !wheel || !scenery) {
+        if (feedbackEl) {
+          feedbackEl.className = `inline-msg`;
+          feedbackEl.textContent = `請完整填寫事件名稱、方向盤指標與想品味的風景體驗後再送出。`;
+        }
+        return;
+      }
+
+      const entry = {
+        id: String(Date.now()),
+        topic: topic,
+        wheel: wheel,
+        scenery: scenery,
+        ratioLabel: `${100 - appState.expRatio}% 目標 / ${appState.expRatio}% 體驗`
+      };
+
+      appState.reflections.unshift(entry);
+      if (topicEl) topicEl.value = '';
+      if (wheelEl) wheelEl.value = '';
+      if (sceneryEl) sceneryEl.value = '';
+
+      if (feedbackEl) {
+        feedbackEl.className = `inline-msg inline-msg--ok`;
+        feedbackEl.textContent = `已新增「` + topic + `」的雙軌筆記。`;
+      }
+
+      renderReflections();
+      persistState();
+    }
+
+    function deleteReflection(id) {
+      appState.reflections = appState.reflections.filter(function (item) {
+        return item.id !== id;
+      });
+      renderReflections();
+      persistState();
+    }
+
+    function renderReflections() {
+      const container = document.getElementById('reflection-container');
+      const countLabel = document.getElementById('notes-count-label');
+      if (countLabel) countLabel.textContent = appState.reflections.length + ` 筆紀錄`;
+      if (!container) return;
+
+      if (appState.reflections.length === 0) {
+        container.innerHTML = `<div class="empty-state">目前尚未建立個人校準筆記。在左側填入你正在進行的目標與想品味的過程體驗，這裡會自動保存你的雙軌設定。</div>`;
+        return;
+      }
+
+      container.innerHTML = '';
+      appState.reflections.forEach(function (item) {
+        const card = document.createElement('div');
+        card.className = `reflection-item`;
+
+        const head = document.createElement('div');
+        head.className = `reflection-item-head`;
+
+        const titleWrap = document.createElement('div');
+        const ratioSpan = document.createElement('span');
+        ratioSpan.className = `kicker`;
+        ratioSpan.textContent = item.ratioLabel;
+
+        const titleEl = document.createElement('h4');
+        titleEl.className = `card-title`;
+        titleEl.textContent = item.topic;
+
+        titleWrap.appendChild(ratioSpan);
+        titleWrap.appendChild(titleEl);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = `button`;
+        delBtn.className = `kiln-btn kiln-btn--sm`;
+        delBtn.textContent = `移除`;
+        delBtn.onclick = function () {
+          deleteReflection(item.id);
+        };
+
+        head.appendChild(titleWrap);
+        head.appendChild(delBtn);
+
+        const wheelLine = document.createElement('p');
+        wheelLine.className = `prose`;
+        wheelLine.textContent = `方向盤（底線）：` + item.wheel;
+
+        const sceneryLine = document.createElement('p');
+        sceneryLine.className = `prose`;
+        sceneryLine.textContent = `風景（體驗）：` + item.scenery;
+
+        card.appendChild(head);
+        card.appendChild(wheelLine);
+        card.appendChild(sceneryLine);
+        container.appendChild(card);
+      });
+    }
+
+    function handleResetAll(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = `再次點擊確認重設`;
+        return;
+      }
+      btn.dataset.armed = 'false';
+      btn.textContent = `重設全部設定`;
+
+      appState = {
+        perspective: `present`,
+        arena: `mountain`,
+        crossroad: `b`,
+        expRatio: 70,
+        domain: `youtube`,
+        questionFocus: `exp`,
+        reflections: []
+      };
+
+      const selectEl = document.getElementById('select-domain');
+      if (selectEl) selectEl.value = `youtube`;
+
+      const feedbackEl = document.getElementById('form-feedback');
+      if (feedbackEl) {
+        feedbackEl.className = `inline-msg inline-msg--ok`;
+        feedbackEl.textContent = `已還原為預設雙軌配置並清空筆記。`;
+      }
+
+      restoreUI();
+      persistState();
+    }
+
+    function restoreUI() {
+      setPerspective(appState.perspective);
+      selectArena(appState.arena);
+      selectCrossroad(appState.crossroad);
+
+      const sliderInput = document.getElementById('slider-exp');
+      const numInput = document.getElementById('input-exp');
+      const selectEl = document.getElementById('select-domain');
+      if (sliderInput) sliderInput.value = appState.expRatio;
+      if (numInput) numInput.value = appState.expRatio;
+      if (selectEl && DOMAIN_CALIB_DATA[appState.domain]) selectEl.value = appState.domain;
+
+      updateCalibratorView();
+      applyQuestionFocusUI();
+      renderReflections();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence errors silently in preview environments
+        }
+      }
+    }
+
+    function setupScrollReveal() {
+      const els = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      els.forEach(function (el) { observer.observe(el); });
+    }
+
+    async function initApp() {
+      setupScrollReveal();
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              perspective: saved.perspective === 'later' ? 'later' : 'present',
+              arena: ARENA_DATA[saved.arena] ? saved.arena : 'mountain',
+              crossroad: saved.crossroad === 'a' ? 'a' : 'b',
+              expRatio: typeof saved.expRatio === 'number' ? clampRatio(saved.expRatio) : 70,
+              domain: DOMAIN_CALIB_DATA[saved.domain] ? saved.domain : 'youtube',
+              questionFocus: saved.questionFocus === 'goal' ? 'goal' : 'exp',
+              reflections: Array.isArray(saved.reflections) ? saved.reflections : []
+            };
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      restoreUI();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
