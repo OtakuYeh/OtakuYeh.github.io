@@ -1,69 +1,82 @@
 <!DOCTYPE html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="artifact-type" content="narrative">
-  <meta name="design-style" content="kiln">
-  <title>從零開始的孵化：一個工程師的創業前史與管理覺醒</title>
+  <meta name="design-style" content="figure">
+  <title>經營人生的經濟學：從稀缺資源、成長斜率到系統結構</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@400;500;600;700&family=Schibsted+Grotesk:wght@400;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
   <style>
     :root {
       color-scheme: light;
 
-      /* 1. Kiln Style Tokens */
-      --background: #f4f1ea;
-      --surface-container-low: #ebe6db;
-      --surface-container: #e3ddd0;
-      --surface-container-high: #d9d1c2;
+      /* Page and surfaces (Figure) */
+      --background: #ffffff;
+      --surface-container-low: #f7f7f7;
+      --surface-container: #f2f2f2;
+      --surface-container-high: #ececec;
 
-      --on-surface: #1c1b18;
-      --on-surface-variant: #5e5a51;
+      /* Ink */
+      --on-surface: #121212;
+      --on-surface-variant: #5f5f5f;
 
-      --outline: #1c1b18;
-      --outline-variant: #d2cbbd;
+      /* Rules */
+      --outline: #8a8a8a;
+      --outline-variant: #e3e3e3;
 
-      --primary: #1c1b18;
-      --on-primary: #f4f1ea;
-      --primary-container: #ebe6db;
-      --on-primary-container: #1c1b18;
-      --secondary: #4a5d46;
-      --tertiary: #9e3b2b;
-      --error: #9e2a22;
-      --on-error: #f4f1ea;
+      /* Accents */
+      --primary: #121212;
+      --on-primary: #ffffff;
+      --primary-container: #e8e8e8;
+      --on-primary-container: #121212;
+      --secondary: #1f5fa8;
+      --tertiary: #b43c0b;
+      --error: #b42318;
+      --on-error: #ffffff;
 
-      --data-1: #4a5d46;
-      --data-2: #9e3b2b;
-      --data-3: #1c1b18;
-      --data-4: #8a6f48;
-      --data-context: #c7bfb0;
+      /* Data series, in order of use */
+      --data-1: #e8590c;
+      --data-2: #2f6db5;
+      --data-3: #1b8a6b;
+      --data-4: #8e5bb5;
+      --data-context: #c4c4c4;
 
-      --font-headline: 'Noto Serif TC', serif;
-      --font-body: 'Noto Sans TC', sans-serif;
-      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+      /* Fonts (TC listed first per non-Latin spec) */
+      --font-headline: 'Noto Sans TC', 'Schibsted Grotesk', sans-serif;
+      --font-body: 'Noto Serif TC', 'Newsreader', serif;
+      --font-label: 'Roboto Mono', 'Noto Sans TC', monospace;
 
-      --rounded: 0.125rem;
-      --rounded-lg: 0.125rem;
-      --rounded-full: 0.125rem;
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0;
+      --rounded-full: 0.25rem;
 
-      --rule-sumi-left: 2px solid var(--outline);
-      --rule-sumi: 1px solid var(--outline);
-      --rule-linen: 1px solid var(--outline-variant);
-      --label-tracking: 0.14em;
+      /* Style effects */
+      --ink-rule: 1px solid var(--on-surface);
+      --ink-rule-heavy: 2px solid var(--on-surface);
+      --hairline: 1px solid var(--outline-variant);
+      --grid-dash: 2 3;
+      --story-stroke: 3px;
+      --compare-stroke: 2px;
+      --context-stroke: 1.4px;
+      --bar-height: 6px;
+      --highlight-1: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-1) 18%, var(--background)) 58%);
+      --highlight-2: linear-gradient(transparent 58%, color-mix(in srgb, var(--data-2) 16%, var(--background)) 58%);
 
-      /* 3. Shared Foundation Tokens */
-      --positive: #4a5d46;
-      --warning: #7a5c2e;
-      --focus: #1c1b18;
+      /* Semantic */
+      --positive: #1b8a6b;
+      --warning: #b43c0b;
+      --focus: #121212;
 
       /* Type scale (Narrative) */
-      --display-size: clamp(2.125rem, 1.35rem + 2.8vw, 3.375rem);
-      --headline-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.125rem);
-      --subhead-size: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
-      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+      --display-size: clamp(2.125rem, 1.35rem + 3vw, 3.35rem);
+      --headline-size: clamp(1.5rem, 1.15rem + 1.4vw, 2.15rem);
+      --subhead-size: clamp(1.125rem, 1.02rem + 0.5vw, 1.35rem);
+      --body-size: clamp(1.0625rem, 1rem + 0.2vw, 1.15rem);
       --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
 
       /* Spacing scale (4pt base) */
@@ -100,6 +113,7 @@
 
     button, input, select, textarea {
       font-family: inherit;
+      color: inherit;
     }
 
     :focus-visible {
@@ -110,669 +124,781 @@
     .page-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-2xl);
+      gap: var(--space-xl);
       padding: var(--space-xl) var(--space-lg) var(--space-3xl);
-      max-width: 1120px;
+      max-width: 1060px;
       margin: 0 auto;
+      overflow: hidden;
     }
     .page-grid * { min-width: 0; }
 
-    /* Typography */
-    h1, h2, h3, h4 {
-      font-family: var(--font-headline);
-      font-weight: 600;
+    /* Prose reading width */
+    .prose-col {
+      max-width: 65ch;
+    }
+    .prose-col p {
+      margin: 0 0 var(--space-md);
       color: var(--on-surface);
-      margin: 0;
-      font-style: normal;
+    }
+    .prose-col p:last-child {
+      margin-bottom: 0;
     }
 
-    .display-title {
-      font-family: var(--font-headline);
-      font-weight: 600;
-      font-size: var(--display-size);
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-      color: var(--on-surface);
-      max-width: 20ch;
-    }
-
-    .subhead-moss {
-      font-family: var(--font-headline);
-      font-weight: 500;
-      font-size: var(--subhead-size);
-      line-height: 1.45;
-      color: var(--secondary);
-      margin-top: var(--space-sm);
-      max-width: 52ch;
-    }
-
-    .section-title {
-      font-size: var(--headline-size);
-      line-height: 1.25;
-      margin-bottom: var(--space-xs);
-    }
-
-    .prose {
-      max-width: 64ch;
-      color: var(--on-surface);
-      margin: 0;
-    }
-    .prose + .prose {
-      margin-top: var(--space-md);
-    }
-
-    .mono-label {
-      font-family: var(--font-label);
-      font-weight: 500;
-      font-size: var(--label-size);
-      color: var(--secondary);
-      letter-spacing: 0.04em;
-    }
-
-    .ascii-kicker {
-      font-family: var(--font-label);
-      font-weight: 500;
-      font-size: var(--label-size);
-      text-transform: uppercase;
-      letter-spacing: var(--label-tracking);
-      color: var(--secondary);
-    }
-
-    /* Header / Masthead */
-    .masthead {
-      border-bottom: var(--rule-linen);
+    /* Header & Title Block */
+    .article-header {
+      padding-top: var(--space-md);
       padding-bottom: var(--space-xl);
+      border-bottom: var(--ink-rule);
     }
-
-    .masthead-top {
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      margin-bottom: var(--space-sm);
       display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: var(--space-lg);
-      margin-bottom: var(--space-lg);
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
     }
-
-    .catalog-meta {
+    .kicker-tag {
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+    }
+    h1.article-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0 0 var(--space-md);
+      color: var(--on-surface);
+      max-width: 24ch;
+    }
+    .article-deck {
+      font-family: var(--font-body);
+      font-size: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+      font-style: italic;
+      color: var(--on-surface-variant);
+      line-height: 1.55;
+      max-width: 58ch;
+      margin: 0 0 var(--space-lg);
+    }
+    .byline-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: var(--space-sm) var(--space-md);
-      border-bottom: var(--rule-sumi);
-      padding-bottom: var(--space-sm);
-      flex: 1;
-    }
-
-    .seal-stamp {
-      border: 1px solid var(--tertiary);
-      color: var(--tertiary);
-      font-family: var(--font-headline);
-      font-weight: 600;
+      justify-content: space-between;
+      gap: var(--space-md);
+      font-family: var(--font-label);
       font-size: var(--label-size);
-      letter-spacing: 0.14em;
-      padding: var(--space-sm) var(--space-xs);
-      writing-mode: vertical-rl;
-      text-orientation: upright;
-      line-height: 1.2;
-      flex-shrink: 0;
-      border-radius: var(--rounded);
-      user-select: none;
-    }
-
-    .lede-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-      gap: var(--space-xl);
-      margin-top: var(--space-lg);
-      align-items: start;
-    }
-
-    .source-note-inline {
-      font-size: 0.875rem;
       color: var(--on-surface-variant);
-      border-left: var(--rule-linen);
-      padding-left: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
     }
 
-    /* Washi spine cards */
-    .card-grid {
+    /* Quick Jump Nav */
+    .chapter-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .chapter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-decoration: none;
+      min-height: 36px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .chapter-chip:hover {
+      background: var(--primary-container);
+      color: var(--on-surface);
+    }
+
+    /* Sections */
+    .narrative-section {
+      padding-top: var(--space-xl);
+      border-top: var(--hairline);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--space-lg);
-      margin-top: var(--space-xl);
     }
-
-    .washi-card {
-      background: var(--surface-container-low);
-      border-left: var(--rule-sumi-left);
-      border-radius: var(--rounded);
-      padding: var(--space-md) var(--space-lg);
-      transition: background-color var(--dur-short) var(--ease-out);
+    .narrative-section.first-section {
+      border-top: none;
+      padding-top: var(--space-md);
     }
-
-    .washi-card .kicker {
+    .section-head {
+      max-width: 65ch;
+    }
+    .section-kicker {
       font-family: var(--font-label);
       font-size: var(--label-size);
       color: var(--on-surface-variant);
       margin-bottom: var(--space-xs);
+      display: block;
     }
-
-    .washi-card .value {
+    h2.section-title {
       font-family: var(--font-headline);
-      font-weight: 600;
-      font-size: clamp(1.375rem, 1.15rem + 0.8vw, 1.75rem);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm);
       color: var(--on-surface);
-      font-variant-numeric: lining-nums tabular-nums;
-      line-height: 1.25;
-      margin-bottom: var(--space-xs);
     }
-
-    .washi-card .note {
-      color: var(--secondary);
-      font-size: 0.875rem;
-      font-weight: 500;
+    .section-lede {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
       line-height: 1.5;
+      margin: 0;
     }
 
-    /* Sections */
-    .chapter {
-      padding-top: var(--space-xl);
-      border-top: var(--rule-linen);
+    h3.sub-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      line-height: 1.3;
+      margin: var(--space-lg) 0 var(--space-sm);
+      color: var(--on-surface);
     }
 
-    .chapter-header {
-      margin-bottom: var(--space-lg);
+    /* Inline Series Highlights (only matching plotted series) */
+    .hl-1 {
+      background: var(--highlight-1);
+      color: var(--tertiary);
+      font-weight: 600;
+      padding: 0 2px;
+    }
+    .hl-2 {
+      background: var(--highlight-2);
+      color: var(--secondary);
+      font-weight: 600;
+      padding: 0 2px;
     }
 
-    .chapter-index {
-      display: inline-block;
+    /* Pull quote / Formula callout */
+    .formula-band {
+      max-width: 65ch;
+      border-left: 3px solid var(--on-surface);
+      padding: var(--space-sm) 0 var(--space-sm) var(--space-lg);
+      margin: var(--space-md) 0;
+    }
+    .formula-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
       margin-bottom: var(--space-xs);
     }
-
-    .split-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: var(--space-xl);
-      align-items: start;
+    .formula-expr {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      line-height: 1.4;
     }
 
-    .panel-sheet {
-      background: var(--surface-container-low);
-      border-left: var(--rule-sumi-left);
-      border-radius: var(--rounded);
-      padding: var(--space-lg);
+    /* Figure / Interactive Breakout Modules */
+    .figure-block {
+      background: var(--background);
+      border-top: var(--ink-rule-heavy);
+      border-bottom: var(--ink-rule);
+      padding: var(--space-lg) 0;
+      margin: var(--space-sm) 0;
     }
-
-    .panel-header {
+    .figure-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      border-bottom: var(--rule-linen);
-      padding-bottom: var(--space-sm);
+      align-items: flex-end;
+      gap: var(--space-md);
       margin-bottom: var(--space-md);
     }
-
-    .panel-title {
+    .chart-title {
       font-family: var(--font-headline);
+      font-size: var(--subhead-size);
       font-weight: 600;
-      font-size: 1.125rem;
+      margin: 0 0 var(--space-xs);
       color: var(--on-surface);
     }
-
-    /* Quote strip */
-    .quote-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-      gap: var(--space-md);
-      margin-top: var(--space-lg);
+    .chart-sub, .source-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .source-line {
+      margin-top: var(--space-sm);
     }
 
-    .quote-item {
+    /* Controls Panel (faint aside surface per Figure style) */
+    .controls-panel {
       background: var(--surface-container-low);
-      border-left: var(--rule-sumi-left);
-      padding: var(--space-md);
-      border-radius: var(--rounded);
-    }
-
-    .quote-item blockquote {
-      margin: 0 0 var(--space-xs) 0;
-      font-family: var(--font-headline);
-      font-weight: 500;
-      font-size: 1.0625rem;
-      line-height: 1.5;
-      color: var(--on-surface);
-    }
-
-    .quote-item figcaption {
-      font-size: 0.8125rem;
-      color: var(--secondary);
-    }
-
-    /* Buttons & Controls */
-    .btn-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--space-sm);
-      margin-bottom: var(--space-md);
-    }
-
-    .kiln-btn {
-      min-height: 44px;
-      padding: var(--space-sm) var(--space-md);
-      border-radius: var(--rounded);
-      border: var(--rule-sumi);
-      background: var(--background);
-      color: var(--on-surface);
-      font-size: 0.875rem;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
-    }
-
-    .kiln-btn:hover {
-      background: var(--surface-container);
-    }
-
-    .kiln-btn.is-active {
-      background: var(--primary);
-      color: var(--on-primary);
-    }
-
-    .kiln-btn:active {
-      background: var(--surface-container-high);
-      color: var(--on-surface);
-    }
-
-    .kiln-btn[disabled] {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    /* Slider Controls */
-    .control-stack {
+      padding: var(--space-md) var(--space-lg);
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
-      gap: var(--space-md);
-      margin-bottom: var(--space-md);
-      padding: var(--space-md);
-      background: var(--background);
-      border: var(--rule-linen);
-      border-radius: var(--rounded);
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-lg);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
     }
-
     .control-field {
       display: flex;
       flex-direction: column;
       gap: var(--space-xs);
     }
-
     .control-label-row {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       gap: var(--space-sm);
     }
-
     .control-label {
-      font-size: 0.875rem;
-      font-weight: 500;
+      font-family: var(--font-headline);
+      font-size: var(--label-size);
+      font-weight: 600;
       color: var(--on-surface);
     }
-
-    .control-val {
+    .control-readout {
       font-family: var(--font-label);
       font-size: var(--label-size);
-      color: var(--tertiary);
       font-weight: 500;
+      font-variant-numeric: tabular-nums;
+      color: var(--tertiary);
+    }
+    .control-readout.compare {
+      color: var(--secondary);
+    }
+    .control-readout.neutral {
+      color: var(--on-surface);
     }
 
     input[type="range"] {
       width: 100%;
-      min-height: 44px;
-      accent-color: var(--secondary);
+      accent-color: var(--primary);
+      height: 24px;
       cursor: pointer;
       margin: 0;
     }
-
-    .chart-wrap {
-      position: relative;
-      min-height: 280px;
+    input[type="number"], input[type="text"], textarea, select {
       width: 100%;
       background: var(--background);
-      border: var(--rule-linen);
-      padding: var(--space-md);
+      border: 1px solid var(--outline);
       border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface);
+      min-height: 44px;
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    textarea {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      min-height: 84px;
+      resize: vertical;
+    }
+    select {
+      padding-right: var(--space-xl);
+    }
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--on-surface);
     }
 
-    .chart-caption {
-      margin-top: var(--space-sm);
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
+    /* Buttons */
+    .btn-row {
       display: flex;
-      justify-content: space-between;
       flex-wrap: wrap;
       gap: var(--space-sm);
+      align-items: center;
     }
-
-    /* Chronological Stage Matrix (All stages visible in scroll + sticky/linked index) */
-    .timeline-nav {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
-      gap: var(--space-sm);
-      margin-bottom: var(--space-lg);
-    }
-
-    .stage-pill {
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
       min-height: 44px;
-      text-align: left;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--surface-container-low);
-      border: var(--rule-linen);
-      border-left: 2px solid var(--outline-variant);
+      padding: 0 var(--space-md);
       border-radius: var(--rounded);
-      cursor: pointer;
-      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .stage-pill:hover {
-      background: var(--surface-container);
-    }
-
-    .stage-pill.is-selected {
-      background: var(--surface-container);
-      border-left: 2px solid var(--tertiary);
-    }
-
-    .stage-pill .stage-num {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--secondary);
-    }
-
-    .stage-pill.is-selected .stage-num {
-      color: var(--tertiary);
-    }
-
-    .stage-pill .stage-name {
-      font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--on-surface);
-    }
-
-    .stages-list {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: var(--space-md);
-    }
-
-    .stage-row {
-      display: grid;
-      grid-template-columns: 160px minmax(0, 1fr) 220px;
-      gap: var(--space-lg);
-      padding: var(--space-lg);
-      background: var(--surface-container-low);
-      border-left: var(--rule-sumi-left);
-      border-radius: var(--rounded);
-      align-items: start;
-      transition: background-color var(--dur-short) var(--ease-out);
-    }
-
-    .stage-row.is-highlighted {
-      background: var(--surface-container);
-      border-left-color: var(--tertiary);
-    }
-
-    .stage-era {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .stage-era .period {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--secondary);
-    }
-
-    .stage-era .place {
       font-family: var(--font-headline);
-      font-weight: 600;
-      font-size: 1.125rem;
-      color: var(--on-surface);
-    }
-
-    .stage-body h3 {
-      font-size: 1.125rem;
-      margin-bottom: var(--space-xs);
-    }
-
-    .stage-body p {
-      margin: 0;
-      font-size: 0.96875rem;
-      color: var(--on-surface);
-    }
-
-    .stage-insight {
-      border-left: var(--rule-linen);
-      padding-left: var(--space-md);
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-xs);
-    }
-
-    .stage-insight .tag {
-      display: inline-block;
-      align-self: flex-start;
-      padding: var(--space-xs) var(--space-sm);
-      border: var(--rule-linen);
-      background: var(--background);
       font-size: var(--label-size);
-      color: var(--secondary);
-      border-radius: var(--rounded);
-    }
-
-    .stage-insight .lesson {
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-      line-height: 1.5;
-    }
-
-    /* Interactive Supply Chain & Cram School Case Study */
-    .case-container {
-      container-type: inline-size;
-    }
-
-    .node-chain {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
-      gap: var(--space-sm);
-      margin-bottom: var(--space-md);
-    }
-
-    .chain-node {
-      min-height: 76px;
-      padding: var(--space-sm) var(--space-md);
-      background: var(--background);
-      border: var(--rule-linen);
-      border-radius: var(--rounded);
-      text-align: left;
+      font-weight: 600;
       cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: var(--space-xs);
-      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
-    }
-
-    .chain-node:hover {
-      background: var(--surface-container);
-    }
-
-    .chain-node.is-active {
-      background: var(--surface-container);
-      box-shadow: inset 2px 0 0 var(--tertiary);
-      border-color: var(--outline);
-    }
-
-    .chain-node .step-code {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--secondary);
-    }
-
-    .chain-node.is-active .step-code {
-      color: var(--tertiary);
-    }
-
-    .chain-node .step-title {
-      font-weight: 600;
-      font-size: 0.9375rem;
-      color: var(--on-surface);
-    }
-
-    .node-detail-box {
+      border: 1px solid var(--outline);
       background: var(--background);
-      border-left: var(--rule-sumi-left);
-      padding: var(--space-md) var(--space-lg);
-      border-radius: var(--rounded);
-    }
-
-    .node-detail-box .detail-meta {
-      font-family: var(--font-label);
-      font-size: var(--label-size);
-      color: var(--tertiary);
-      margin-bottom: var(--space-xs);
-    }
-
-    .node-detail-box h4 {
-      font-size: 1.125rem;
-      margin-bottom: var(--space-xs);
-    }
-
-    .node-detail-box p {
-      margin: 0;
-      font-size: 0.9375rem;
       color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container-low);
+      border-color: var(--on-surface);
+    }
+    .btn.primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.primary:hover {
+      background: var(--on-surface-variant);
+      border-color: var(--on-surface-variant);
+    }
+    .btn.active-tab {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn.danger-armed {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
     }
 
-    /* Capability Bucket Comparison Table + Chart */
-    .kiln-table {
-      width: 100%;
-      border-collapse: collapse;
+    /* Ink-Ruled Stat Blocks */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+      gap: var(--space-lg);
       margin-top: var(--space-md);
-      font-size: 0.9375rem;
     }
-
-    .kiln-table th {
-      text-align: left;
+    .stat {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-sm);
+      border-radius: var(--rounded-lg);
+    }
+    .stat-label {
       font-family: var(--font-label);
       font-size: var(--label-size);
-      color: var(--secondary);
-      padding: var(--space-sm) var(--space-sm);
-      border-top: var(--rule-sumi);
-      border-bottom: var(--rule-sumi);
+      color: var(--on-surface-variant);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-label);
+      font-size: clamp(1.35rem, 1.1rem + 0.9vw, 1.85rem);
       font-weight: 500;
-    }
-
-    .kiln-table td {
-      padding: var(--space-sm) var(--space-sm);
-      border-bottom: var(--rule-linen);
-      vertical-align: top;
-    }
-
-    .kiln-table td.num {
-      font-family: var(--font-label);
       font-variant-numeric: tabular-nums;
-      text-align: right;
-      white-space: nowrap;
+      letter-spacing: -0.02em;
+      color: var(--on-surface);
+      display: block;
+      line-height: 1.2;
+    }
+    .stat-delta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      display: block;
+      margin-top: var(--space-xs);
+    }
+    .stat-delta.compare {
+      color: var(--secondary);
+    }
+    .stat-delta.positive {
+      color: var(--positive);
+    }
+    .stat-delta.neutral {
+      color: var(--on-surface-variant);
+    }
+    .stat-bar {
+      height: var(--bar-height);
+      background: var(--surface-container-high);
+      margin-top: var(--space-sm);
+      width: 100%;
+    }
+    .stat-bar > span {
+      display: block;
+      height: 100%;
+      background: var(--data-1);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .stat-bar > span.bar-compare {
+      background: var(--data-2);
+    }
+    .stat-bar > span.bar-positive {
+      background: var(--data-3);
     }
 
-    /* Trajectory SVG Stage */
-    .trajectory-svg-wrap {
-      background: var(--background);
-      border: var(--rule-linen);
-      border-radius: var(--rounded);
-      padding: var(--space-md);
-      margin-top: var(--space-md);
+    /* SVG Charts */
+    .chart-wrap {
+      width: 100%;
+      min-height: 300px;
+      position: relative;
     }
-
-    .trajectory-svg {
+    .chart-svg {
       width: 100%;
       height: auto;
       display: block;
+      overflow: visible;
+    }
+    .gridline {
+      stroke: var(--outline-variant);
+      stroke-width: 1;
+      stroke-dasharray: var(--grid-dash);
+    }
+    .baseline {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+    .series-context {
+      stroke: var(--data-context);
+      stroke-width: var(--context-stroke);
+      fill: none;
+    }
+    .series-compare {
+      stroke: var(--data-2);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+    .series-story {
+      stroke: var(--data-1);
+      stroke-width: var(--story-stroke);
+      fill: none;
+      stroke-linejoin: round;
+    }
+    .series-positive {
+      stroke: var(--data-3);
+      stroke-width: var(--compare-stroke);
+      fill: none;
+      stroke-dasharray: 5 3;
+    }
+    .series-story-end { fill: var(--data-1); }
+    .series-compare-end { fill: var(--data-2); }
+    .series-positive-end { fill: var(--data-3); }
+    .axis-tick {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .label-story {
+      fill: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .label-compare {
+      fill: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 12px;
+      font-weight: 500;
+    }
+    .label-context {
+      fill: var(--on-surface-variant);
+      font-family: var(--font-label);
+      font-size: 11px;
+    }
+    .leader-line {
+      stroke: var(--on-surface);
+      stroke-width: 1;
+    }
+    .leader-text {
+      fill: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: 11.5px;
+      font-weight: 500;
+    }
+    .tangent-line {
+      stroke: var(--on-surface);
+      stroke-width: 1.5;
+      stroke-dasharray: 4 3;
     }
 
-    .reveal-item {
+    /* Comparison Columns & Tables */
+    .card-wrapper {
+      container-type: inline-size;
+    }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .compare-col {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+    }
+    .compare-col.story-col {
+      border-top: 2px solid var(--data-1);
+    }
+    .compare-col.ref-col {
+      border-top: 2px solid var(--data-2);
+    }
+    .compare-tag {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      display: block;
+      margin-bottom: var(--space-xs);
+    }
+    .compare-tag.ref {
+      color: var(--secondary);
+    }
+
+    .data-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+    table.fig-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--font-body);
+      font-size: 0.96rem;
+    }
+    table.fig-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md) var(--space-sm) 0;
+      border-bottom: var(--ink-rule);
+      white-space: nowrap;
+    }
+    table.fig-table td {
+      padding: var(--space-md) var(--space-md) var(--space-md) 0;
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    table.fig-table td.num, table.fig-table th.num {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* 5 Microeconomic Rules List */
+    .rules-list {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+      max-width: 65ch;
+      border-top: var(--ink-rule);
+    }
+    .rule-item {
+      display: grid;
+      grid-template-columns: 3.5rem minmax(0, 1fr);
+      gap: var(--space-md);
+      padding: var(--space-md) 0;
+      border-bottom: var(--hairline);
+    }
+    .rule-num {
+      font-family: var(--font-label);
+      font-size: var(--subhead-size);
+      font-weight: 500;
+      color: var(--tertiary);
+    }
+    .rule-body h4 {
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+    .rule-body p {
+      margin: 0;
+      font-size: 0.98rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* System Loop Interactive Nodes */
+    .loop-diagram-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .loop-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .loop-node-btn {
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 92px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .loop-node-btn:hover {
+      border-color: var(--on-surface);
+    }
+    .loop-node-btn.is-selected {
+      background: var(--background);
+      border-color: var(--on-surface);
+      box-shadow: inset 0 3px 0 var(--data-1);
+    }
+    .loop-node-btn.is-selected.balancing {
+      box-shadow: inset 0 3px 0 var(--data-2);
+    }
+    .loop-node-step {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .loop-node-title {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .loop-detail-box {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+    }
+
+    /* Checklist & Persistence Form */
+    .audit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-xl);
+    }
+    .checklist-group {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-md);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      cursor: pointer;
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 4px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .check-text strong {
+      font-family: var(--font-headline);
+      font-size: 0.98rem;
+      display: block;
+      color: var(--on-surface);
+    }
+    .check-text span {
+      font-size: 0.92rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    .notes-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    .status-banner {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border-left: 2px solid var(--positive);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Stacked Allocation Bar */
+    .alloc-track {
+      display: flex;
+      height: 14px;
+      width: 100%;
+      background: var(--surface-container-high);
+      margin: var(--space-sm) 0;
+      overflow: hidden;
+    }
+    .alloc-seg-labor { background: var(--data-context); transition: width var(--dur-short) var(--ease-out); }
+    .alloc-seg-capex { background: var(--data-1); transition: width var(--dur-short) var(--ease-out); }
+    .alloc-seg-recover { background: var(--data-3); transition: width var(--dur-short) var(--ease-out); }
+    .alloc-seg-friction { background: var(--error); transition: width var(--dur-short) var(--ease-out); }
+
+    .alloc-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+    .alloc-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .swatch {
+      width: 10px;
+      height: 10px;
+      display: inline-block;
+    }
+    .swatch-labor { background: var(--data-context); }
+    .swatch-capex { background: var(--data-1); }
+    .swatch-recover { background: var(--data-3); }
+    .swatch-friction { background: var(--error); }
+
+    /* Footer */
+    .article-footer {
+      border-top: var(--ink-rule);
+      padding-top: var(--space-lg);
+      margin-top: var(--space-xl);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Scroll reveal */
+    .reveal-el {
       opacity: 0;
       transform: translateY(10px);
       transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
     }
-
-    .reveal-item.is-visible {
+    .reveal-el.is-visible {
       opacity: 1;
       transform: translateY(0);
     }
 
-    /* Footer Colophon */
-    .colophon {
-      border-top: var(--rule-sumi);
-      padding-top: var(--space-lg);
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: var(--space-md);
-      font-size: 0.875rem;
-      color: var(--on-surface-variant);
-    }
-
     @container (max-width: 520px) {
-      .node-chain {
+      .loop-diagram-grid {
         grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 820px) {
-      .lede-row,
-      .split-layout {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .source-note-inline {
-        border-left: 0;
-        border-top: var(--rule-linen);
-        padding-left: 0;
-        padding-top: var(--space-md);
-      }
-      .stage-row {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-md);
-      }
-      .stage-insight {
-        border-left: 0;
-        border-top: var(--rule-linen);
-        padding-left: 0;
-        padding-top: var(--space-sm);
       }
     }
 
     @media (max-width: 640px) {
       .page-grid {
-        padding: var(--space-md) var(--space-md) var(--space-2xl);
-        gap: var(--space-xl);
+        padding: var(--space-md);
+        gap: var(--space-lg);
       }
-      .masthead-top {
-        gap: var(--space-md);
+      .loop-diagram-grid {
+        grid-template-columns: 1fr;
       }
-      .seal-stamp {
-        font-size: 0.75rem;
-        padding: var(--space-xs);
+      .controls-panel {
+        padding: var(--space-md);
       }
-      .chart-wrap {
-        min-height: 240px;
-        padding: var(--space-sm);
+      .rule-item {
+        grid-template-columns: 2.5rem minmax(0, 1fr);
+        gap: var(--space-sm);
       }
     }
 
@@ -782,7 +908,7 @@
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      .reveal-item {
+      .reveal-el {
         opacity: 1;
         transform: none;
       }
@@ -791,989 +917,1665 @@
 </head>
 <body>
   <main class="page-grid">
-    <!-- 題頭：Kiln 豎排朱紅印章與平靜直立明朝體 -->
-    <header class="masthead">
-      <div class="masthead-top">
-        <div class="catalog-meta">
-          <span class="ascii-kicker">FIELD MONOGRAPH · NO. 01</span>
-          <span class="mono-label">2023 年 5 月 25 日紀錄</span>
-          <span class="mono-label">主題：創業前史與管理認知</span>
-        </div>
-        <div class="seal-stamp" aria-label="創業孵化壹號章">創業孵化・壹</div>
-      </div>
 
-      <h1 class="display-title">從零開始的孵化：一個工程師創業前的六階段認知重塑</h1>
-      <p class="subhead-moss">從機械加工廠的重複磨床、高中燒錄光碟的供應鏈試錯，到大學實驗室「不收錢換實戰」——拆解工程師跨入創業前，最容易被低估的準備與天真。</p>
-
-      <div class="lede-row">
-        <p class="prose">
-          多數創業故事從公司登記或募資簡報寫起；然而真正的「創業孵化」，往往早在意識到自己想當老闆之前就已悄然發生。一位理工博士出身、後來與朋友共同創辦 B2B 公司並重返校園進修 MBA 的工程師，在書店翻閱樊登著作《還煩惱嗎？》後，回望自己從國小三年級在家族工廠包報紙開始的十餘年積累，整理出創業前最真實的試錯軌跡。
-        </p>
-        <div class="source-note-inline">
-          <strong>文本出處與脈絡說明</strong><br>
-          本互動專題改編自《一個工程師的管理之旅》網誌文章〈創業之路 (一)：從零開始的孵化〉（2023年5月25日發表）。所有階段事件、書目引述與轉折心境皆忠於原作敘事，並轉化為可檢視的模型與圖解。
-        </div>
+    <!-- HEADER -->
+    <header class="article-header">
+      <div class="kicker">
+        <span>個人經濟學與系統決策札記</span>
+        <span class="kicker-tag">工程師的管理之旅</span>
+        <span class="kicker-tag">互動式數據長文</span>
       </div>
-
-      <div class="card-grid">
-        <article class="washi-card">
-          <div class="kicker">01 · 種子埋下</div>
-          <div class="value">國小三年級</div>
-          <div class="note">在噪音巨大的家族機械加工廠包報紙、倒角鐵板，領悟「賺錢需要付出代價」。</div>
-        </article>
-        <article class="washi-card">
-          <div class="kicker">02 · 首次商業試錯</div>
-          <div class="value">IDE 2x 燒錄機</div>
-          <div class="note">高中賭上全部積蓄拷貝遊戲光碟與大補帖，未開張即遭父親禁止，卻首次走完供應鏈。</div>
-        </article>
-        <article class="washi-card">
-          <div class="kicker">03 · 實力校準轉折</div>
-          <div class="value">大二下實驗室</div>
-          <div class="note">接下產學合作與私案卻分文未取，把「半桶水」程式能力填滿並取得業界實證。</div>
-        </article>
+      <h1 class="article-title">經營人生的經濟學：為什麼「結構」與「斜率」比你手上的資源更重要</h1>
+      <p class="article-deck">從湯瑪斯‧索維爾的《經濟學的思考方式》、亞當‧格蘭特的《隱性潛能》到梅多斯的《系統思考》——拆解如何用配置邏輯、時間機會成本與生產可能邊界，改裝你的人生引擎。</p>
+      <div class="byline-row">
+        <span>整理自《一個工程師的管理之旅》｜2026年5月閱讀與MBA跨界筆記</span>
+        <span id="persistence-indicator">狀態引擎就緒</span>
       </div>
+      <nav class="chapter-nav" aria-label="章節導覽">
+        <a class="chapter-chip" href="#sec-1">01 食材與食譜</a>
+        <a class="chapter-chip" href="#sec-2">02 專注力微觀配置</a>
+        <a class="chapter-chip" href="#sec-3">03 跨時空職涯交易</a>
+        <a class="chapter-chip" href="#sec-4">04 存量 vs. 斜率</a>
+        <a class="chapter-chip" href="#sec-5">05 誘因與系統迴路</a>
+        <a class="chapter-chip" href="#sec-6">06 三部曲與個人PPF</a>
+        <a class="chapter-chip" href="#sec-7">07 實作檢核工作台</a>
+      </nav>
     </header>
 
-    <!-- 第一章：書局裡的叩問與收入槓桿互動模型 -->
-    <section class="chapter reveal-item" aria-labelledby="ch1-heading">
-      <div class="chapter-header">
-        <span class="ascii-kicker chapter-index">CHAPTER 01 · MARGINAL COST &amp; LEVERAGE</span>
-        <h2 id="ch1-heading" class="section-title">不創業，就永遠在拿自己的時間去換錢嗎？</h2>
+    <!-- SECTION 1: 序章 -->
+    <section id="sec-1" class="narrative-section first-section">
+      <div class="section-head">
+        <span class="section-kicker">01｜問題的起點</span>
+        <h2 class="section-title">資源只是「食材」，決策與制度才是「食譜」</h2>
+        <p class="section-lede">經濟學不是背不完的數學模型，而是研究如何在「稀少性的約束」下，將有限的投入轉化為最高附加價值的產出。</p>
       </div>
 
-      <div class="split-layout">
+      <div class="prose-col">
+        <p>提到「經濟學」，許多人的第一反應是繁瑣的圖表與公式。但湯瑪斯‧索維爾在《經濟學的思考方式》開宗明義指出：經濟學研究的是「具有不同用途的稀有資源的使用」，更關注從原始稀有資源到最終產出的整個<strong>生產函數轉化過程</strong>。</p>
+        <p>這直接引出了一個深刻的悖論：為什麼有些國家坐擁豐富天然資源，國民卻生活貧困（經濟學稱之為「資源咒詛」）；而像日本與瑞士這樣缺乏自然資源的國家，卻能享有極高的生活水準？</p>
+        <p>答案在於：<strong>資源本身是靜態的，而「使用決策」與「激勵機制」才是賦予資源價值的動態食譜。</strong>當財富能輕易從地底挖出，制度往往會激勵人們去「尋租」與爭奪現有存量；反之，資源匱乏的環境若搭配正確的制度食譜，反而會逼出精密工業、精益生產與高附加價值的技術創新。</p>
+      </div>
+
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">兩種資源命運對照：為什麼「點石成金」取決於配置結構？</h3>
+            <p class="chart-sub">切換觀察尺度，比較國家資源咒詛與個人時間配置背後的同一套經濟邏輯</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="切換觀察尺度">
+            <button type="button" class="btn active-tab" id="btn-scale-macro" onclick="setParadoxScale('macro')">國家層級：資源咒詛</button>
+            <button type="button" class="btn" id="btn-scale-micro" onclick="setParadoxScale('micro')">個人層級：經營自己</button>
+          </div>
+        </div>
+
+        <div class="compare-grid" id="paradox-grid">
+          <div class="compare-col ref-col">
+            <span class="compare-tag ref" id="paradox-left-tag">高存量・低效食譜</span>
+            <h4 class="chart-title" id="paradox-left-title">守著金山討飯吃的資源富國</h4>
+            <p id="paradox-left-desc">天然資源極度豐富，但制度誘因導向「爭奪既有財富（尋租）」而非創新研發。政府與企業忽視教育與技術投資，一旦資源紅利耗盡便陷入停滯。</p>
+            <div class="stat-row">
+              <div class="stat">
+                <span class="stat-label">初始資源存量</span>
+                <span class="figure-value" id="paradox-left-stat1">極高</span>
+                <span class="stat-delta neutral" id="paradox-left-sub1">靜態礦產／既得優勢</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">長期產出斜率</span>
+                <span class="figure-value" id="paradox-left-stat2">停滯或衰退</span>
+                <span class="stat-delta compare" id="paradox-left-sub2">尋租行為取代資本累積</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-col story-col">
+            <span class="compare-tag" id="paradox-right-tag">低存量・高效食譜</span>
+            <h4 class="chart-title" id="paradox-right-title">點石成金的瑞士與日本</h4>
+            <p id="paradox-right-desc">自然資源匱乏，但制度激勵人們將稀缺資源精準投入精密工業、教育與高附加價值製造。資源有限反而鍛造出極高的生產函數轉化率。</p>
+            <div class="stat-row">
+              <div class="stat">
+                <span class="stat-label">初始資源存量</span>
+                <span class="figure-value" id="paradox-right-stat1">貧乏</span>
+                <span class="stat-delta neutral" id="paradox-right-sub1">缺乏礦產／腹地受限</span>
+              </div>
+              <div class="stat">
+                <span class="stat-label">長期產出斜率</span>
+                <span class="figure-value" id="paradox-right-stat2">持續攀升</span>
+                <span class="stat-delta" id="paradox-right-sub2">人力資本與技術進步驅動</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <p class="source-line">整理自索維爾《經濟學的思考方式》核心論點與《一個工程師的管理之旅》讀書筆記</p>
+      </div>
+    </section>
+
+    <!-- SECTION 2: 個人微觀配置 -->
+    <section id="sec-2" class="narrative-section reveal-el">
+      <div class="section-head">
+        <span class="section-kicker">02｜個人微觀經濟學</span>
+        <h2 class="section-title">時間與專注力，是比金錢更底層的「原始稀缺資源」</h2>
+        <p class="section-lede">金錢可以借貸與賺回，但每天高質量的專注力只有寥寥數小時。當你選擇追劇一小時，成本不是零元，而是你原本能創造的最大價值。</p>
+      </div>
+
+      <div class="rules-list">
+        <div class="rule-item">
+          <div class="rule-num">01</div>
+          <div class="rule-body">
+            <h4>建立「時間機會成本」意識</h4>
+            <p>稀缺資源的定義是「用在 A，就不能再用在 B」。每天早上問自己：如果今天只有 3 小時高質量專注力，投在哪裡未來的「產出」最高？</p>
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">02</div>
+          <div class="rule-body">
+            <h4>邊際效用遞減：拒絕「勤奮的懶惰」</h4>
+            <p>就像工廠塞進第 100 名工人反而讓產線擁擠。在極度疲憊時強迫多工作 2 小時，邊際報酬往往轉負，甚至摧毀隔天的生產力。</p>
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">03</div>
+          <div class="rule-body">
+            <h4>投資「人力資本」而非「純勞動」</h4>
+            <p>回覆郵件與處理雜事屬於消耗性的「生產行為」；學習新技能、優化工作流與建立自動化系統，才是提升未來生產函數的「資本支出」。</p>
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">04</div>
+          <div class="rule-body">
+            <h4>設計大腦的「激勵與利潤分配」</h4>
+            <p>永無止盡的待辦清單會讓大腦因為看不到「盈利」而逃避分心。完成高專注任務後給予階段性實質獎勵，才能維持下次投入的誘因。</p>
+          </div>
+        </div>
+        <div class="rule-item">
+          <div class="rule-num">05</div>
+          <div class="rule-body">
+            <h4>降低啟動生產的「交易成本」</h4>
+            <p>環境噪音與手邊的手機是專注力的交易成本。把手機放客廳、清空桌面，就是讓稀缺專注力直接流入生產環節；刷短影音則是將稀缺資源投入負回報領域。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Simulator: Daily Focus Allocation -->
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">互動實驗：每日 8 小時可控時間的經濟配置儀表</h3>
+            <p class="chart-sub">調整四類時間配置比例，觀察邊際效用遞減、資本支出占比與環境交易成本對個人產出的影響</p>
+          </div>
+          <button type="button" class="btn" onclick="resetFocusAllocator()">恢復均衡基準</button>
+        </div>
+
+        <div class="controls-panel">
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-labor">純勞動／庶務消耗（小時）</label>
+              <span class="control-readout neutral" id="val-labor">4.5 小時</span>
+            </div>
+            <input type="range" id="slider-labor" min="1" max="8" step="0.5" value="4.5" oninput="updateFocusAllocation()">
+          </div>
+
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-capex">資本投資／學習與自動化（小時）</label>
+              <span class="control-readout" id="val-capex">1.5 小時</span>
+            </div>
+            <input type="range" id="slider-capex" min="0" max="4" step="0.5" value="1.5" oninput="updateFocusAllocation()">
+          </div>
+
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-recover">高質量恢復與獎勵（小時）</label>
+              <span class="control-readout neutral" id="val-recover">1.5 小時</span>
+            </div>
+            <input type="range" id="slider-recover" min="0" max="3" step="0.5" value="1.5" oninput="updateFocusAllocation()">
+          </div>
+
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="control-label" for="slider-friction">環境交易成本／短影音干擾（小時）</label>
+              <span class="control-readout compare" id="val-friction">0.5 小時</span>
+            </div>
+            <input type="range" id="slider-friction" min="0" max="4" step="0.5" value="0.5" oninput="updateFocusAllocation()">
+          </div>
+        </div>
+
         <div>
-          <p class="prose">
-            書局裡偶然翻開的《還煩惱嗎？》，意外成了整段回顧的引線。作者立刻向圖書館預約了樊登的另外兩本著作——《低風險創業》與《可複製的領導力》，尤其想補強自己最在意的「領導力」拼圖。比起劉潤的架構，樊登書中幾句關於創業與管理的直白拆解，讓他產生強烈共鳴。
-          </p>
-          <p class="prose">
-            這三句話幾乎點破了工程師或技術職人最常見的職涯天花板：當你的收入完全綁定個人工時（無論是在工廠操作外圓磨床，還是獨自接案寫程式），一旦停下雙手，產出便歸零。唯有找到「邊際成本更低」的商業模式，並學會「透過別人來完成工作」，時間與收入才得以脫鉤。
-          </p>
-
-          <div class="quote-grid">
-            <figure class="quote-item">
-              <blockquote>「尋找邊際成本更低的收入模式。」</blockquote>
-              <figcaption>核心邏輯：擺脫每多賺一塊錢就必須等比例耗費體力與工時的線性陷阱。</figcaption>
-            </figure>
-            <figure class="quote-item">
-              <blockquote>「管理者是透過別人來完成工作的人。」</blockquote>
-              <figcaption>角色轉換：從親自下場「校長兼撞鐘」，轉向協作、授權與可複製的系統。</figcaption>
-            </figure>
-            <figure class="quote-item">
-              <blockquote>「不創業，就永遠是在拿自己的時間去換錢。」</blockquote>
-              <figcaption>本質覺醒：看清體力勞動與單人接案的極限，促使技術人思考結構性槓桿。</figcaption>
-            </figure>
+          <div class="control-label-row">
+            <span class="chart-sub">資源流向結構比例（總投入：<span id="alloc-total-hours">8.0</span> 小時）</span>
+            <span class="chart-sub" id="alloc-warning-tag">效率配置區間</span>
+          </div>
+          <div class="alloc-track" aria-hidden="true">
+            <div class="alloc-seg-labor" id="seg-labor" style="width: 56%"></div>
+            <div class="alloc-seg-capex" id="seg-capex" style="width: 19%"></div>
+            <div class="alloc-seg-recover" id="seg-recover" style="width: 19%"></div>
+            <div class="alloc-seg-friction" id="seg-friction" style="width: 6%"></div>
+          </div>
+          <div class="alloc-legend">
+            <span class="alloc-legend-item"><span class="swatch swatch-labor"></span>純勞動消耗</span>
+            <span class="alloc-legend-item"><span class="swatch swatch-capex"></span>人力資本投資</span>
+            <span class="alloc-legend-item"><span class="swatch swatch-recover"></span>恢復與激勵</span>
+            <span class="alloc-legend-item"><span class="swatch swatch-friction"></span>高交易成本浪費</span>
           </div>
         </div>
 
-        <div class="panel-sheet">
-          <div class="panel-header">
-            <span class="panel-title">收入模式槓桿互動拆解器</span>
-            <span class="mono-label">選取作者經歷情境或調整參數</span>
+        <div class="stat-row">
+          <div class="stat">
+            <span class="stat-label">當日有效產出指數</span>
+            <span class="figure-value" id="stat-daily-output">78.4</span>
+            <span class="stat-delta positive" id="stat-daily-note">邊際報酬維持正向</span>
+            <div class="stat-bar"><span class="bar-positive" id="bar-daily-output" style="width: 78%"></span></div>
           </div>
-
-          <div class="btn-row" role="group" aria-label="作者經歷情境預設">
-            <button type="button" class="kiln-btn is-active" id="preset-factory" onclick="applyLeveragePreset('factory')">國中外圓磨床</button>
-            <button type="button" class="kiln-btn" id="preset-ta" onclick="applyLeveragePreset('ta')">補習班助教打雜</button>
-            <button type="button" class="kiln-btn" id="preset-freelance" onclick="applyLeveragePreset('freelance')">大學產學與私案</button>
-            <button type="button" class="kiln-btn" id="preset-founder" onclick="applyLeveragePreset('founder')">低邊際成本創業</button>
+          <div class="stat">
+            <span class="stat-label">資本投資比率（CAPEX）</span>
+            <span class="figure-value" id="stat-capex-ratio">18.8%</span>
+            <span class="stat-delta" id="stat-capex-note">決定未來 12 個月斜率</span>
+            <div class="stat-bar"><span id="bar-capex-ratio" style="width: 38%"></span></div>
           </div>
+          <div class="stat">
+            <span class="stat-label">交易成本損耗率</span>
+            <span class="figure-value" id="stat-friction-loss">6.3%</span>
+            <span class="stat-delta compare" id="stat-friction-note">干擾越低，專注啟動越快</span>
+            <div class="stat-bar"><span class="bar-compare" id="bar-friction-loss" style="width: 6%"></span></div>
+          </div>
+        </div>
+        <p class="source-line" id="focus-diagnosis-line">經濟診斷：你保留了合理的恢復與資本投資比例，若能再降低環境干擾，專注啟動成本將更低。</p>
+      </div>
+    </section>
 
-          <div class="control-stack">
-            <div class="control-field">
-              <div class="control-label-row">
-                <label for="slider-time-bound" class="control-label">個人工時綁定度</label>
-                <span id="val-time-bound" class="control-val">95%</span>
-              </div>
-              <input type="range" id="slider-time-bound" min="10" max="100" value="95" oninput="handleLeverageSlider()">
+    <!-- SECTION 3: 教育、職涯與跨時空交易 -->
+    <section id="sec-3" class="narrative-section reveal-el">
+      <div class="section-head">
+        <span class="section-kicker">03｜教育與職涯決策</span>
+        <h2 class="section-title">不要只看「名目薪資」與學歷，要計算「跨時空交易」的真實報酬</h2>
+        <p class="section-lede">我們不是在「上班」，而是在經營一家名為「自己」的公司。薪水不是由努力決定，而是由「市場替代你的成本」決定。</p>
+      </div>
+
+      <div class="prose-col">
+        <p>在經濟學視角下，教育是一場「跨時空交易」：犧牲當下的消費與即時薪水，投入學費與專注力，換取未來的生產力。但這套投資取決於你學到的知識是否具備多種用途。</p>
+      </div>
+
+      <div class="formula-band">
+        <div class="formula-label">個人生產力的教育轉化函數</div>
+        <div class="formula-expr">個人產出 = ( 天賦 × 專注力投入 ) × 教育轉化率</div>
+      </div>
+
+      <div class="prose-col">
+        <p>如果只學習單一特定軟體操作，很容易被技術迭代淘汰（低轉化率）；若投資在經濟學思維、邏輯推理與跨領域溝通等底層能力，其用途廣且稀缺性高（高轉化率）。這也解釋了「高學歷、低薪水」的資源錯置：大學四年的真正成本不只是學費，而是若不讀這四年本可賺到的薪資與實戰經驗；當教育系統只顧著發放「訊號（文憑）」，卻沒能創造超過機會成本的人力資本增值，這筆交易在經濟上便是虧損的。</p>
+        <p>同樣的邏輯套用在職涯決策上，我們必須警惕「名目薪資幻覺」與「沉沒成本謬誤」。真正的高手懂得尋找自身的<strong>比較利益</strong>，結合兩種以上的稀缺技能（例如：懂經濟學與系統思考的工程師），讓自己變得難以被替代；同時在「延遲享樂」與「邊際效用」之間取得平衡——做一個<strong>高效率的享樂者</strong>，工作時極度專注，休息時徹底恢復。</p>
+      </div>
+
+      <!-- Interactive Career Comparison -->
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">職涯資產負債試算：高薪高工時（甲）vs. 留出進修資本（乙）</h3>
+            <p class="chart-sub">比較兩種職涯配置在 5 年內的「財務收入」與「人力資本累積淨值」（單位：新台幣萬元）</p>
+          </div>
+          <button type="button" class="btn" onclick="resetCareerSim()">還原文章範例（8萬 vs. 6萬）</button>
+        </div>
+
+        <div class="controls-panel">
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="control-label" for="career-a-salary">方案甲（純勞動型）起薪月薪（萬元）</label>
+              <span class="control-readout compare" id="val-a-salary">8.0 萬</span>
             </div>
-            <div class="control-field">
-              <div class="control-label-row">
-                <label for="slider-leverage" class="control-label">複製與委派槓桿倍數</label>
-                <span id="val-leverage" class="control-val">1.0x</span>
-              </div>
-              <input type="range" id="slider-leverage" min="10" max="50" value="10" oninput="handleLeverageSlider()">
+            <input type="range" id="career-a-salary" min="4" max="15" step="0.5" value="8" oninput="updateCareerSim()">
+          </div>
+
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="control-label" for="career-a-overtime">方案甲每日加班消耗（小時／日）</label>
+              <span class="control-readout compare" id="val-a-overtime">3.0 小時</span>
             </div>
+            <input type="range" id="career-a-overtime" min="0" max="5" step="0.5" value="3" oninput="updateCareerSim()">
           </div>
 
-          <div class="chart-wrap">
-            <canvas id="leverageChart" aria-label="投入時間與累積價值關係圖"></canvas>
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="control-label" for="career-b-salary">方案乙（資本累積型）起薪月薪（萬元）</label>
+              <span class="control-readout" id="val-b-salary">6.0 萬</span>
+            </div>
+            <input type="range" id="career-b-salary" min="4" max="15" step="0.5" value="6" oninput="updateCareerSim()">
           </div>
-          <div class="chart-caption">
-            <span id="leverage-summary">狀態：早八晚五操作磨床，技術熟練後只剩重複動作，價值隨工時線性封頂。</span>
-            <span class="mono-label" id="leverage-mc-tag">邊際成本：高（人手受限）</span>
+
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="control-label" for="career-b-study">方案乙每日進修投資（小時／日）</label>
+              <span class="control-readout" id="val-b-study">2.5 小時</span>
+            </div>
+            <input type="range" id="career-b-study" min="0" max="4" step="0.5" value="2.5" oninput="updateCareerSim()">
           </div>
         </div>
+
+        <div class="prose-col" style="margin-bottom: var(--space-md);">
+          <p>在預設情境中，<span class="hl-2">方案甲（名目月薪 8 萬但每日加班耗盡專注力）</span>看似起薪領先，但因為無暇累積新技能，年實質增值極低；而<span class="hl-1">方案乙（月薪 6 萬但保有每日進修時間）</span>透過跨時空資本投資持續拉高不可替代性，在數年後無論真實時薪或長期淨產值都將實現反超。</p>
+        </div>
+
+        <div class="chart-wrap" style="min-height: 290px;">
+          <svg id="career-chart" class="chart-svg" viewBox="0 0 760 280" role="img" aria-label="五年期職涯方案甲與方案乙實質總報酬對比折線圖"></svg>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <span class="stat-label">方案甲 第5年真實時薪</span>
+            <span class="figure-value" id="stat-a-hourly">364 元</span>
+            <span class="stat-delta compare" id="stat-a-sub">含加班工時稀釋與低成長</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">方案乙 第5年真實時薪</span>
+            <span class="figure-value" id="stat-b-hourly">685 元</span>
+            <span class="stat-delta" id="stat-b-sub">技能複合帶動議價力躍升</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">5年累積實質總價值領先者</span>
+            <span class="figure-value" id="stat-career-winner">方案乙 +142 萬</span>
+            <span class="stat-delta positive" id="stat-career-cross">第 3 年起完成黃金反超</span>
+          </div>
+        </div>
+        <p class="source-line">註：模型以「年薪 12 個月＋進修轉化之複利議價增值率」估算實質人力資本與財務總值，具體漲幅因產業而異。</p>
       </div>
     </section>
 
-    <!-- 第二章：六階段成長軌跡（全展開 + 互動式索引聯動） -->
-    <section class="chapter reveal-item" aria-labelledby="ch2-heading">
-      <div class="chapter-header">
-        <span class="ascii-kicker chapter-index">CHAPTER 02 · SIX STAGES OF INCUBATION</span>
-        <h2 id="ch2-heading" class="section-title">從黑手車間到海外實驗室：孵化創業念頭的六個現場</h2>
-        <p class="prose">作者將自己創業前的十餘年拆解成六個關鍵時期。點選下方任一階段索引，可聚焦檢視該時期的場域轉換、實作內容與留下的認知印記。</p>
+    <!-- SECTION 4: 起點不平等與斜率戰勝存量 -->
+    <section id="sec-4" class="narrative-section reveal-el">
+      <div class="section-head">
+        <span class="section-kicker">04｜動態增長與複利</span>
+        <h2 class="section-title">起點的不平等是現實，但長期決定命運的是「成長斜率」</h2>
+        <p class="section-lede">經濟學並不否認資源稟賦的落差；它只冷靜指出：資源越貧乏的人，決策錯誤的成本越高，也越需要靠「流量的累積速度」翻盤。</p>
       </div>
 
-      <div class="timeline-nav" role="tablist" aria-label="創業孵化六階段快速聚焦">
-        <button type="button" class="stage-pill is-selected" id="pill-1" onclick="focusStage(1)">
-          <span class="stage-num">STAGE 01</span>
-          <span class="stage-name">國小三年級・加工廠</span>
-        </button>
-        <button type="button" class="stage-pill" id="pill-2" onclick="focusStage(2)">
-          <span class="stage-num">STAGE 02</span>
-          <span class="stage-name">國中暑假・外圓磨床</span>
-        </button>
-        <button type="button" class="stage-pill" id="pill-3" onclick="focusStage(3)">
-          <span class="stage-num">STAGE 03</span>
-          <span class="stage-name">高中・燒錄機大補帖</span>
-        </button>
-        <button type="button" class="stage-pill" id="pill-4" onclick="focusStage(4)">
-          <span class="stage-num">STAGE 04</span>
-          <span class="stage-name">大學前・補習班助教</span>
-        </button>
-        <button type="button" class="stage-pill" id="pill-5" onclick="focusStage(5)">
-          <span class="stage-num">STAGE 05</span>
-          <span class="stage-name">大二下・實驗室產學</span>
-        </button>
-        <button type="button" class="stage-pill" id="pill-6" onclick="focusStage(6)">
-          <span class="stage-num">STAGE 06</span>
-          <span class="stage-name">碩博海外・兩頭燒</span>
-        </button>
+      <div class="prose-col">
+        <p>每個人生來擁有的遺傳天賦、家庭財富與地理文化條件（決定交易成本高低），在經濟學上稱為「資源稟賦」或跨代配置的「初始存量（Stock）」。對於起點資源較少的人來說，時間容易被生存必需品耗盡而落入貧窮陷阱——富人有試錯與浪費的本錢，稀缺者則必須將每一分專注力投在回報率最高處。</p>
+        <p>然而，結合亞當‧格蘭特《隱性潛能》的洞察，真正拉開長期差距的不是當下的存量位置，而是人生的<strong>導函數——「斜率（Slope）」</strong>，也就是人力資本的複利增長率。一個<span class="hl-1">起點僅有 10 但年成長斜率達 20% 的人</span>，長期下來終將超越<span class="hl-2">起點高達 100 但安於現狀、年斜率僅 2% 的人</span>。</p>
+        <p>這種陡峭斜率來自三種關鍵行為：將有限資源高度再投資於自我增值、快速從失敗提取教訓以降低恢復的邊際成本，以及將兩種以上稀缺技能交集出「相乘而非相加」的複合效應。</p>
       </div>
 
-      <div class="stages-list" id="stages-list">
-        <article class="stage-row is-highlighted" id="stage-row-1" onclick="focusStage(1)">
-          <div class="stage-era">
-            <span class="period">01 · 童年勞動</span>
-            <span class="place">家族機械加工廠</span>
+      <!-- Core Interactive Figure 1: Stock vs Slope -->
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">存量 vs. 斜率：低起點高增長軌跡何時超越高起點停滯者？</h3>
+            <p class="chart-sub">調整雙方初始存量（Stock）與年複利斜率（Flow Growth Rate），灰色線為 5% 與 10% 市場常態參考基準</p>
           </div>
-          <div class="stage-body">
-            <h3>在噪音與鐵板倒角間，看見「賺錢的代價」</h3>
-            <p>
-              家裡經營噪音很大的機械加工廠，正值台灣經濟起飛期。雖然父母希望孩子多讀書、不必像自己做工這麼辛苦，家族氛圍仍普遍認為「創業當老闆好過去給別人請」。小學三年級起，作者與姊姊假日便在工廠幫忙——從把規格品「穿衣服」（包報紙、依數量算錢），到稍大後用倒角機替鐵板倒角。雖然常想偷溜去玩，卻深刻體會到賺錢必須付出真實代價。
-            </p>
-          </div>
-          <div class="stage-insight">
-            <span class="tag">種子期</span>
-            <span class="lesson">家族經濟起飛的時空背景，悄然種下「自己當老闆」的初始渴望。</span>
-          </div>
-        </article>
+          <button type="button" class="btn" onclick="resetSlopeSim()">重設為文章基準 (10@20% vs. 100@2%)</button>
+        </div>
 
-        <article class="stage-row" id="stage-row-2" onclick="focusStage(2)">
-          <div class="stage-era">
-            <span class="period">02 · 國中聯考後</span>
-            <span class="place">外圓磨床作業線</span>
+        <div class="controls-panel">
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="control-label" for="slope-a-start">高斜率者：初始存量</label>
+              <span class="control-readout" id="val-slope-a-start">10</span>
+            </div>
+            <input type="range" id="slope-a-start" min="5" max="50" step="5" value="10" oninput="updateSlopeChart()">
           </div>
-          <div class="stage-body">
-            <h3>早八晚五聽收音機，親身體驗「拿時間換錢」</h3>
-            <p>
-              國中聯考剛結束、還沒放榜的暑假，自認考不好、未來或許念五專二專就出社會的作者，直接進工廠當起類正職員工，磨了整整兩個月的外圓磨床。每天早八晚五聽著收音機，生活比上班族還規律。學會技術之後，每天就只是重複相同動作，人被牢牢綁死在機台前——那是他對「枯燥」與「拿時間換錢」最刻骨的體感記憶。
-            </p>
-          </div>
-          <div class="stage-insight">
-            <span class="tag">重複勞動</span>
-            <span class="lesson">技術本身若無法複製，熟練後只會換來更穩固的時間牢籠。</span>
-          </div>
-        </article>
 
-        <article class="stage-row" id="stage-row-3" onclick="focusStage(3)">
-          <div class="stage-era">
-            <span class="period">03 · 高中試錯</span>
-            <span class="place">IDE 2x 燒錄器生意</span>
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="control-label" for="slope-a-rate">高斜率者：年增長斜率</label>
+              <span class="control-readout" id="val-slope-a-rate">20%</span>
+            </div>
+            <input type="range" id="slope-a-rate" min="5" max="35" step="1" value="20" oninput="updateSlopeChart()">
           </div>
-          <div class="stage-body">
-            <h3>買理財雜誌、自學程式，卻從賣盜版遊戲光碟起步</h3>
-            <p>
-              高中對賺錢更有興趣，開始買理財雜誌，也自學程式語言，但能力只有「半桶水」，身邊更沒人懂怎麼靠軟體變現。適逢 CD 燒錄器剛上市，他拿出全部積蓄買了一台 IDE 2 倍速燒錄機，和朋友拷貝原版光碟與大補帖賣給同學，和光華商場拼價格。結果這門生意還沒開始就被父親重手毀掉——不僅違法，也太耗時間。
-            </p>
-          </div>
-          <div class="stage-insight">
-            <span class="tag">供應鏈初體驗</span>
-            <span class="lesson">雖在起步前夭折，卻第一次完整親手經辦採購、生產、定價與銷售。</span>
-          </div>
-        </article>
 
-        <article class="stage-row" id="stage-row-4" onclick="focusStage(4)">
-          <div class="stage-era">
-            <span class="period">04 · 大學前夕</span>
-            <span class="place">個人小補習班</span>
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="control-label" for="slope-b-start">高起點者：初始存量</label>
+              <span class="control-readout compare" id="val-slope-b-start">100</span>
+            </div>
+            <input type="range" id="slope-b-start" min="50" max="200" step="10" value="100" oninput="updateSlopeChart()">
           </div>
-          <div class="stage-body">
-            <h3>打雜助教的近距離觀察：微型創業的「校長兼撞鐘」</h3>
-            <p>
-              上大學前，他到過去補習班老師出來單幹的小補習班當助教。名義上是助教，實則全場打雜，錢不多事不少。從旁看著老師親自當司機載學生、上台授課、處理學費、打掃教室內外環境，還要協調其他科任老師的時間——作者這才驚覺，原來「微型創業」如此耗神，而回頭看自己卻「好像甚麼也不會，要創啥鬼」。
-            </p>
-          </div>
-          <div class="stage-insight">
-            <span class="tag">現實落差</span>
-            <span class="lesson">看清初創老闆「校長兼撞鐘」的真實重量，意識到自身技能的匱乏。</span>
-          </div>
-        </article>
 
-        <article class="stage-row" id="stage-row-5" onclick="focusStage(5)">
-          <div class="stage-era">
-            <span class="period">05 · 大二下轉折</span>
-            <span class="place">大學實驗室與私案</span>
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="control-label" for="slope-b-rate">高起點者：年增長斜率</label>
+              <span class="control-readout compare" id="val-slope-b-rate">2%</span>
+            </div>
+            <input type="range" id="slope-b-rate" min="0" max="12" step="1" value="2" oninput="updateSlopeChart()">
           </div>
-          <div class="stage-body">
-            <h3>不計代價投入產學合作，刻意「不收錢」只為填滿水桶</h3>
-            <p>
-              大一大二寒假仍在工廠打工，直到大二下進實驗室做實務專題，指導教授正好有接業界產學合作案，先前自學的「程式設計」終於派上用場！他同時接下教授案件、私接軟體專案，並為推甄研究所參加專題競賽與論文發表。面對教授和業主給的報酬，他全數婉拒——只因當時一心想驗證自身實力到底能不能在業界混口飯吃，把「半桶水」給徹底填滿。
-            </p>
-          </div>
-          <div class="stage-insight">
-            <span class="tag">實力校準</span>
-            <span class="lesson">目標明確就會有用不完的精力；把「實戰驗證機會」視為最高報酬。</span>
-          </div>
-        </article>
 
-        <article class="stage-row" id="stage-row-6" onclick="focusStage(6)">
-          <div class="stage-era">
-            <span class="period">06 · 碩士至博班</span>
-            <span class="place">國內產學 × 國外研究</span>
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="control-label" for="slope-years">觀察時間軸（年）</label>
+              <span class="control-readout neutral" id="val-slope-years">20 年</span>
+            </div>
+            <input type="range" id="slope-years" min="10" max="25" step="1" value="20" oninput="updateSlopeChart()">
           </div>
-          <div class="stage-body">
-            <h3>拉高創業起點：在海外「蠟燭兩頭燒」的能量累積</h3>
-            <p>
-              為求更高的創業起點與更廣的接觸面，他轉往離家近的學校讀碩士，同步鍛鍊「業界實務開發」與「出國學術能力」。碩班畢業後順利申請國外博士班，出國前短暫上班，出國後仍持續服務國內客戶，並與碩班指導教授合作國內產學案。口試前更受博班教授推薦至國外研究中心兼職見識。就在心理與營運看似都準備萬全時，他寫下結語：「想不到這才是我天真的開始。」
-            </p>
+        </div>
+
+        <div class="chart-wrap" style="min-height: 330px;">
+          <svg id="slope-chart" class="chart-svg" viewBox="0 0 760 320" role="img" aria-label="存量與斜率複利成長曲線交叉圖"></svg>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <span class="stat-label">高斜率者 期末資本存量</span>
+            <span class="figure-value" id="stat-slope-a-end">383.4</span>
+            <span class="stat-delta" id="stat-slope-a-mult">較起點成長 38.3×</span>
+            <div class="stat-bar"><span id="bar-slope-a" style="width: 80%"></span></div>
           </div>
-          <div class="stage-insight">
-            <span class="tag">天真的起點</span>
-            <span class="lesson">跨海雙軌累積了技術與人脈資本，卻尚未真正碰觸商場真實考驗。</span>
+          <div class="stat">
+            <span class="stat-label">高起點者 期末資本存量</span>
+            <span class="figure-value" id="stat-slope-b-end">148.6</span>
+            <span class="stat-delta compare" id="stat-slope-b-mult">較起點成長 1.5×</span>
+            <div class="stat-bar"><span class="bar-compare" id="bar-slope-b" style="width: 31%"></span></div>
           </div>
-        </article>
+          <div class="stat">
+            <span class="stat-label">曲線交叉關鍵年</span>
+            <span class="figure-value" id="stat-slope-cross">第 14.2 年</span>
+            <span class="stat-delta positive" id="stat-slope-cross-note">交叉點前需要承受「時間滯後」的耐心</span>
+          </div>
+        </div>
+        <p class="source-line">數據模型：V(t) = S₀ × (1 + r)^t；結合索維爾《經濟學的思考方式》與格蘭特《隱性潛能》斜率概念。</p>
       </div>
     </section>
 
-    <!-- 第三章：雙重微型創業解剖（供應鏈 vs 校長兼撞鐘） -->
-    <section class="chapter reveal-item" aria-labelledby="ch3-heading">
-      <div class="chapter-header">
-        <span class="ascii-kicker chapter-index">CHAPTER 03 · MICRO-VENTURE ANATOMY</span>
-        <h2 id="ch3-heading" class="section-title">兩個早期的商業課堂：供應鏈試錯與「校長兼撞鐘」</h2>
-        <p class="prose">
-          創業不是靈光乍現，而是對「供需鏈條」與「角色分工」的具體拆解。切換下方兩個真實案例，點選各個環節，檢視作者在尚未擁有合法公司前就已碰觸的營運現實。
-        </p>
+    <!-- SECTION 5: 誘因結構與系統思考 -->
+    <section id="sec-5" class="narrative-section reveal-el">
+      <div class="section-head">
+        <span class="section-kicker">05｜跨學科整合</span>
+        <h2 class="section-title">誘因結構決定資源配置的行為，別用意志力對抗錯誤結構</h2>
+        <p class="section-lede">把經濟學的配置、隱性潛能的斜率與梅多斯《系統思考》串聯起來，我們得到一句終極公式：誘因結構決定了資源流向與成長斜率。</p>
       </div>
 
-      <div class="panel-sheet case-container">
-        <div class="panel-header">
-          <div class="btn-row" role="group" aria-label="微型創業案例切換" style="margin-bottom: 0;">
-            <button type="button" class="kiln-btn is-active" id="case-btn-cd" onclick="switchMicroCase('cd')">案例 A｜高中燒錄光碟供應鏈（5 環節）</button>
-            <button type="button" class="kiln-btn" id="case-btn-cram" onclick="switchMicroCase('cram')">案例 B｜補習班老師五頂帽子（5 角色）</button>
+      <div class="prose-col">
+        <p>系統動力學有一句核心名言：「結構決定行為。」水不需要人教就會往低處流，你只需要把渠道挖好。在經濟學中，這套渠道就是由獎懲機制、環境摩擦力與價格訊號組成的<strong>誘因結構</strong>。如果組織論資排輩，員工的專注力就會自動流向等待與應酬；如果生活環境充滿開著通知的社群軟體，意志力（不穩定的流量）永遠贏不過易受干擾的結構。</p>
+        <p>因此，看清結構比單純努力工作更重要——因為在錯誤的結構裡越努力，可能只是在強化讓你停滯的負回饋迴路。理解這一點，也能治癒我們對當下努力的焦慮：當你正投入時間改造結構、學習複雜技術時，結果的「時間滯後（Time Delay）」只是物理規律。</p>
+      </div>
+
+      <div class="formula-band">
+        <div class="formula-label">三本書串聯的經營人生演算法</div>
+        <div class="formula-expr">優化誘因結構 → 自動引導正確資源配置 → 產生陡峭成長斜率 → 累積巨大資本存量</div>
+      </div>
+
+      <!-- Interactive System Loop Explorer -->
+      <div class="figure-block card-wrapper">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">系統回饋迴路解析：成長引擎（增強迴路）vs. 窮忙陷阱（調節迴路）</h3>
+            <p class="chart-sub">點選迴路類型與節點，查看系統動力學與個人經濟學的雙重視角解讀</p>
           </div>
-          <span class="mono-label" id="case-subtitle">點選下方節點檢視細節</span>
+          <div class="btn-row" role="group" aria-label="選擇回饋迴路">
+            <button type="button" class="btn active-tab" id="btn-loop-r" onclick="setLoopMode('reinforcing')">增強迴路：成長加速規</button>
+            <button type="button" class="btn" id="btn-loop-b" onclick="setLoopMode('balancing')">調節迴路：窮忙鎖死迴圈</button>
+          </div>
         </div>
 
-        <div class="node-chain" id="node-chain" role="list"></div>
-
-        <div class="node-detail-box" id="node-detail-box">
-          <div class="detail-meta" id="detail-meta">NODE 01 · 資本投入</div>
-          <h4 id="detail-title">全部積蓄買下 IDE 2 倍速燒錄機</h4>
-          <p id="detail-desc">當時 CD 燒錄器剛上市屬於高單價硬體，作者幾乎投入身上所有資金購置設備，這也是人生第一次為了商業目的主動承擔固定資產投資。</p>
+        <div class="loop-diagram-grid">
+          <div class="loop-steps" id="loop-nodes-container">
+            <!-- Populated by JS -->
+          </div>
+          <div class="loop-detail-box" id="loop-detail-panel">
+            <!-- Populated by JS -->
+          </div>
         </div>
+        <p class="source-line">整理自德內拉‧梅多斯《系統思考》增強／調節迴路概念與文章系統動力分析</p>
       </div>
     </section>
 
-    <!-- 第四章：大二下轉折與能力水桶模型 -->
-    <section class="chapter reveal-item" aria-labelledby="ch4-heading">
-      <div class="chapter-header">
-        <span class="ascii-kicker chapter-index">CHAPTER 04 · FILLING THE BUCKET</span>
-        <h2 id="ch4-heading" class="section-title">為什麼他拒絕實質薪資，把「驗證實力」當作最大報酬？</h2>
+    <!-- SECTION 6: 決策三部曲與個人 PPF -->
+    <section id="sec-6" class="narrative-section reveal-el">
+      <div class="section-head">
+        <span class="section-kicker">06｜通用決策模型與生產可能邊界</span>
+        <h2 class="section-title">先檢查地圖，再改裝引擎，最後踩下油門：三部曲與 PPF 外擴</h2>
+        <p class="section-lede">面對「該先配置資源，還是先改善結構？」這個問題，最合理的順序是：經濟診斷止血 → 槓桿點結構改裝 → 大規模複利投入。</p>
       </div>
 
-      <div class="split-layout">
-        <div class="panel-sheet">
-          <div class="panel-header">
-            <span class="panel-title">能力水桶與策略權衡比較</span>
-            <span class="mono-label">切換不同成長策略檢視變化</span>
-          </div>
+      <div class="prose-col">
+        <p>如果把人生比作一輛賽車，在舊的 1,000 cc 引擎上加再多油（投入再多工時），速度永遠快不起來。我們必須先像冷酷的會計師般盤點機會成本並停損（第一階段：經濟診斷）；接著犧牲部分當下產出作為「資本支出」，將引擎改裝成自動化工具、費曼輸出系統或指數化投資架構（第二階段：結構優化）；最後才在高效結構上全力加速（第三階段：斜率噴發）。</p>
+      </div>
 
-          <div class="btn-row" role="group" aria-label="成長策略對照">
-            <button type="button" class="kiln-btn" id="strat-hs" onclick="selectStrategy('hs')">高中時期（黑手＋半桶水程式）</button>
-            <button type="button" class="kiln-btn is-active" id="strat-uni" onclick="selectStrategy('uni')">作者實踐（無償產學＋碩博雙軌）</button>
-            <button type="button" class="kiln-btn" id="strat-alt" onclick="selectStrategy('alt')">對照情境（只打零工或純走學術）</button>
+      <!-- Domain Blueprint Table -->
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">通用決策「三部曲」在四大人生領域的實踐對照</h3>
+            <p class="chart-sub">切換領域查看如何依序執行診斷、結構改裝與斜率複利</p>
           </div>
-
-          <div class="chart-wrap">
-            <canvas id="capabilityChart" aria-label="四維能力水桶累積對照圖"></canvas>
+          <div class="btn-row" role="group" aria-label="篩選領域">
+            <button type="button" class="btn active-tab" id="btn-dom-all" onclick="filterDomain('all')">全部領域總覽</button>
+            <button type="button" class="btn" id="btn-dom-edu" onclick="filterDomain('edu')">教育學習</button>
+            <button type="button" class="btn" id="btn-dom-career" onclick="filterDomain('career')">職涯發展</button>
+            <button type="button" class="btn" id="btn-dom-invest" onclick="filterDomain('invest')">投資理財</button>
+            <button type="button" class="btn" id="btn-dom-startup" onclick="filterDomain('startup')">創業實踐</button>
           </div>
+        </div>
 
-          <table class="kiln-table" aria-label="策略維度說明表">
+        <div class="data-table-wrap">
+          <table class="fig-table">
             <thead>
               <tr>
-                <th>維度</th>
-                <th>對應文本行動</th>
-                <th style="text-align: right;">累積度</th>
+                <th>領域</th>
+                <th>第一階段：經濟診斷（止血）</th>
+                <th>第二階段：結構優化（改裝引擎）</th>
+                <th>第三階段：斜率噴發（複利結果）</th>
               </tr>
             </thead>
-            <tbody id="capability-table-body"></tbody>
+            <tbody id="domain-table-body">
+              <!-- Populated by JS -->
+            </tbody>
           </table>
         </div>
+      </div>
 
-        <div>
-          <p class="prose">
-            在大二下進入實驗室之前，作者對未來一片茫然：「到底要考研究所畢業進公司上班，還是有機會創業？」轉折之所以發生，是因為他抓住了兩個關鍵原則：<strong>第一，不計代價的投入度；第二，對「報酬定義」的徹底重寫。</strong>
-          </p>
-          <p class="prose">
-            無論是協助指導教授執行產學合作，還是私下接到的軟體專案，對方原本都要支付酬勞，作者卻一概婉拒。他深知自己過去自學程式一直是「半桶水」，出了工廠黑手技能就無計可施；因此，有人願意把真實專案交給他試煉、讓他校準自己在業界到底處於什麼水準，對當時的他而言已是「最大的報酬」。
-          </p>
-          <p class="prose">
-            到了碩士與海外博士階段，這套邏輯更進一步升級為「拉高起點與擴張接觸面」：碩班刻意兼顧業界採用的實務開發與出國學術能力；博班期間一邊在國外研究機構兼職見識海外職場，一邊跨海維持與台灣碩班教授的產學合作與客戶服務，寧願「蠟燭兩頭燒」，也不肯切斷與本土產業脈動的連結。
-          </p>
+      <div class="prose-col">
+        <p>這套三部曲也完美回答了人生最殘酷的數學曲線——<strong>生產可能邊界（Production Possibility Frontier, PPF）</strong>。在既定資源與結構下，你不可能同時擁有無限的「事業產出」與無限的「生活品質」；越往單一極端壓榨（例如每天工作 12 小時再多加 1 小時），所犧牲的就不再是無聊時間，而是核心睡眠與健康，<strong>邊際轉換率（MRT）會急遽惡化</strong>。</p>
+        <p>許多人的悲哀在於一輩子都在<span class="hl-2">現有 PPF 的邊界內滑行（分心內耗）</span>，卻誤以為自己已觸及極限。而真正的高手不會只在舊曲線上忍痛取捨，他們透過技術工具（AI 與自動化）、人力資本累積與系統擁有權，將整條<span class="hl-1">PPF 邊界向外擴張</span>——讓未來的自己用更少力氣，同時換得更高的事業產出與生活品質。</p>
+      </div>
+
+      <!-- Core Interactive Figure 2: Personal PPF Lab -->
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">個人「生產可能邊界（PPF）」與邊際轉換率（MRT）實驗室</h3>
+            <p class="chart-sub">切換結構狀態並滑動資源傾斜方向，觀察「邊界內浪費」、「邊界上取捨代價」與「結構外擴」</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="PPF 結構狀態">
+            <button type="button" class="btn" id="btn-ppf-inside" onclick="setPpfMode('inside')">邊界內滑行（低效分心）</button>
+            <button type="button" class="btn active-tab" id="btn-ppf-on" onclick="setPpfMode('on')">邊界上取捨（現有極限）</button>
+            <button type="button" class="btn" id="btn-ppf-expand" onclick="setPpfMode('expand')">結構投資外擴（引擎升級）</button>
+          </div>
         </div>
+
+        <div class="controls-panel">
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="control-label" for="ppf-tilt">資源配置傾斜度（從生活恢復轉向事業衝刺）</label>
+              <span class="control-readout" id="val-ppf-tilt">55% 事業投入</span>
+            </div>
+            <input type="range" id="ppf-tilt" min="15" max="92" step="1" value="55" oninput="updatePpfChart()">
+          </div>
+
+          <div class="control-field">
+            <div class="control-label-row">
+              <label class="control-label" for="ppf-tech">結構升級槓桿（AI 自動化／系統資本）</label>
+              <span class="control-readout neutral" id="val-ppf-tech">基準 1.00×</span>
+            </div>
+            <input type="range" id="ppf-tech" min="1.0" max="1.6" step="0.05" value="1.35" oninput="updatePpfFromSlider()">
+          </div>
+        </div>
+
+        <div class="chart-wrap" style="min-height: 340px;">
+          <svg id="ppf-chart" class="chart-svg" viewBox="0 0 760 330" role="img" aria-label="個人生產可能邊界凹向原點曲線與切線邊際轉換率圖"></svg>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat">
+            <span class="stat-label">事業產出與收入指數</span>
+            <span class="figure-value" id="stat-ppf-x">71.5</span>
+            <span class="stat-delta" id="stat-ppf-x-note">現有結構配置點</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">生活品質與健康恢復</span>
+            <span class="figure-value" id="stat-ppf-y">73.8</span>
+            <span class="stat-delta positive" id="stat-ppf-y-note">處於可持續恢復區間</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">邊際轉換率（MRT 代價）</span>
+            <span class="figure-value" id="stat-ppf-mrt">1.15</span>
+            <span class="stat-delta compare" id="stat-ppf-mrt-note">每多換 1 單位事業需犧牲 1.15 單位生活</span>
+          </div>
+        </div>
+        <p class="source-line" id="ppf-diagnosis-line">結構判讀：你正在現有 PPF 邊界上運作；若想同時提升兩者，需停止單純加時，轉向「結構外擴」投資。</p>
       </div>
     </section>
 
-    <!-- 第五章：家庭教育、學校慣性與天真的開始 -->
-    <section class="chapter reveal-item" aria-labelledby="ch5-heading">
-      <div class="chapter-header">
-        <span class="ascii-kicker chapter-index">CHAPTER 05 · TRAJECTORY INERTIA</span>
-        <h2 id="ch5-heading" class="section-title">家庭火種與學校慣性：誰推著我們走向不同的軌道？</h2>
+    <!-- SECTION 7: 終章 實作檢核工作台 -->
+    <section id="sec-7" class="narrative-section reveal-el">
+      <div class="section-head">
+        <span class="section-kicker">07｜行動與自我診斷</span>
+        <h2 class="section-title">不要用戰術上的勤奮，掩蓋戰略上的懶惰：你的人生系統檢核表</h2>
+        <p class="section-lede">把這套跨學科思維收斂為可執行的盤點清單。你的勾選與系統筆記會自動儲存，下次開啟仍可接續檢視。</p>
       </div>
 
-      <div class="split-layout">
-        <div>
-          <p class="prose">
-            文章結尾，作者跳脫個人編年史，提出一個深刻的社會觀察：父母對子女行為的影響極為深遠。「家庭教育」往往構成人生最初的主軌道；除非「學校教育」或生命中出現一股更大的外部吸引力，否則在慣性作用下，人很容易順著父母熟悉的路線前行。
-          </p>
-          <p class="prose">
-            如果父母是公務員或「三師」（老師、醫師、律師），多半希望孩子把書讀高一點，走向他們認定穩定好走的路；而生長在經濟起飛期機械加工廠的作者，心底早已埋下創業火種。當他在求學路上不斷流露想自己創業的念頭時，身旁遇見的大學、碩班與博班導師竟也默默推了一把——從產學案、研究機會到國外兼職推薦，印證了作者口中的「吸引力法則」。
-          </p>
-          <p class="prose">
-            然而故事停在最耐人尋味的伏筆：當他集齊了工廠歷練、供應鏈試錯、無償實戰校準、碩博雙軌與海外見識，以為自己在心理與營運層面都已準備足夠時，真實的創業考驗才剛剛要揭穿他的「天真」。
-          </p>
-        </div>
-
-        <div class="panel-sheet">
-          <div class="panel-header">
-            <span class="panel-title">軌道慣性與吸引力推演圖解</span>
-            <span class="mono-label">調整家庭底色與導師推力</span>
+      <div class="figure-block">
+        <div class="figure-header">
+          <div>
+            <h3 class="chart-title">個人系統動力與 PPF 實戰檢核工作台</h3>
+            <p class="chart-sub">完成下方 7 項檢核並寫下現階段系統瓶頸，可隨時匯出純文字診斷紀錄</p>
           </div>
-
-          <div class="btn-row" role="group" aria-label="家庭背景選擇">
-            <button type="button" class="kiln-btn is-active" id="fam-factory" onclick="setTrajectory('factory', null)">家庭：機械加工廠（創業氛圍）</button>
-            <button type="button" class="kiln-btn" id="fam-civil" onclick="setTrajectory('civil', null)">家庭：公務員／三師（求穩軌道）</button>
-          </div>
-          <div class="btn-row" role="group" aria-label="外部吸引力選擇">
-            <button type="button" class="kiln-btn" id="pull-none" onclick="setTrajectory(null, 'none')">環境：順應慣性（無額外拉力）</button>
-            <button type="button" class="kiln-btn is-active" id="pull-mentor" onclick="setTrajectory(null, 'mentor')">環境：導師推一把（產學／海外見識）</button>
-          </div>
-
-          <div class="trajectory-svg-wrap">
-            <svg class="trajectory-svg" viewBox="0 0 560 220" role="img" aria-labelledby="traj-svg-title">
-              <title id="traj-svg-title">家庭慣性與學校導師推力對職涯軌道的影響示意圖</title>
-              <!-- 參考線 -->
-              <line x1="40" y1="180" x2="530" y2="180" stroke="var(--outline-variant)" stroke-width="1" />
-              <line x1="40" y1="110" x2="530" y2="110" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
-              <line x1="40" y1="40" x2="530" y2="40" stroke="var(--outline-variant)" stroke-width="1" stroke-dasharray="4 4" />
-
-              <!-- 軌道標籤 -->
-              <text x="40" y="32" fill="var(--secondary)" font-size="11" font-family="var(--font-label)">高槓桿創業孵化軌道（跨領域資本＋實戰驗證）</text>
-              <text x="40" y="102" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">專業受僱／傳統接班軌道（穩定但偏線性時間換錢）</text>
-              <text x="40" y="172" fill="var(--on-surface-variant)" font-size="11" font-family="var(--font-label)">純勞力重複軌道（早八晚五磨床／受限於單一技能）</text>
-
-              <!-- 慣性虛線 -->
-              <path id="svg-inertia-path" d="M 50 155 Q 240 145 510 120" fill="none" stroke="var(--data-context)" stroke-width="2" stroke-dasharray="5 5" />
-
-              <!-- 實際軌跡主線 -->
-              <path id="svg-actual-path" d="M 50 155 C 160 150, 220 110, 300 85 S 420 50, 510 42" fill="none" stroke="var(--data-1)" stroke-width="2.5" />
-
-              <!-- 關鍵節點 -->
-              <circle cx="50" cy="155" r="5" fill="var(--data-3)" />
-              <text x="46" y="198" fill="var(--on-surface)" font-size="11" font-family="var(--font-body)">家庭起點</text>
-
-              <circle id="svg-node-turn" cx="270" cy="96" r="5" fill="var(--data-2)" />
-              <text id="svg-text-turn" x="242" y="198" fill="var(--tertiary)" font-size="11" font-family="var(--font-body)">大二下實驗室轉折</text>
-
-              <circle id="svg-node-end" cx="510" cy="42" r="6" fill="var(--data-2)" />
-              <text id="svg-text-end" x="448" y="198" fill="var(--on-surface)" font-size="11" font-family="var(--font-body)">天真的起點</text>
-            </svg>
-          </div>
-
-          <div class="node-detail-box" style="margin-top: var(--space-md);">
-            <div class="detail-meta" id="traj-meta">目前組合：機械加工廠家庭 × 導師推一把（作者實際路徑）</div>
-            <h4 id="traj-title">火種遇見助燃器：從黑手家庭跨入跨海產學創業前夜</h4>
-            <p id="traj-desc">家庭給予「自己當老闆」的初始火種，原本可能順著慣性走向傳統工廠或單打獨鬥；但實驗室產學與碩博指導教授的推薦成為關鍵拉力，將火種導引向技術與學術兼具的更高起點。</p>
+          <div class="btn-row">
+            <span class="status-banner" id="audit-progress-badge">已完成 0 / 7 項檢核</span>
+            <button type="button" class="btn primary" onclick="exportDiagnosisSummary()">匯出診斷報告 (.txt)</button>
+            <button type="button" class="btn" id="btn-reset-all" onclick="handleResetAudit(this)">重設紀錄</button>
           </div>
         </div>
+
+        <div class="audit-grid">
+          <div class="checklist-group">
+            <span class="compare-tag">A. 人生系統動力圖 4 步驟</span>
+            <label class="check-item">
+              <input type="checkbox" id="chk-1" onchange="toggleAuditCheck('chk-1')">
+              <span class="check-text">
+                <strong>1. 標出目前的「存量（Stock）」</strong>
+                <span>盤點手邊現有的資金、核心技能組合、健康狀態與可用專注時數。</span>
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-2" onchange="toggleAuditCheck('chk-2')">
+              <span class="check-text">
+                <strong>2. 找出關鍵的「入流（Inflow）」管道</strong>
+                <span>確認每天固定做哪件能增加人力資本或複利斜率的事。</span>
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-3" onchange="toggleAuditCheck('chk-3')">
+              <span class="check-text">
+                <strong>3. 封死「出流（Outflow）」漏洞</strong>
+                <span>切斷高交易成本的環境干擾（短影音、無效社交、過度焦慮）。</span>
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-4" onchange="toggleAuditCheck('chk-4')">
+              <span class="check-text">
+                <strong>4. 區分「時間滯後」與「結構錯誤」</strong>
+                <span>若努力尚無回報，確認是複利尚未跨越交叉點，還是引擎結構需要改裝。</span>
+              </span>
+            </label>
+          </div>
+
+          <div class="checklist-group">
+            <span class="compare-tag ref">B. 個人 PPF 實戰檢核 3 問</span>
+            <label class="check-item">
+              <input type="checkbox" id="chk-5" onchange="toggleAuditCheck('chk-5')">
+              <span class="check-text">
+                <strong>5. 我在邊界內滑行嗎？</strong>
+                <span>檢視是否因結構混亂或分心，導致付出了時間卻兩頭不到岸。</span>
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-6" onchange="toggleAuditCheck('chk-6')">
+              <span class="check-text">
+                <strong>6. 當前的邊際取捨值得嗎？</strong>
+                <span>為多賺一點錢而犧牲的健康與核心關係，其邊際成本是否已過高。</span>
+              </span>
+            </label>
+            <label class="check-item">
+              <input type="checkbox" id="chk-7" onchange="toggleAuditCheck('chk-7')">
+              <span class="check-text">
+                <strong>7. 我今天做了什麼讓邊界外擴的事？</strong>
+                <span>是否投資了自動化工作流、學習底層邏輯或建立可累積的系統資產。</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="notes-form">
+          <div class="control-field">
+            <label class="control-label" for="note-inflow">我的高斜率「入流」項目（每日固定資本投資）</label>
+            <textarea id="note-inflow" oninput="saveUserNotes()" placeholder="例如：每天早上 7:00–8:30 斷網閱讀與輸出學習筆記…"></textarea>
+          </div>
+          <div class="control-field">
+            <label class="control-label" for="note-outflow">亟需封死的「出流」與交易成本漏洞</label>
+            <textarea id="note-outflow" oninput="saveUserNotes()" placeholder="例如：睡前把手機留在客廳充電，減少無意識滑動…"></textarea>
+          </div>
+          <div class="control-field">
+            <label class="control-label" for="note-structure">下一季要改裝的「引擎結構（PPF 外擴槓桿）」</label>
+            <textarea id="note-structure" oninput="saveUserNotes()" placeholder="例如：將每週重複性報表自動化，騰出 4 小時投入跨領域技能…"></textarea>
+          </div>
+        </div>
+        <p class="source-line" id="export-feedback">所有操作與筆記皆會同步保存於工作階段中。</p>
       </div>
+
+      <footer class="article-footer">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+          <span>資料來源：整理自《一個工程師的管理之旅》專文〈經營人生的經濟學〉（2026年5月15日）。</span>
+          <a href="https://hits.sh/otakuyeh.github.io/blog/economics-of-managing-life.html/" target="_blank" rel="noopener noreferrer" aria-label="查看瀏覽計數統計">
+            <img src="https://hits.sh/otakuyeh.github.io/blog/economics-of-managing-life.html.svg" alt="Hits" style="display: block; height: 20px;">
+          </a>
+        </div>
+        <span>理論參照：湯瑪斯‧索維爾《經濟學的思考方式》、亞當‧格蘭特《隱性潛能》、德內拉‧梅多斯《系統思考》。</span>
+      </footer>
     </section>
 
-    <footer class="colophon">
-      <div>
-        <strong>資料來源與編註</strong>：取材自網誌《一個工程師的管理之旅》文章〈創業之路 (一)：從零開始的孵化〉（2023年5月25日）。本頁面將敘事中的管理概念、時間線與認知模型轉化為互動圖解，未增刪原作者之歷史事實。
-      </div>
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md);">
-        <div class="mono-label">下一章預告：創業初期的蠢事、踩坑與重來複盤</div>
-        <a href="https://hits.sh/otakuyeh.github.io/blog/startup-journey-01-incubation.html/" target="_blank" rel="noopener noreferrer" aria-label="查看瀏覽計數統計">
-          <img src="https://hits.sh/otakuyeh.github.io/blog/startup-journey-01-incubation.html.svg" alt="Hits" style="display: block; height: 20px;">
-        </a>
-      </div>
-    </footer>
   </main>
 
+  <api-shim></api-shim>
   <script>
-    // 讀取 CSS 設計代幣供 Chart.js 使用，避免硬編碼色票
-    function getToken(name) {
-      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    const DEFAULT_STATE = {
+      paradoxScale: `macro`,
+      focus: { labor: 4.5, capex: 1.5, recover: 1.5, friction: 0.5 },
+      career: { aSalary: 8, aOvertime: 3, bSalary: 6, bStudy: 2.5 },
+      slope: { aStart: 10, aRate: 20, bStart: 100, bRate: 2, years: 20 },
+      loopMode: `reinforcing`,
+      loopNodeIndex: 0,
+      domainFilter: `all`,
+      ppf: { mode: `on`, tilt: 55, tech: 1.35 },
+      checks: {},
+      notes: { inflow: ``, outflow: ``, structure: `` }
+    };
+
+    let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    let saveTimer = null;
+
+    function persistStateSoon() {
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(async function () {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          try {
+            await window.notebookAppApi.setAppState(appState);
+            const ind = document.getElementById(`persistence-indicator`);
+            if (ind) ind.textContent = `已自動儲存設定與診斷進度`;
+          } catch (e) {
+            /* ignore transient host save error */
+          }
+        }
+      }, 150);
     }
 
-    // ---------------------------------------------------------
-    // 1. 收入模式與槓桿光譜互動圖表 (Chart.js)
-    // ---------------------------------------------------------
-    let leverageChartInstance = null;
-
-    const leveragePresets = {
-      factory: {
-        timeBound: 95,
-        leverage: 10,
-        summary: `狀態：早八晚五操作磨床，技術熟練後只剩重複動作，價值隨工時線性封頂。`,
-        mcTag: `邊際成本：極高（完全依賴個人體力與時間）`
+    /* ---------- 1. Paradox Comparison ---------- */
+    const PARADOX_DATA = {
+      macro: {
+        leftTag: `高存量・低效食譜`,
+        leftTitle: `守著金山討飯吃的資源富國`,
+        leftDesc: `天然資源極度豐富，但制度誘因導向「爭奪既有財富（尋租）」而非創新研發。政府與企業忽視教育與技術投資，一旦資源紅利耗盡便陷入停滯。`,
+        leftStat1: `極高`,
+        leftSub1: `靜態礦產／既得優勢`,
+        leftStat2: `停滯或衰退`,
+        leftSub2: `尋租行為取代資本累積`,
+        rightTag: `低存量・高效食譜`,
+        rightTitle: `點石成金的瑞士與日本`,
+        rightDesc: `自然資源匱乏，但制度激勵人們將稀缺資源精準投入精密工業、教育與高附加價值製造。資源有限反而鍛造出極高的生產函數轉化率。`,
+        rightStat1: `貧乏`,
+        rightSub1: `缺乏礦產／腹地受限`,
+        rightStat2: `持續攀升`,
+        rightSub2: `人力資本與技術進步驅動`
       },
-      ta: {
-        timeBound: 85,
-        leverage: 14,
-        summary: `狀態：補習班打雜助教，親見校長兼撞鐘的辛勞，受限於單一教室與體力極限。`,
-        mcTag: `邊際成本：高（事多錢少，難以複製）`
-      },
-      freelance: {
-        timeBound: 65,
-        leverage: 24,
-        summary: `狀態：大學產學與軟體接案，靠程式槓桿放大單人產出，但仍需親力交付與維護。`,
-        mcTag: `邊際成本：中等（具備可重用程式碼，仍受限個人時數）`
-      },
-      founder: {
-        timeBound: 25,
-        leverage: 46,
-        summary: `狀態：落實「透過別人完成工作」與可複製系統，時間投入與總體價值開始指數分離。`,
-        mcTag: `邊際成本：低（具備組織與產品規模效應）`
+      micro: {
+        leftTag: `高忙碌・低轉化結構`,
+        leftTitle: `「勤奮懶惰」的純勞動消耗者`,
+        leftDesc: `每天忙於回覆郵件與加班，把稀缺專注力全耗在可重複取代的雜事上；下班疲憊後再用短影音紓壓，沒有任何資源流向「能力資本」。`,
+        leftStat1: `10+ 小時/日`,
+        leftSub1: `高工時但邊際報酬轉負`,
+        leftStat2: `平緩鎖死`,
+        leftSub2: `被市場替代的成本極低`,
+        rightTag: `高配置・複利結構`,
+        rightTitle: `經營「自己」這家公司的配置者`,
+        rightDesc: `看重每日 3 小時黃金專注力的機會成本，降低手機干擾的交易成本，並固定將時間投資於自動化流程、底層邏輯與稀缺技能組合。`,
+        rightStat1: `3 小時核心`,
+        rightSub1: `低干擾高專注投入`,
+        rightStat2: `陡峭攀升`,
+        rightSub2: `建立難以替代的比較利益`
       }
     };
 
-    function computeCurveData(timeBound, leverageFactor) {
-      const labels = [`第1年`, `第2年`, `第3年`, `第4年`, `第5年`, `第6年`];
-      const linearBaseline = [];
-      const currentModel = [];
-      const lev = leverageFactor / 10; // 1.0x to 5.0x
-      const freedom = (110 - timeBound) / 100; // 0.1 to 1.0
-
-      for (let i = 0; i < labels.length; i++) {
-        const t = i + 1;
-        linearBaseline.push(Math.round(t * 20));
-        // 低時間綁定 + 高槓桿帶來非線性複利累積
-        const val = Math.round((t * 18) * (1 + (lev - 1) * 0.35 * Math.pow(t / 3, 1 + freedom)));
-        currentModel.push(val);
-      }
-      return { labels: labels, linearBaseline: linearBaseline, currentModel: currentModel };
+    function setParadoxScale(scale) {
+      appState.paradoxScale = scale;
+      const d = PARADOX_DATA[scale] || PARADOX_DATA.macro;
+      const map = {
+        'paradox-left-tag': d.leftTag,
+        'paradox-left-title': d.leftTitle,
+        'paradox-left-desc': d.leftDesc,
+        'paradox-left-stat1': d.leftStat1,
+        'paradox-left-sub1': d.leftSub1,
+        'paradox-left-stat2': d.leftStat2,
+        'paradox-left-sub2': d.leftSub2,
+        'paradox-right-tag': d.rightTag,
+        'paradox-right-title': d.rightTitle,
+        'paradox-right-desc': d.rightDesc,
+        'paradox-right-stat1': d.rightStat1,
+        'paradox-right-sub1': d.rightSub1,
+        'paradox-right-stat2': d.rightStat2,
+        'paradox-right-sub2': d.rightSub2
+      };
+      Object.keys(map).forEach(function (id) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = map[id];
+      });
+      const btnMacro = document.getElementById(`btn-scale-macro`);
+      const btnMicro = document.getElementById(`btn-scale-micro`);
+      if (btnMacro) btnMacro.classList.toggle(`active-tab`, scale === `macro`);
+      if (btnMicro) btnMicro.classList.toggle(`active-tab`, scale === `micro`);
+      persistStateSoon();
     }
 
-    function initLeverageChart() {
-      const canvas = document.getElementById('leverageChart');
-      if (!canvas || typeof Chart === 'undefined') return;
+    /* ---------- 2. Daily Focus Allocator ---------- */
+    function updateFocusAllocation() {
+      const sLabor = document.getElementById(`slider-labor`);
+      const sCapex = document.getElementById(`slider-capex`);
+      const sRecover = document.getElementById(`slider-recover`);
+      const sFriction = document.getElementById(`slider-friction`);
+      if (!sLabor || !sCapex || !sRecover || !sFriction) return;
 
-      const data = computeCurveData(95, 10);
-      const cMoss = getToken('--data-1');
-      const cContext = getToken('--data-context');
-      const cInk = getToken('--on-surface');
-      const cMuted = getToken('--on-surface-variant');
-      const cGrid = getToken('--outline-variant');
+      const labor = parseFloat(sLabor.value);
+      const capex = parseFloat(sCapex.value);
+      const recover = parseFloat(sRecover.value);
+      const friction = parseFloat(sFriction.value);
+      appState.focus = { labor, capex, recover, friction };
 
-      leverageChartInstance = new Chart(canvas, {
-        type: 'line',
-        data: {
-          labels: data.labels,
-          datasets: [
-            {
-              label: `目前模式累積價值指數`,
-              data: data.currentModel,
-              borderColor: cMoss,
-              backgroundColor: cMoss,
-              borderWidth: 2,
-              pointRadius: 3.5,
-              tension: 0.25
-            },
-            {
-              label: `純拿時間換錢基準線`,
-              data: data.linearBaseline,
-              borderColor: cContext,
-              backgroundColor: cContext,
-              borderWidth: 1.5,
-              borderDash: [5, 5],
-              pointRadius: 2.5,
-              tension: 0
-            }
-          ]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: {
-              position: 'bottom',
-              labels: {
-                color: cInk,
-                boxWidth: 14,
-                font: { size: 12 }
-              }
-            }
-          },
-          scales: {
-            x: {
-              grid: { display: false },
-              ticks: { color: cMuted }
-            },
-            y: {
-              beginAtZero: true,
-              grid: { color: cGrid },
-              ticks: { color: cMuted },
-              title: {
-                display: true,
-                text: `相對價值與可擴展產出`,
-                color: cMuted,
-                font: { size: 11 }
-              }
-            }
-          }
+      const setText = function (id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      setText(`val-labor`, labor.toFixed(1) + ` 小時`);
+      setText(`val-capex`, capex.toFixed(1) + ` 小時`);
+      setText(`val-recover`, recover.toFixed(1) + ` 小時`);
+      setText(`val-friction`, friction.toFixed(1) + ` 小時`);
+
+      const total = Math.max(0.5, labor + capex + recover + friction);
+      setText(`alloc-total-hours`, total.toFixed(1));
+
+      const setWidth = function (id, pct) {
+        const el = document.getElementById(id);
+        if (el) el.style.width = pct.toFixed(1) + `%`;
+      };
+      setWidth(`seg-labor`, (labor / total) * 100);
+      setWidth(`seg-capex`, (capex / total) * 100);
+      setWidth(`seg-recover`, (recover / total) * 100);
+      setWidth(`seg-friction`, (friction / total) * 100);
+
+      // Diminishing marginal utility & friction penalty model
+      const fatiguePenalty = labor > 5 ? (labor - 5) * (labor - 5) * 3.8 : 0;
+      const recoveryBonus = Math.min(recover, 2) * 10;
+      const frictionPenalty = friction * 9.5;
+      const rawOutput = Math.min(labor, 5) * 11 + capex * 14 + recoveryBonus - fatiguePenalty - frictionPenalty;
+      const outputScore = Math.max(10, Math.min(100, rawOutput));
+
+      const capexRatio = (capex / total) * 100;
+      const frictionRatio = (friction / total) * 100;
+
+      setText(`stat-daily-output`, outputScore.toFixed(1));
+      setText(`stat-capex-ratio`, capexRatio.toFixed(1) + `%`);
+      setText(`stat-friction-loss`, frictionRatio.toFixed(1) + `%`);
+
+      setWidth(`bar-daily-output`, outputScore);
+      setWidth(`bar-capex-ratio`, Math.min(100, capexRatio * 2));
+      setWidth(`bar-friction-loss`, Math.min(100, frictionRatio * 2));
+
+      let diag = ``;
+      let tag = `效率配置區間`;
+      if (friction >= 2.0) {
+        tag = `高交易成本警告`;
+        diag = `經濟診斷：數位干擾與環境摩擦吞噬了 ${frictionRatio.toFixed(0)}% 的稀缺時間，建議將手機移出工作視線以降低啟動成本。`;
+      } else if (labor > 6.0 && recover < 1.0) {
+        tag = `邊際報酬轉負警告`;
+        diag = `經濟診斷：純勞動過長且缺乏恢復獎勵，已落入「勤奮的懶惰」區間，強迫加班反而損害隔天生產力。`;
+      } else if (capex < 1.0) {
+        tag = `資本投資不足`;
+        diag = `經濟診斷：幾乎全數資源都用於當期消耗（純勞動），未來 12 個月的成長斜率恐將趨於平緩。`;
+      } else {
+        tag = `健康複利結構`;
+        diag = `經濟診斷：兼顧當期產出、人力資本投資（CAPEX）與恢復激勵，能長期維持正向的生產函數轉化率。`;
+      }
+      setText(`alloc-warning-tag`, tag);
+      setText(`focus-diagnosis-line`, diag);
+      setText(`stat-daily-note`, fatiguePenalty > 4 ? `過勞引發邊際效用遞減` : `邊際報酬維持正向`);
+      setText(`stat-capex-note`, capex >= 1.5 ? `資本累積足夠帶動斜率` : `建議每日撥出至少 1.5 小時`);
+      setText(`stat-friction-note`, friction <= 0.5 ? `低交易成本啟動環境` : `干擾正稀釋你的核心專注力`);
+
+      persistStateSoon();
+    }
+
+    function resetFocusAllocator() {
+      const defaults = { labor: 4.5, capex: 1.5, recover: 1.5, friction: 0.5 };
+      const elL = document.getElementById(`slider-labor`);
+      const elC = document.getElementById(`slider-capex`);
+      const elR = document.getElementById(`slider-recover`);
+      const elF = document.getElementById(`slider-friction`);
+      if (elL) elL.value = defaults.labor;
+      if (elC) elC.value = defaults.capex;
+      if (elR) elR.value = defaults.recover;
+      if (elF) elF.value = defaults.friction;
+      updateFocusAllocation();
+    }
+
+    /* ---------- 3. Career Comparator ---------- */
+    function updateCareerSim() {
+      const elASal = document.getElementById(`career-a-salary`);
+      const elAOvt = document.getElementById(`career-a-overtime`);
+      const elBSal = document.getElementById(`career-b-salary`);
+      const elBStd = document.getElementById(`career-b-study`);
+      if (!elASal || !elAOvt || !elBSal || !elBStd) return;
+
+      const aSal = parseFloat(elASal.value);
+      const aOvt = parseFloat(elAOvt.value);
+      const bSal = parseFloat(elBSal.value);
+      const bStd = parseFloat(elBStd.value);
+      appState.career = { aSalary: aSal, aOvertime: aOvt, bSalary: bSal, bStudy: bStd };
+
+      const setText = function (id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      setText(`val-a-salary`, aSal.toFixed(1) + ` 萬`);
+      setText(`val-a-overtime`, aOvt.toFixed(1) + ` 小時`);
+      setText(`val-b-salary`, bSal.toFixed(1) + ` 萬`);
+      setText(`val-b-study`, bStd.toFixed(1) + ` 小時`);
+
+      // Annual growth: A penalized by overtime burnout (max ~4% down to 1%), B boosted by compounding study (up to 18%/yr)
+      const aGrowth = Math.max(0.01, 0.045 - aOvt * 0.008);
+      const bGrowth = 0.03 + bStd * 0.055;
+
+      const years = [0, 1, 2, 3, 4, 5];
+      const seriesA = [];
+      const seriesB = [];
+      let cumA = 0;
+      let cumB = 0;
+      let crossYear = null;
+
+      years.forEach(function (yr) {
+        if (yr === 0) {
+          seriesA.push(aSal * 12);
+          seriesB.push(bSal * 12);
+          return;
+        }
+        const annA = aSal * 12 * Math.pow(1 + aGrowth, yr - 1);
+        const annB = bSal * 12 * Math.pow(1 + bGrowth, yr - 1);
+        cumA += annA;
+        cumB += annB;
+        seriesA.push(annA);
+        seriesB.push(annB);
+        if (crossYear === null && annB >= annA) {
+          crossYear = yr;
         }
       });
+
+      const yr5A = seriesA[5];
+      const yr5B = seriesB[5];
+      const hourlyA = (yr5A * 10000) / (12 * 22 * (8 + aOvt));
+      const hourlyB = (yr5B * 10000) / (12 * 22 * 8);
+
+      setText(`stat-a-hourly`, Math.round(hourlyA) + ` 元`);
+      setText(`stat-b-hourly`, Math.round(hourlyB) + ` 元`);
+
+      const diff = cumB - cumA;
+      if (diff >= 0) {
+        setText(`stat-career-winner`, `方案乙 +` + Math.round(diff) + ` 萬`);
+      } else {
+        setText(`stat-career-winner`, `方案甲 +` + Math.round(Math.abs(diff)) + ` 萬`);
+      }
+      setText(`stat-career-cross`, crossYear ? `第 ${crossYear} 年起年實質產值反超` : `5 年內尚未超越，建議提高進修轉化率`);
+
+      renderCareerSvg(years, seriesA, seriesB, crossYear);
+      persistStateSoon();
     }
 
-    function updateLeverageChart() {
-      const sliderT = document.getElementById('slider-time-bound');
-      const sliderL = document.getElementById('slider-leverage');
-      const valT = document.getElementById('val-time-bound');
-      const valL = document.getElementById('val-leverage');
-      const summaryEl = document.getElementById('leverage-summary');
-      const mcTagEl = document.getElementById('leverage-mc-tag');
-      if (!sliderT || !sliderL || !valT || !valL) return;
+    function renderCareerSvg(years, seriesA, seriesB, crossYear) {
+      const svg = document.getElementById(`career-chart`);
+      if (!svg) return;
 
-      const t = parseInt(sliderT.value, 10);
-      const l = parseInt(sliderL.value, 10);
-      valT.textContent = `${t}%`;
-      valL.textContent = `${(l / 10).toFixed(1)}x`;
+      const W = 760, H = 280;
+      const pad = { top: 24, right: 120, bottom: 38, left: 54 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
 
-      if (leverageChartInstance) {
-        const next = computeCurveData(t, l);
-        leverageChartInstance.data.datasets[0].data = next.currentModel;
-        leverageChartInstance.update();
-      }
+      const maxVal = Math.max(160, ...seriesA, ...seriesB) * 1.15;
+      const xPos = function (yr) { return pad.left + (yr / 5) * plotW; };
+      const yPos = function (val) { return pad.top + plotH - (val / maxVal) * plotH; };
 
-      if (summaryEl && mcTagEl) {
-        if (t >= 75 && l <= 18) {
-          summaryEl.textContent = `自訂推演：高度綁定個人工時且缺乏複製槓桿，收入結構仍停留在「拿時間換錢」。`;
-          mcTagEl.textContent = `邊際成本：高（人手受限）`;
-        } else if (t <= 40 && l >= 32) {
-          summaryEl.textContent = `自訂推演：工時綁定大幅下降，配合管理授權與低邊際成本模式，產出具備明顯複利空間。`;
-          mcTagEl.textContent = `邊際成本：低（可複製系統）`;
+      let html = ``;
+      const ticks = 4;
+      for (let i = 0; i <= ticks; i++) {
+        const v = (maxVal / ticks) * i;
+        const y = yPos(v);
+        if (i === 0) {
+          html += `<line class="baseline" x1="${pad.left}" y1="${y}" x2="${pad.left + plotW}" y2="${y}"></line>`;
         } else {
-          summaryEl.textContent = `自訂推演：處於技術變現過渡帶，開始借重工具或小型協作，但仍需設計系統化分工。`;
-          mcTagEl.textContent = `邊際成本：中（部分槓桿）`;
+          html += `<line class="gridline" x1="${pad.left}" y1="${y}" x2="${pad.left + plotW}" y2="${y}"></line>`;
         }
+        html += `<text class="axis-tick" x="${pad.left - 8}" y="${y + 4}" text-anchor="end">${Math.round(v)}萬</text>`;
       }
-    }
 
-    function handleLeverageSlider() {
-      ['factory', 'ta', 'freelance', 'founder'].forEach(function(k) {
-        const btn = document.getElementById(`preset-${k}`);
-        if (btn) btn.classList.remove('is-active');
-      });
-      updateLeverageChart();
-    }
-
-    function applyLeveragePreset(key) {
-      const p = leveragePresets[key];
-      if (!p) return;
-
-      ['factory', 'ta', 'freelance', 'founder'].forEach(function(k) {
-        const btn = document.getElementById(`preset-${k}`);
-        if (btn) btn.classList.toggle('is-active', k === key);
+      years.forEach(function (yr) {
+        const x = xPos(yr);
+        html += `<text class="axis-tick" x="${x}" y="${pad.top + plotH + 20}" text-anchor="middle">${yr === 0 ? '起點' : '第' + yr + '年'}</text>`;
       });
 
-      const sliderT = document.getElementById('slider-time-bound');
-      const sliderL = document.getElementById('slider-leverage');
-      if (sliderT) sliderT.value = p.timeBound;
-      if (sliderL) sliderL.value = p.leverage;
+      const pathA = years.map(function (yr, i) { return (i === 0 ? `M` : `L`) + xPos(yr).toFixed(1) + `,` + yPos(seriesA[i]).toFixed(1); }).join(` `);
+      const pathB = years.map(function (yr, i) { return (i === 0 ? `M` : `L`) + xPos(yr).toFixed(1) + `,` + yPos(seriesB[i]).toFixed(1); }).join(` `);
 
-      updateLeverageChart();
+      html += `<path class="series-compare" d="${pathA}"></path>`;
+      html += `<path class="series-story" d="${pathB}"></path>`;
 
-      const summaryEl = document.getElementById('leverage-summary');
-      const mcTagEl = document.getElementById('leverage-mc-tag');
-      if (summaryEl) summaryEl.textContent = p.summary;
-      if (mcTagEl) mcTagEl.textContent = p.mcTag;
+      const endX = xPos(5);
+      const endYA = yPos(seriesA[5]);
+      const endYB = yPos(seriesB[5]);
+      const sep = Math.abs(endYA - endYB) < 18 ? (endYB <= endYA ? -10 : 12) : 0;
+
+      html += `<circle class="series-compare-end" cx="${endX}" cy="${endYA}" r="4"></circle>`;
+      html += `<circle class="series-story-end" cx="${endX}" cy="${endYB}" r="4.5"></circle>`;
+      html += `<text class="label-compare" x="${endX + 8}" y="${endYA + 4 - sep}">方案甲 ${Math.round(seriesA[5])}萬/年</text>`;
+      html += `<text class="label-story" x="${endX + 8}" y="${endYB + 4 + sep}">方案乙 ${Math.round(seriesB[5])}萬/年</text>`;
+
+      if (crossYear !== null) {
+        const cx = xPos(crossYear);
+        const cy = yPos(seriesB[crossYear]);
+        html += `<line class="leader-line" x1="${cx}" y1="${cy}" x2="${cx}" y2="${Math.max(pad.top + 14, cy - 32)}"></line>`;
+        html += `<text class="leader-text" x="${cx}" y="${Math.max(pad.top + 10, cy - 36)}" text-anchor="middle">第 ${crossYear} 年反超</text>`;
+      }
+
+      svg.innerHTML = html;
     }
 
-    // ---------------------------------------------------------
-    // 2. 六階段軌跡快速聚焦
-    // ---------------------------------------------------------
-    function focusStage(idx) {
-      for (let i = 1; i <= 6; i++) {
-        const pill = document.getElementById(`pill-${i}`);
-        const row = document.getElementById(`stage-row-${i}`);
-        if (pill) pill.classList.toggle('is-selected', i === idx);
-        if (row) row.classList.toggle('is-highlighted', i === idx);
-      }
-      const targetRow = document.getElementById(`stage-row-${idx}`);
-      if (targetRow) {
-        targetRow.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      }
+    function resetCareerSim() {
+      const setVal = function (id, v) { const el = document.getElementById(id); if (el) el.value = v; };
+      setVal(`career-a-salary`, 8);
+      setVal(`career-a-overtime`, 3);
+      setVal(`career-b-salary`, 6);
+      setVal(`career-b-study`, 2.5);
+      updateCareerSim();
     }
 
-    // ---------------------------------------------------------
-    // 3. 微型創業解剖室（高中光碟供應鏈 vs 補習班五頂帽子）
-    // ---------------------------------------------------------
-    const microCases = {
-      cd: {
-        subtitle: `高中遊戲光碟試錯：初次親自打通完整供應鏈，卻因違法與時間衝突而中止`,
+    /* ---------- 4. Stock vs Slope Crossover Chart ---------- */
+    function updateSlopeChart() {
+      const elA0 = document.getElementById(`slope-a-start`);
+      const elAr = document.getElementById(`slope-a-rate`);
+      const elB0 = document.getElementById(`slope-b-start`);
+      const elBr = document.getElementById(`slope-b-rate`);
+      const elYr = document.getElementById(`slope-years`);
+      if (!elA0 || !elAr || !elB0 || !elBr || !elYr) return;
+
+      const a0 = parseFloat(elA0.value);
+      const ar = parseFloat(elAr.value) / 100;
+      const b0 = parseFloat(elB0.value);
+      const br = parseFloat(elBr.value) / 100;
+      const years = parseInt(elYr.value, 10);
+
+      appState.slope = { aStart: a0, aRate: parseFloat(elAr.value), bStart: b0, bRate: parseFloat(elBr.value), years };
+
+      const setText = function (id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setText(`val-slope-a-start`, String(a0));
+      setText(`val-slope-a-rate`, elAr.value + `%`);
+      setText(`val-slope-b-start`, String(b0));
+      setText(`val-slope-b-rate`, elBr.value + `%`);
+      setText(`val-slope-years`, years + ` 年`);
+
+      const ptsA = [], ptsB = [], ptsCtx5 = [], ptsCtx10 = [];
+      for (let t = 0; t <= years; t++) {
+        ptsA.push(a0 * Math.pow(1 + ar, t));
+        ptsB.push(b0 * Math.pow(1 + br, t));
+        ptsCtx5.push(b0 * Math.pow(1.05, t));
+        ptsCtx10.push(a0 * Math.pow(1.10, t));
+      }
+
+      // Solve exact crossover t*: a0*(1+ar)^t = b0*(1+br)^t => t = ln(b0/a0) / ln((1+ar)/(1+br))
+      let crossT = null;
+      let crossVal = null;
+      if (ar > br && b0 > a0) {
+        crossT = Math.log(b0 / a0) / Math.log((1 + ar) / (1 + br));
+        crossVal = a0 * Math.pow(1 + ar, crossT);
+      }
+
+      const endA = ptsA[years];
+      const endB = ptsB[years];
+      const maxEnd = Math.max(endA, endB, 1);
+
+      setText(`stat-slope-a-end`, endA.toFixed(1));
+      setText(`stat-slope-a-mult`, `較起點成長 ` + (endA / a0).toFixed(1) + `×`);
+      setText(`stat-slope-b-end`, endB.toFixed(1));
+      setText(`stat-slope-b-mult`, `較起點成長 ` + (endB / b0).toFixed(1) + `×`);
+
+      const barA = document.getElementById(`bar-slope-a`);
+      const barB = document.getElementById(`bar-slope-b`);
+      if (barA) barA.style.width = ((endA / maxEnd) * 100).toFixed(1) + `%`;
+      if (barB) barB.style.width = ((endB / maxEnd) * 100).toFixed(1) + `%`;
+
+      if (crossT !== null && crossT <= years) {
+        setText(`stat-slope-cross`, `第 ` + crossT.toFixed(1) + ` 年`);
+        setText(`stat-slope-cross-note`, `在存量約 ${crossVal.toFixed(0)} 時實現黃金交叉`);
+      } else if (crossT !== null) {
+        setText(`stat-slope-cross`, `第 ` + crossT.toFixed(1) + ` 年（視野外）`);
+        setText(`stat-slope-cross-note`, `拉長時間軸或提升再投資率即可見交叉`);
+      } else {
+        setText(`stat-slope-cross`, `未發生交叉`);
+        setText(`stat-slope-cross-note`, `低起點者斜率必須高於高起點者才能追上`);
+      }
+
+      renderSlopeSvg(years, ptsA, ptsB, ptsCtx5, ptsCtx10, crossT, crossVal, elAr.value, elBr.value);
+      persistStateSoon();
+    }
+
+    function renderSlopeSvg(years, ptsA, ptsB, ptsCtx5, ptsCtx10, crossT, crossVal, rateA, rateB) {
+      const svg = document.getElementById(`slope-chart`);
+      if (!svg) return;
+
+      const W = 760, H = 320;
+      const pad = { top: 28, right: 135, bottom: 40, left: 56 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const maxY = Math.max(150, ...ptsA, ...ptsB, ...ptsCtx5) * 1.08;
+      const xPos = function (t) { return pad.left + (t / years) * plotW; };
+      const yPos = function (v) { return pad.top + plotH - (v / maxY) * plotH; };
+
+      let html = ``;
+      for (let i = 0; i <= 4; i++) {
+        const v = (maxY / 4) * i;
+        const y = yPos(v);
+        html += i === 0
+          ? `<line class="baseline" x1="${pad.left}" y1="${y}" x2="${pad.left + plotW}" y2="${y}"></line>`
+          : `<line class="gridline" x1="${pad.left}" y1="${y}" x2="${pad.left + plotW}" y2="${y}"></line>`;
+        html += `<text class="axis-tick" x="${pad.left - 8}" y="${y + 4}" text-anchor="end">${Math.round(v)}</text>`;
+      }
+
+      const step = years <= 15 ? 3 : 5;
+      for (let t = 0; t <= years; t += step) {
+        html += `<text class="axis-tick" x="${xPos(t)}" y="${pad.top + plotH + 20}" text-anchor="middle">${t === 0 ? '起點' : 'Y' + t}</text>`;
+      }
+      if (years % step !== 0) {
+        html += `<text class="axis-tick" x="${xPos(years)}" y="${pad.top + plotH + 20}" text-anchor="middle">Y${years}</text>`;
+      }
+
+      const makePath = function (arr) {
+        return arr.map(function (v, t) {
+          return (t === 0 ? `M` : `L`) + xPos(t).toFixed(1) + `,` + yPos(v).toFixed(1);
+        }).join(` `);
+      };
+
+      // Gray context paths first
+      html += `<path class="series-context" d="${makePath(ptsCtx5)}"></path>`;
+      html += `<path class="series-context" d="${makePath(ptsCtx10)}"></path>`;
+      html += `<text class="label-context" x="${xPos(years) + 8}" y="${yPos(ptsCtx5[years]) + 4}">參考基準軌跡</text>`;
+
+      // Comparison and Story lines
+      html += `<path class="series-compare" d="${makePath(ptsB)}"></path>`;
+      html += `<path class="series-story" d="${makePath(ptsA)}"></path>`;
+
+      const endX = xPos(years);
+      const yA = yPos(ptsA[years]);
+      const yB = yPos(ptsB[years]);
+      const bump = Math.abs(yA - yB) < 20 ? (yA <= yB ? -10 : 12) : 0;
+
+      html += `<circle class="series-compare-end" cx="${endX}" cy="${yB}" r="4"></circle>`;
+      html += `<circle class="series-story-end" cx="${endX}" cy="${yA}" r="4.5"></circle>`;
+      html += `<text class="label-compare" x="${endX + 8}" y="${yB + 4 - bump}">高起點(${rateB}%): ${ptsB[years].toFixed(0)}</text>`;
+      html += `<text class="label-story" x="${endX + 8}" y="${yA + 4 + bump}">高斜率(${rateA}%): ${ptsA[years].toFixed(0)}</text>`;
+
+      if (crossT !== null && crossT <= years) {
+        const cx = xPos(crossT);
+        const cy = yPos(crossVal);
+        html += `<circle class="series-story-end" cx="${cx}" cy="${cy}" r="5"></circle>`;
+        html += `<line class="leader-line" x1="${cx}" y1="${cy}" x2="${Math.max(pad.left + 60, cx - 26)}" y2="${Math.max(pad.top + 18, cy - 36)}"></line>`;
+        html += `<text class="leader-text" x="${Math.max(pad.left + 60, cx - 26)}" y="${Math.max(pad.top + 13, cy - 41)}" text-anchor="middle">交叉點 Y${crossT.toFixed(1)} (${crossVal.toFixed(0)})</text>`;
+      }
+
+      svg.innerHTML = html;
+    }
+
+    function resetSlopeSim() {
+      const setVal = function (id, v) { const el = document.getElementById(id); if (el) el.value = v; };
+      setVal(`slope-a-start`, 10);
+      setVal(`slope-a-rate`, 20);
+      setVal(`slope-b-start`, 100);
+      setVal(`slope-b-rate`, 2);
+      setVal(`slope-years`, 20);
+      updateSlopeChart();
+    }
+
+    /* ---------- 5. System Loops ---------- */
+    const LOOP_DATA = {
+      reinforcing: {
+        name: `增強迴路：成長加速規`,
         nodes: [
           {
-            code: `NODE 01 · 設備投資`,
-            title: `買下 IDE 2x 燒錄機`,
-            meta: `資本投入｜動用身上所有積蓄`,
-            desc: `趁 CD 燒錄器剛問世時重押硬體，買下 IDE 2 倍速燒錄機。這讓作者第一次體會到創業前必須先拿真金白銀承擔設備折舊與沈沒風險。`
+            step: `節點 01`,
+            title: `精準學習投入`,
+            sys: `系統意義：將高品質專注力（入流）注入底層知識與技能結構，暫時承受短期結果的「時間滯後」。`,
+            econ: `經濟解讀：投入人力資本支出（CAPEX），學習用途廣泛的高轉化率思維。`
           },
           {
-            code: `NODE 02 · 上游採購`,
-            title: `備齊光碟片、盒、標籤與母片`,
-            meta: `原料採買｜零組件規格整合`,
-            desc: `從空白光碟片、光碟盒、封面標籤貼紙到原版遊戲碟片，每一項耗材都要自行詢價採買，缺一不可。`
+            step: `節點 02`,
+            title: `實戰產出與應用`,
+            sys: `系統意義：存量轉化為具體作品、自動化工具或解決複雜問題的能力。`,
+            econ: `經濟解讀：生產函數躍升，提高單位時間產值與不可替代性。`
           },
           {
-            code: `NODE 03 · 生產製造`,
-            title: `燒錄原版與大補帖`,
-            meta: `加工封裝｜產能與良率消耗`,
-            desc: `用 2 倍速一台台慢慢燒錄並貼上標籤製成成品，才明白當時為何佔用了大量的課後讀書時間。`
+            step: `節點 03`,
+            title: `市場反饋與利潤`,
+            sys: `系統意義：正向增強訊號回來，強化大腦對系統的信心，形成正向加速度。`,
+            econ: `經濟解讀：獲得更高報酬、餘裕時間與自我成就感（大腦利潤分配）。`
           },
           {
-            code: `NODE 04 · 市場定價`,
-            title: `對標光華商場拼價格`,
-            meta: `銷售競爭｜學生客群價格戰`,
-            desc: `當時光華商場早已有人在賣，作者跟朋友只能靠更低價格賣給同學，首度直面「缺乏差異化只能殺價」的市場競爭。`
-          },
-          {
-            code: `NODE 05 · 風險終止`,
-            title: `遭父親禁止而結束`,
-            meta: `合規與機會成本｜還沒開始就結束`,
-            desc: `因為本身違法加上過度耗時影響學業，生意被父親發現後當場終止。看似白忙一場，卻留下深刻完整的供應鏈實戰印象。`
+            step: `節點 04`,
+            title: `結構再投資與複合`,
+            sys: `系統意義：把賺回的餘裕再投入更複雜挑戰，使成長曲線維持陡峭斜率。`,
+            econ: `經濟解讀：高再投資率形成複利效應，推動生產可能邊界持續外擴。`
           }
         ]
       },
-      cram: {
-        subtitle: `大學前補習班助教：見證微型創業「校長兼撞鐘」的多重角色負荷`,
+      balancing: {
+        name: `調節迴路：窮忙鎖死迴圈`,
         nodes: [
           {
-            code: `HAT 01 · 交通接送`,
-            title: `親自開車載送學生`,
-            meta: `後勤營運｜時間碎片化`,
-            desc: `老師離開原體系單幹後沒有龐大行政團隊，連學生的接送通勤都必須自己兼任司機，佔去備課以外的黃金時段。`
+            step: `節點 01`,
+            title: `單純勞動力輸出`,
+            sys: `系統意義：在低效結構中靠增加工時硬撐，試圖用「戰術勤奮」補救產出。`,
+            econ: `經濟解讀：純勞動消耗，邊際效用快速遞減至負值，沒有資本累積。`
           },
           {
-            code: `HAT 02 · 核心交付`,
-            title: `站在講台實際授課`,
-            meta: `產品核心｜個人專業不可替代`,
-            desc: `教學品質是小補習班安身立命的根本，這頂帽子無法輕易外包，必須由創業者親自撐起口碑。`
+            step: `節點 02`,
+            title: `疲於奔命與耗竭`,
+            sys: `系統意義：系統壓力拉高，專注力與恢復力存量跌破警戒線。`,
+            econ: `經濟解讀：交易成本暴增，失去進修與思考策略優化的剩餘能量。`
           },
           {
-            code: `HAT 03 · 財務收支`,
-            title: `處理學費與帳務細節`,
-            meta: `現金流管理｜行政瑣事`,
-            desc: `從學費收取、催繳到日常營運開銷，微型創業者必須自己盯緊每一筆現金流進出。`
+            step: `節點 03`,
+            title: `報復性即時消費`,
+            sys: `系統意義：調節迴路啟動，大腦透過刷短影音或衝動消費強行拉回多巴胺平衡。`,
+            econ: `經濟解讀：將稀缺時間與金錢投向零回報或負回報的即時消亡性消費。`
           },
           {
-            code: `HAT 04 · 場域維護`,
-            title: `打理教室內外環境`,
-            meta: `硬體與環境｜助教打雜分攤`,
-            desc: `環境整潔與現場秩序都需要有人巡檢處理，作者當年身為助教「錢沒多少但事不少」，正是分擔這類雜務。`
-          },
-          {
-            code: `HAT 05 · 資源協調`,
-            title: `排定其他老師授課時間`,
-            meta: `初期管理｜跨人協作試煉`,
-            desc: `即使規模不大，仍要協調不同科任教師的檔期衝突——這讓作者深感各行初創都不簡單，也反照出當時自身的不足。`
+            step: `節點 04`,
+            title: `存量歸零、原地打轉`,
+            sys: `系統意義：資本總量被迴路鎖死在低水位，斜率始終趨近於零。`,
+            econ: `經濟解讀：沒有改變誘因與環境結構，隔天被迫重回高工時純勞動。`
           }
         ]
       }
     };
 
-    let activeCaseKey = 'cd';
-    let activeNodeIdx = 0;
+    function setLoopMode(mode) {
+      appState.loopMode = mode;
+      appState.loopNodeIndex = 0;
+      const btnR = document.getElementById(`btn-loop-r`);
+      const btnB = document.getElementById(`btn-loop-b`);
+      if (btnR) btnR.classList.toggle(`active-tab`, mode === `reinforcing`);
+      if (btnB) btnB.classList.toggle(`active-tab`, mode === `balancing`);
+      renderLoopUI();
+      persistStateSoon();
+    }
 
-    function renderMicroCase() {
-      const c = microCases[activeCaseKey];
-      const chainEl = document.getElementById('node-chain');
-      const subEl = document.getElementById('case-subtitle');
-      if (!c || !chainEl) return;
+    function selectLoopNode(idx) {
+      appState.loopNodeIndex = idx;
+      renderLoopUI();
+      persistStateSoon();
+    }
 
-      if (subEl) subEl.textContent = c.subtitle;
+    function renderLoopUI() {
+      const container = document.getElementById(`loop-nodes-container`);
+      const detail = document.getElementById(`loop-detail-panel`);
+      if (!container || !detail) return;
 
-      let html = '';
-      c.nodes.forEach(function(n, idx) {
-        const cls = idx === activeNodeIdx ? 'chain-node is-active' : 'chain-node';
-        html += `<button type="button" class="${cls}" onclick="selectMicroNode(${idx})">
-          <span class="step-code">${n.code}</span>
-          <span class="step-title">${n.title}</span>
+      const loop = LOOP_DATA[appState.loopMode] || LOOP_DATA.reinforcing;
+      const activeIdx = Math.min(appState.loopNodeIndex, loop.nodes.length - 1);
+      const isBal = appState.loopMode === `balancing`;
+
+      container.innerHTML = loop.nodes.map(function (n, idx) {
+        const cls = `loop-node-btn` + (idx === activeIdx ? ` is-selected` : ``) + (isBal ? ` balancing` : ``);
+        return `<button type="button" class="${cls}" onclick="selectLoopNode(${idx})">
+          <span class="loop-node-step">${n.step}</span>
+          <span class="loop-node-title">${n.title}</span>
         </button>`;
-      });
-      chainEl.innerHTML = html;
+      }).join(``);
 
-      const cur = c.nodes[activeNodeIdx] || c.nodes[0];
-      const metaEl = document.getElementById('detail-meta');
-      const titleEl = document.getElementById('detail-title');
-      const descEl = document.getElementById('detail-desc');
-      if (metaEl) metaEl.textContent = cur.meta;
-      if (titleEl) titleEl.textContent = cur.title;
-      if (descEl) descEl.textContent = cur.desc;
+      const node = loop.nodes[activeIdx];
+      detail.innerHTML = `
+        <span class="compare-tag ${isBal ? 'ref' : ''}">${loop.name} — ${node.step}</span>
+        <h4 class="chart-title">${node.title}</h4>
+        <p>${node.sys}</p>
+        <p style="color: var(--on-surface-variant); margin-bottom: 0;">${node.econ}</p>
+      `;
     }
 
-    function switchMicroCase(key) {
-      activeCaseKey = key;
-      activeNodeIdx = 0;
-      const btnCd = document.getElementById('case-btn-cd');
-      const btnCram = document.getElementById('case-btn-cram');
-      if (btnCd) btnCd.classList.toggle('is-active', key === 'cd');
-      if (btnCram) btnCram.classList.toggle('is-active', key === 'cram');
-      renderMicroCase();
-    }
-
-    function selectMicroNode(idx) {
-      activeNodeIdx = idx;
-      renderMicroCase();
-    }
-
-    // ---------------------------------------------------------
-    // 4. 能力水桶與策略權衡比較 (Chart.js + Table)
-    // ---------------------------------------------------------
-    let capabilityChartInstance = null;
-
-    const strategies = {
-      hs: {
-        scores: [30, 25, 15, 15],
-        rows: [
-          { dim: `實務開發能力`, action: `自學程式語言但仍屬「半桶水」，僅靠黑手技能無法獨立轉化`, val: `30 / 100` },
-          { dim: `市場驗證機會`, action: `靠買賣遊戲光碟嘗試，因違法且未正式營運即被終止`, val: `25 / 100` },
-          { dim: `學術與國際視野`, action: `閱讀理財雜誌起步，尚未接觸系統性研究與海外職場`, val: `15 / 100` },
-          { dim: `短期現金收入`, action: `在工廠依數量或工時零星打工，耗光積蓄購置燒錄機`, val: `15 / 100` }
-        ]
+    /* ---------- 6. Domain Matrix & PPF Lab ---------- */
+    const DOMAIN_ROWS = [
+      {
+        key: `edu`,
+        label: `教育學習`,
+        s1: `計入四年青春與未賺取薪資的機會成本；停止只學易淘汰的單一工具操作。`,
+        s2: `建立「學習—寫作輸出—反饋」費曼增強迴路，專攻邏輯與跨領域底層框架。`,
+        s3: `形成跨領域知識格柵，處理複雜問題的邊際產出呈現指數級提升。`
       },
-      uni: {
-        scores: [88, 90, 86, 20],
-        rows: [
-          { dim: `實務開發能力`, action: `大二下進實驗室做產學案、私接軟體，把「半桶水」徹底填滿`, val: `88 / 100` },
-          { dim: `市場驗證機會`, action: `婉拒教授與業主酬勞，將業界實戰與跨海客戶服務當最大報酬`, val: `90 / 100` },
-          { dim: `學術與國際視野`, action: `專題競賽、論文發表、赴國外讀博並於研究機構兼職見識`, val: `86 / 100` },
-          { dim: `短期現金收入`, action: `刻意不收費換取磨練機會，優先累積長線「創業能量」`, val: `20 / 100` }
-        ]
+      {
+        key: `career`,
+        label: `職涯發展`,
+        s1: `擺脫名目薪資幻覺與沉沒成本謬誤，盤點過勞消耗掉的進修機會成本。`,
+        s2: `選擇具備可累積性的工作結構，結合兩種稀缺技能（比較利益）提升替代門檻。`,
+        s3: `個人品牌與議價能力躍升，單位時間產值暴增，從勞力出售轉向價值定價。`
       },
-      alt: {
-        scores: [45, 30, 65, 75],
-        rows: [
-          { dim: `實務開發能力`, action: `若持續在工廠打工或僅修課，缺乏業界真實需求的壓力測試`, val: `45 / 100` },
-          { dim: `市場驗證機會`, action: `僅為短期時薪或純學術論文工作，出國後易與本土產業斷鏈`, val: `30 / 100` },
-          { dim: `學術與國際視野`, action: `按部就班唸完碩博進企業上班，少了一層主動跨海串連的歷練`, val: `65 / 100` },
-          { dim: `短期現金收入`, action: `領取固定兼職薪資或工讀費，當下較寬裕卻較難拉高創業起點`, val: `75 / 100` }
-        ]
+      {
+        key: `invest`,
+        label: `投資理財`,
+        s1: `算出每日盯盤 5 小時的真實時薪；停損耗費大量專注力卻報酬低落的短線操作。`,
+        s2: `建立指數化投資＋定期定額的自動導航結構，釋放最稀缺的「專注力」回本業。`,
+        s3: `讓資金與長期耐性在自動結構中滾動複利，跨過臨界點後資產斜率顯著攀升。`
+      },
+      {
+        key: `startup`,
+        label: `創業實踐`,
+        s1: `認清創業最昂貴資源是「創始人專注力」，停止親力親為可輕易外包的雜務。`,
+        s2: `投入資源建置標準化與自動化系統，解決市場中真正稀缺的痛點需求。`,
+        s3: `脫離 24 小時體力線性約束，商業模式實現低邊際成本擴張與營收陡峭成長。`
       }
-    };
+    ];
 
-    function initCapabilityChart() {
-      const canvas = document.getElementById('capabilityChart');
-      if (!canvas || typeof Chart === 'undefined') return;
-
-      const cMoss = getToken('--data-1');
-      const cCinnabar = getToken('--data-2');
-      const cOchre = getToken('--data-4');
-      const cInk = getToken('--on-surface');
-      const cMuted = getToken('--on-surface-variant');
-      const cGrid = getToken('--outline-variant');
-
-      capabilityChartInstance = new Chart(canvas, {
-        type: 'bar',
-        data: {
-          labels: [`實務開發`, `市場驗證`, `學術與視野`, `短期現金`],
-          datasets: [{
-            label: `累積程度指數`,
-            data: strategies.uni.scores,
-            backgroundColor: [cMoss, cMoss, cOchre, cCinnabar],
-            borderWidth: 0,
-            borderRadius: 2
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: {
-            legend: { display: false }
-          },
-          scales: {
-            x: {
-              grid: { display: false },
-              ticks: { color: cInk }
-            },
-            y: {
-              beginAtZero: true,
-              max: 100,
-              grid: { color: cGrid },
-              ticks: { color: cMuted }
-            }
-          }
-        }
+    function filterDomain(dom) {
+      appState.domainFilter = dom;
+      const ids = [`all`, `edu`, `career`, `invest`, `startup`];
+      ids.forEach(function (k) {
+        const b = document.getElementById(`btn-dom-` + k);
+        if (b) b.classList.toggle(`active-tab`, k === dom);
       });
-
-      renderStrategyTable('uni');
-    }
-
-    function renderStrategyTable(key) {
-      const s = strategies[key];
-      const tbody = document.getElementById('capability-table-body');
-      if (!s || !tbody) return;
-
-      let html = '';
-      s.rows.forEach(function(r) {
-        html += `<tr>
-          <td><strong>${r.dim}</strong></td>
-          <td>${r.action}</td>
-          <td class="num">${r.val}</td>
+      const tbody = document.getElementById(`domain-table-body`);
+      if (!tbody) return;
+      const rows = dom === `all` ? DOMAIN_ROWS : DOMAIN_ROWS.filter(function (r) { return r.key === dom; });
+      tbody.innerHTML = rows.map(function (r) {
+        return `<tr>
+          <td><strong>${r.label}</strong></td>
+          <td>${r.s1}</td>
+          <td>${r.s2}</td>
+          <td>${r.s3}</td>
         </tr>`;
-      });
-      tbody.innerHTML = html;
+      }).join(``);
+      persistStateSoon();
     }
 
-    function selectStrategy(key) {
-      const s = strategies[key];
-      if (!s) return;
-
-      ['hs', 'uni', 'alt'].forEach(function(k) {
-        const btn = document.getElementById(`strat-${k}`);
-        if (btn) btn.classList.toggle('is-active', k === key);
-      });
-
-      if (capabilityChartInstance) {
-        capabilityChartInstance.data.datasets[0].data = s.scores;
-        capabilityChartInstance.update();
+    function setPpfMode(mode) {
+      appState.ppf.mode = mode;
+      if (mode === `expand`) {
+        const elTech = document.getElementById(`ppf-tech`);
+        if (elTech && parseFloat(elTech.value) <= 1.05) {
+          elTech.value = 1.35;
+          appState.ppf.tech = 1.35;
+        }
       }
-      renderStrategyTable(key);
+      updatePpfButtons();
+      updatePpfChart();
+      persistStateSoon();
     }
 
-    // ---------------------------------------------------------
-    // 5. 軌道慣性與吸引力推演 (SVG Dynamic Update)
-    // ---------------------------------------------------------
-    let trajState = { family: 'factory', pull: 'mentor' };
-
-    const trajectoryScenarios = {
-      'factory_mentor': {
-        inertia: `M 50 155 Q 240 145 510 120`,
-        actual: `M 50 155 C 160 150, 220 110, 300 85 S 420 50, 510 42`,
-        turnY: 96,
-        endY: 42,
-        turnLabel: `大二下實驗室轉折`,
-        endLabel: `天真的起點`,
-        meta: `目前組合：機械加工廠家庭 × 導師推一把（作者實際路徑）`,
-        title: `火種遇見助燃器：從黑手家庭跨入跨海產學創業前夜`,
-        desc: `家庭給予「自己當老闆」的初始火種，原本可能順著慣性走向傳統工廠或單打獨鬥；但實驗室產學與碩博指導教授的推薦成為關鍵拉力，將火種導引向技術與學術兼具的更高起點。`
-      },
-      'factory_none': {
-        inertia: `M 50 155 Q 240 145 510 120`,
-        actual: `M 50 155 Q 260 148 510 126`,
-        turnY: 145,
-        endY: 126,
-        turnLabel: `停留在重複磨練`,
-        endLabel: `承接或單打獨鬥`,
-        meta: `目前組合：機械加工廠家庭 × 順應慣性（無外部拉力）`,
-        title: `沒有新舞台的火種：極可能依循父母軌道承接家業或做工`,
-        desc: `正如作者國中暑假在磨床前的想像：考不好就念五專二專出社會做工，不會餓死但每天拿時間換錢。缺乏學校實驗室或外部專案的引力，半桶水程式難以轉化為創業武器。`
-      },
-      'civil_mentor': {
-        inertia: `M 50 105 Q 260 105 510 102`,
-        actual: `M 50 105 C 170 105, 240 90, 310 72 S 430 52, 510 48`,
-        turnY: 84,
-        endY: 48,
-        turnLabel: `遇見跨域引路人`,
-        endLabel: `突破求穩框架`,
-        meta: `目前組合：公務員／三師家庭 × 導師推一把`,
-        title: `高學歷之外的新選項：靠更大的外部吸引力改寫求穩慣性`,
-        desc: `作者指出，父母若是公務員或三師，通常期待子女書讀高一點、走認定好走的路；唯有遇見更大的外部吸引力（如產學實戰與創業同儕），才有機會跳脫穩定受僱軌道。`
-      },
-      'civil_none': {
-        inertia: `M 50 105 Q 260 105 510 102`,
-        actual: `M 50 105 Q 260 104 510 102`,
-        turnY: 104,
-        endY: 102,
-        turnLabel: `穩健升學考試`,
-        endLabel: `專業受僱軌道`,
-        meta: `目前組合：公務員／三師家庭 × 順應慣性`,
-        title: `慣性作用下的直線前行：沿著父母認定好走的路穩定前進`,
-        desc: `在沒有強烈創業環境火種、也未遇到打破慣性的外部吸引力時，學校教育往往順著家庭期望推進，最終進入專業受僱或體制內安穩軌道。`
+    function updatePpfFromSlider() {
+      const elTech = document.getElementById(`ppf-tech`);
+      if (elTech) {
+        const v = parseFloat(elTech.value);
+        appState.ppf.tech = v;
+        if (v > 1.05) appState.ppf.mode = `expand`;
       }
-    };
-
-    function setTrajectory(fam, pull) {
-      if (fam) trajState.family = fam;
-      if (pull) trajState.pull = pull;
-
-      const btnFac = document.getElementById('fam-factory');
-      const btnCiv = document.getElementById('fam-civil');
-      const btnNone = document.getElementById('pull-none');
-      const btnMen = document.getElementById('pull-mentor');
-
-      if (btnFac) btnFac.classList.toggle('is-active', trajState.family === 'factory');
-      if (btnCiv) btnCiv.classList.toggle('is-active', trajState.family === 'civil');
-      if (btnNone) btnNone.classList.toggle('is-active', trajState.pull === 'none');
-      if (btnMen) btnMen.classList.toggle('is-active', trajState.pull === 'mentor');
-
-      const sc = trajectoryScenarios[`${trajState.family}_${trajState.pull}`];
-      if (!sc) return;
-
-      const inertiaPath = document.getElementById('svg-inertia-path');
-      const actualPath = document.getElementById('svg-actual-path');
-      const nodeTurn = document.getElementById('svg-node-turn');
-      const nodeEnd = document.getElementById('svg-node-end');
-      const textTurn = document.getElementById('svg-text-turn');
-      const textEnd = document.getElementById('svg-text-end');
-      const metaEl = document.getElementById('traj-meta');
-      const titleEl = document.getElementById('traj-title');
-      const descEl = document.getElementById('traj-desc');
-
-      if (inertiaPath) inertiaPath.setAttribute('d', sc.inertia);
-      if (actualPath) actualPath.setAttribute('d', sc.actual);
-      if (nodeTurn) nodeTurn.setAttribute('cy', sc.turnY);
-      if (nodeEnd) nodeEnd.setAttribute('cy', sc.endY);
-      if (textTurn) textTurn.textContent = sc.turnLabel;
-      if (textEnd) textEnd.textContent = sc.endLabel;
-      if (metaEl) metaEl.textContent = sc.meta;
-      if (titleEl) titleEl.textContent = sc.title;
-      if (descEl) descEl.textContent = sc.desc;
+      updatePpfButtons();
+      updatePpfChart();
+      persistStateSoon();
     }
 
-    // ---------------------------------------------------------
-    // 6. Scroll Reveal (IntersectionObserver, trigger once)
-    // ---------------------------------------------------------
-    function initScrollReveal() {
-      const items = document.querySelectorAll('.reveal-item');
-      if (!('IntersectionObserver' in window)) {
-        items.forEach(function(el) { el.classList.add('is-visible'); });
+    function updatePpfButtons() {
+      const m = appState.ppf.mode;
+      const bi = document.getElementById(`btn-ppf-inside`);
+      const bo = document.getElementById(`btn-ppf-on`);
+      const be = document.getElementById(`btn-ppf-expand`);
+      if (bi) bi.classList.toggle(`active-tab`, m === `inside`);
+      if (bo) bo.classList.toggle(`active-tab`, m === `on`);
+      if (be) be.classList.toggle(`active-tab`, m === `expand`);
+    }
+
+    function updatePpfChart() {
+      const elTilt = document.getElementById(`ppf-tilt`);
+      const elTech = document.getElementById(`ppf-tech`);
+      if (!elTilt || !elTech) return;
+
+      const tiltPct = parseFloat(elTilt.value);
+      const techMult = appState.ppf.mode === `expand` ? parseFloat(elTech.value) : 1.0;
+      appState.ppf.tilt = tiltPct;
+
+      const setText = function (id, txt) { const el = document.getElementById(id); if (el) el.textContent = txt; };
+      setText(`val-ppf-tilt`, tiltPct + `% 事業投入`);
+      setText(`val-ppf-tech`, techMult > 1 ? `升級 ` + techMult.toFixed(2) + `×` : `基準 1.00×`);
+
+      // Parametric concave PPF: X(theta) = 100 * S * sin(theta), Y(theta) = 100 * S * cos(theta), concave x^2 + y^2 = (100S)^2
+      const thetaMin = 0.16;
+      const thetaMax = Math.PI / 2 - 0.12;
+      const u = (tiltPct - 15) / (92 - 15);
+      const theta = thetaMin + u * (thetaMax - thetaMin);
+
+      const scale = appState.ppf.mode === `inside` ? 0.68 : techMult;
+      const ptX = 100 * scale * Math.sin(theta);
+      const ptY = 100 * scale * Math.cos(theta);
+
+      // MRT = -dy/dx = tan(theta) on x^2 + y^2 = R^2
+      const mrt = Math.tan(theta);
+
+      setText(`stat-ppf-x`, ptX.toFixed(1));
+      setText(`stat-ppf-y`, ptY.toFixed(1));
+      setText(`stat-ppf-mrt`, mrt.toFixed(2));
+
+      if (appState.ppf.mode === `inside`) {
+        setText(`stat-ppf-x-note`, `低效分心使實際產出遠低於極限`);
+        setText(`stat-ppf-y-note`, `雖未全速工作卻同樣疲憊內耗`);
+        setText(`stat-ppf-mrt-note`, `應先消除交易成本回到邊界上`);
+        setText(`ppf-diagnosis-line`, `結構判讀：你目前在 PPF 邊界「內部」滑行，時間被滑手機與混亂流程吞噬，誤以為自己已達極限。`);
+      } else if (appState.ppf.mode === `expand`) {
+        setText(`stat-ppf-x-note`, `結構槓桿同步拉高事業產出`);
+        setText(`stat-ppf-y-note`, `同時保有更充裕的健康與家庭餘裕`);
+        setText(`stat-ppf-mrt-note`, `在較高位置維持斜率平衡（MRT = ${mrt.toFixed(2)}）`);
+        setText(`ppf-diagnosis-line`, `結構判讀：透過技術與系統投資將邊界外擴 ${Math.round((techMult - 1) * 100)}%，突破了舊曲線「非此即彼」的取捨宿命。`);
+      } else {
+        setText(`stat-ppf-x-note`, `現有 1,000 cc 結構下的效率點`);
+        setText(`stat-ppf-y-note`, mrt > 2.2 ? `過度傾斜已侵蝕核心睡眠與健康` : `處於可持續恢復區間`);
+        setText(`stat-ppf-mrt-note`, `每多換 1 單位事業需犧牲 ${mrt.toFixed(2)} 單位生活`);
+        setText(`ppf-diagnosis-line`, mrt > 2.2
+          ? `結構判讀：已滑向極端取捨區（MRT = ${mrt.toFixed(2)}），多賺一點事業成果的身心代價極為慘重；請考慮結構外擴。`
+          : `結構判讀：你正在現有 PPF 邊界上高效率運作；若想同時擁有更多事業與生活，需轉向「結構投資外擴」。`);
+      }
+
+      renderPpfSvg(theta, ptX, ptY, techMult, appState.ppf.mode);
+      persistStateSoon();
+    }
+
+    function renderPpfSvg(theta, ptX, ptY, techMult, mode) {
+      const svg = document.getElementById(`ppf-chart`);
+      if (!svg) return;
+
+      const W = 760, H = 330;
+      const pad = { top: 28, right: 110, bottom: 44, left: 58 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const maxCoord = 170;
+      const xPos = function (x) { return pad.left + (x / maxCoord) * plotW; };
+      const yPos = function (y) { return pad.top + plotH - (y / maxCoord) * plotH; };
+
+      let html = ``;
+      [0, 40, 80, 120, 160].forEach(function (v) {
+        const y = yPos(v);
+        html += v === 0
+          ? `<line class="baseline" x1="${pad.left}" y1="${y}" x2="${pad.left + plotW}" y2="${y}"></line>`
+          : `<line class="gridline" x1="${pad.left}" y1="${y}" x2="${pad.left + plotW}" y2="${y}"></line>`;
+        html += `<text class="axis-tick" x="${pad.left - 8}" y="${y + 4}" text-anchor="end">${v}</text>`;
+      });
+      [0, 40, 80, 120, 160].forEach(function (v) {
+        html += `<text class="axis-tick" x="${xPos(v)}" y="${pad.top + plotH + 20}" text-anchor="middle">${v}</text>`;
+      });
+
+      html += `<text class="axis-tick" x="${pad.left + plotW / 2}" y="${pad.top + plotH + 38}" text-anchor="middle">事業產出與當期收入指數 →</text>`;
+      html += `<text class="axis-tick" x="${pad.left}" y="${pad.top - 12}" text-anchor="start">↑ 生活品質與身心恢復指數</text>`;
+
+      const buildCurve = function (mult) {
+        const pts = [];
+        for (let i = 0; i <= 36; i++) {
+          const a = (i / 36) * (Math.PI / 2);
+          const x = 100 * mult * Math.sin(a);
+          const y = 100 * mult * Math.cos(a);
+          pts.push((i === 0 ? `M` : `L`) + xPos(x).toFixed(1) + `,` + yPos(y).toFixed(1));
+        }
+        return pts.join(` `);
+      };
+
+      // Always draw baseline PPF (1.0x)
+      const baseClass = mode === `expand` ? `series-context` : `series-compare`;
+      html += `<path class="${baseClass}" d="${buildCurve(1.0)}"></path>`;
+      html += `<text class="${mode === 'expand' ? 'label-context' : 'label-compare'}" x="${xPos(100) + 8}" y="${yPos(0) - 8}">基準邊界 (1.0×)</text>`;
+
+      // Expanded PPF if mode is expand
+      if (mode === `expand`) {
+        html += `<path class="series-story" d="${buildCurve(techMult)}"></path>`;
+        html += `<text class="label-story" x="${xPos(100 * techMult) + 8}" y="${yPos(0) - 8}">外擴後邊界 (${techMult.toFixed(2)}×)</text>`;
+      }
+
+      // Draw MRT tangent segment on frontier point
+      const cx = xPos(ptX);
+      const cy = yPos(ptY);
+      if (mode !== `inside`) {
+        const dx = 18 * Math.cos(theta);
+        const dy = -18 * Math.sin(theta);
+        html += `<line class="tangent-line" x1="${xPos(ptX - dx)}" y1="${yPos(ptY - dy)}" x2="${xPos(ptX + dx)}" y2="${yPos(ptY + dy)}"></line>`;
+      }
+
+      // Guides to axes
+      html += `<line class="gridline" x1="${cx}" y1="${cy}" x2="${cx}" y2="${yPos(0)}"></line>`;
+      html += `<line class="gridline" x1="${pad.left}" y1="${cy}" x2="${cx}" y2="${cy}"></line>`;
+
+      const dotClass = mode === `expand` ? `series-story-end` : (mode === `inside` ? `series-compare-end` : `series-story-end`);
+      html += `<circle class="${dotClass}" cx="${cx}" cy="${cy}" r="5.5"></circle>`;
+
+      const noteText = mode === `inside`
+        ? `低效點 (${ptX.toFixed(0)}, ${ptY.toFixed(0)})：邊界內浪費`
+        : mode === `expand`
+          ? `升級配置 (${ptX.toFixed(0)}, ${ptY.toFixed(0)})`
+          : `取捨點 (${ptX.toFixed(0)}, ${ptY.toFixed(0)})｜MRT=${Math.tan(theta).toFixed(2)}`;
+      html += `<line class="leader-line" x1="${cx}" y1="${cy}" x2="${cx + 22}" y2="${cy - 22}"></line>`;
+      html += `<text class="leader-text" x="${cx + 26}" y="${cy - 25}">${noteText}</text>`;
+
+      // Fantasy point outside curve as visual reference
+      const fx = xPos(138), fy = yPos(138);
+      html += `<circle class="series-context" cx="${fx}" cy="${fy}" r="4"></circle>`;
+      html += `<text class="label-context" x="${fx + 8}" y="${fy + 4}">未改裝前的幻想點 (全都要)</text>`;
+
+      svg.innerHTML = html;
+    }
+
+    /* ---------- 7. Checklist & Notes ---------- */
+    function toggleAuditCheck(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      appState.checks[id] = el.checked;
+      updateAuditBadge();
+      persistStateSoon();
+    }
+
+    function updateAuditBadge() {
+      let count = 0;
+      for (let i = 1; i <= 7; i++) {
+        if (appState.checks[`chk-` + i]) count++;
+      }
+      const badge = document.getElementById(`audit-progress-badge`);
+      if (badge) badge.textContent = `已完成 ${count} / 7 項檢核`;
+    }
+
+    function saveUserNotes() {
+      const nIn = document.getElementById(`note-inflow`);
+      const nOut = document.getElementById(`note-outflow`);
+      const nStr = document.getElementById(`note-structure`);
+      appState.notes = {
+        inflow: nIn ? nIn.value : ``,
+        outflow: nOut ? nOut.value : ``,
+        structure: nStr ? nStr.value : ``
+      };
+      persistStateSoon();
+    }
+
+    function exportDiagnosisSummary() {
+      const lines = [
+        `經營人生的經濟學 — 個人系統動力與 PPF 診斷報告`,
+        `====================================================`,
+        `1. 每日可控時間配置：`,
+        `   - 純勞動／庶務：${appState.focus.labor} 小時`,
+        `   - 資本投資（學習與自動化）：${appState.focus.capex} 小時`,
+        `   - 恢復與激勵：${appState.focus.recover} 小時`,
+        `   - 環境交易成本浪費：${appState.focus.friction} 小時`,
+        ``,
+        `2. 存量與斜率設定：`,
+        `   - 高斜率軌跡：起點 ${appState.slope.aStart}，年斜率 ${appState.slope.aRate}%`,
+        `   - 高起點基準：起點 ${appState.slope.bStart}，年斜率 ${appState.slope.bRate}%`,
+        ``,
+        `3. 個人 PPF 狀態：${appState.ppf.mode}（事業傾斜 ${appState.ppf.tilt}%，結構倍率 ${appState.ppf.tech}x）`,
+        ``,
+        `4. 實戰檢核已完成項目：`,
+      ];
+      for (let i = 1; i <= 7; i++) {
+        lines.push(`   [${appState.checks['chk-' + i] ? 'x' : ' '}] 檢核項目 #${i}`);
+      }
+      lines.push(
+        ``,
+        `5. 我的個人系統筆記：`,
+        `   - 高斜率入流：${appState.notes.inflow || '（尚未填寫）'}`,
+        `   - 待封死出流：${appState.notes.outflow || '（尚未填寫）'}`,
+        `   - 下季改裝引擎：${appState.notes.structure || '（尚未填寫）'}`
+      );
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `life-economics-audit.txt`
+        });
+      }
+      const fb = document.getElementById(`export-feedback`);
+      if (fb) fb.textContent = `已產生並觸發下載診斷報告（life-economics-audit.txt）。`;
+    }
+
+    function handleResetAudit(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`danger-armed`);
+        btn.textContent = `再點一次確認重設`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`danger-armed`);
+            btn.textContent = `重設紀錄`;
+          }
+        }, 4000);
         return;
       }
-      const obs = new IntersectionObserver(function(entries, observer) {
-        entries.forEach(function(entry) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.1 });
-
-      items.forEach(function(el) { obs.observe(el); });
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`danger-armed`);
+      btn.textContent = `重設紀錄`;
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      applyStateToDom();
+      persistStateSoon();
+      const fb = document.getElementById(`export-feedback`);
+      if (fb) fb.textContent = `已重設所有試算參數與個人檢核紀錄。`;
     }
 
-    // 初始化
-    document.addEventListener('DOMContentLoaded', function() {
-      initLeverageChart();
-      renderMicroCase();
-      initCapabilityChart();
-      setTrajectory('factory', 'mentor');
-      initScrollReveal();
-    });
+    function applyStateToDom() {
+      const setVal = function (id, val) {
+        const el = document.getElementById(id);
+        if (el) el.value = val;
+      };
+      setVal(`slider-labor`, appState.focus.labor);
+      setVal(`slider-capex`, appState.focus.capex);
+      setVal(`slider-recover`, appState.focus.recover);
+      setVal(`slider-friction`, appState.focus.friction);
+
+      setVal(`career-a-salary`, appState.career.aSalary);
+      setVal(`career-a-overtime`, appState.career.aOvertime);
+      setVal(`career-b-salary`, appState.career.bSalary);
+      setVal(`career-b-study`, appState.career.bStudy);
+
+      setVal(`slope-a-start`, appState.slope.aStart);
+      setVal(`slope-a-rate`, appState.slope.aRate);
+      setVal(`slope-b-start`, appState.slope.bStart);
+      setVal(`slope-b-rate`, appState.slope.bRate);
+      setVal(`slope-years`, appState.slope.years);
+
+      setVal(`ppf-tilt`, appState.ppf.tilt);
+      setVal(`ppf-tech`, appState.ppf.tech);
+
+      for (let i = 1; i <= 7; i++) {
+        const c = document.getElementById(`chk-` + i);
+        if (c) c.checked = Boolean(appState.checks[`chk-` + i]);
+      }
+      setVal(`note-inflow`, appState.notes.inflow || ``);
+      setVal(`note-outflow`, appState.notes.outflow || ``);
+      setVal(`note-structure`, appState.notes.structure || ``);
+
+      setParadoxScale(appState.paradoxScale);
+      updateFocusAllocation();
+      updateCareerSim();
+      updateSlopeChart();
+      renderLoopUI();
+      filterDomain(appState.domainFilter);
+      updatePpfButtons();
+      updatePpfChart();
+      updateAuditBadge();
+    }
+
+    function setupScrollReveal() {
+      const els = document.querySelectorAll(`.reveal-el`);
+      if (!(`IntersectionObserver` in window)) {
+        els.forEach(function (el) { el.classList.add(`is-visible`); });
+        return;
+      }
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add(`is-visible`);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      els.forEach(function (el) { io.observe(el); });
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), saved);
+            appState.focus = Object.assign({}, DEFAULT_STATE.focus, saved.focus || {});
+            appState.career = Object.assign({}, DEFAULT_STATE.career, saved.career || {});
+            appState.slope = Object.assign({}, DEFAULT_STATE.slope, saved.slope || {});
+            appState.ppf = Object.assign({}, DEFAULT_STATE.ppf, saved.ppf || {});
+            appState.checks = Object.assign({}, saved.checks || {});
+            appState.notes = Object.assign({}, DEFAULT_STATE.notes, saved.notes || {});
+          }
+        } catch (e) {
+          /* fallback to default state */
+        }
+      }
+
+      applyStateToDom();
+      setupScrollReveal();
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
   </script>
 </body>
 </html>
